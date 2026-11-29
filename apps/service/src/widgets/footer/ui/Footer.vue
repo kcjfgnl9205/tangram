@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useModalStore } from '@/shared/stores/modal.store'
 import ContactModal from './ContactModal.vue'
 import { Icon } from '@/shared/ui'
+import { SHOP_ENABLED } from '@/shared/config/features'
 
 const { t } = useI18n()
 const modalStore = useModalStore()
@@ -41,6 +42,7 @@ const openContact = () => {
             {{ t('footer.faq') }}
           </router-link>
           <router-link
+            v-if="SHOP_ENABLED"
             :to="{ name: RouteNames.SHOP }"
             class="hover:text-neutral-900 [&.router-link-active]:text-neutral-900"
           >

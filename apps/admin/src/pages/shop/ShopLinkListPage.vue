@@ -73,6 +73,20 @@ const toggleActive = async (link: ShopLink) => {
       </button>
     </div>
 
+    <!-- 서비스 앱의 SHOP_ENABLED 플래그와 손으로 맞춰야 한다.
+         여기서 읽어올 수 없으므로(앱이 다르다) 플래그를 켤 때 이 안내도 함께 지운다. -->
+    <div
+      class="mb-4 p-3 bg-amber-50 border border-amber-200 rounded text-amber-800 text-sm"
+      role="status"
+    >
+      현재 사용자 페이지에서는 <strong>구매처 페이지가 비공개</strong>입니다. 여기서 미리 목록을
+      채워 두면 공개 시 그대로 노출됩니다.
+      <span class="block mt-1 text-xs text-amber-700">
+        공개하려면 <code>apps/service/src/shared/config/features.ts</code> 의
+        <code>SHOP_ENABLED</code> 를 <code>true</code> 로 바꾸고 배포하세요.
+      </span>
+    </div>
+
     <div v-if="error" class="mb-4 p-3 bg-red-50 border border-red-200 rounded text-red-700 text-sm">
       {{ error }}
     </div>

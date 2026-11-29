@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { RouteNames } from '@/app/router/router-name'
 import { useModalStore } from '@/shared/stores/modal.store'
 import { ButtonIcon, SelectBox } from '@/shared/ui'
+import { SHOP_ENABLED } from '@/shared/config/features'
 import type { Locale } from '@/shared/types'
 import ContactModal from '@/widgets/footer/ui/ContactModal.vue'
 
@@ -73,6 +74,7 @@ const openContact = () => {
             {{ t('header.nav.puzzles') }}
           </router-link>
           <router-link
+            v-if="SHOP_ENABLED"
             :to="{ name: RouteNames.SHOP }"
             class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-neutral-100 transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-neutral-100"
           >

@@ -29,7 +29,8 @@ export function useQueryParams<T extends QueryParamDefaults>(
         const raw = queryValue
         const arr = Array.isArray(raw) ? raw : raw ? [raw] : [...defaultValue]
         // 기본값이 숫자 배열이면 쿼리값도 숫자로 변환
-        result[key] = typeof defaultValue[0] === 'number' ? (arr as string[]).map(Number) : (arr as string[])
+        result[key] =
+          typeof defaultValue[0] === 'number' ? (arr as string[]).map(Number) : (arr as string[])
       } else {
         if (queryValue === undefined || queryValue === null) {
           result[key] = defaultValue

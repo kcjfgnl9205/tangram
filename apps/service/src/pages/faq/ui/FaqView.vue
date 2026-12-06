@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { Icon } from '@/shared/ui'
 
 const { t } = useI18n()
 
@@ -25,70 +26,56 @@ const visible = computed(() =>
   filter.value === 'all' ? SECTIONS : SECTIONS.filter((s) => s.id === filter.value),
 )
 
+// 선택된 탭 하나만 채운다 — 도안 목록의 탭과 같은 규칙
 const chipClass = (active: boolean) =>
-  active
-    ? 'bg-ink text-white'
-    : 'bg-white text-ink hover:bg-sky-100'
+  active ? 'bg-ink text-white' : 'text-ink-3 hover:text-ink hover:bg-surface-sub'
 </script>
 
 <template>
-  <div class="flex-1 bg-amber-50">
-    <div class="w-full max-w-[760px] mx-auto px-5 pt-10 pb-20">
-      <h1 class="text-display-md font-extrabold tracking-[-0.03em] text-ink">
-        {{ t('faq.title') }}
-      </h1>
-      <p class="mt-3 text-body-lg text-ink-2">{{ t('faq.lead') }}</p>
+  <div class="w-full max-w-[760px] mx-auto px-5 pt-12 pb-20">
+    <h1 class="text-heading-lg font-bold tracking-[-0.035em] text-ink">
+      {{ t('faq.title') }}
+    </h1>
+    <p class="mt-2 text-body-md text-ink-3">{{ t('faq.lead') }}</p>
 
-      <div
-        class="mt-8 flex flex-wrap gap-2"
-        role="group"
-        :aria-label="t('faq.categoryLabel')"
+    <div class="mt-8 flex flex-wrap gap-1.5" role="group" :aria-label="t('faq.categoryLabel')">
+      <button
+        v-for="id in filters"
+        :key="id"
+        type="button"
+        :aria-pressed="filter === id"
+        class="inline-flex h-10 cursor-pointer items-center rounded-full px-4 text-body-md font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        :class="chipClass(filter === id)"
+        @click="filter = id"
       >
-        <button
-          v-for="id in filters"
-          :key="id"
-          type="button"
-          :aria-pressed="filter === id"
-          class="min-h-11 cursor-pointer rounded-full border-2 border-ink px-5 text-body-md font-bold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-          :class="chipClass(filter === id)"
-          @click="filter = id"
-        >
-          {{ t(`faq.category.${id}`) }}
-        </button>
-      </div>
-
-      <section
-        v-for="section in visible"
-        :key="section.id"
-        class="mt-10"
-        :aria-labelledby="`faq-${section.id}`"
-      >
-        <h2 :id="`faq-${section.id}`" class="mb-3 text-heading-sm font-bold text-ink">
-          {{ t(`faq.category.${section.id}`) }}
-        </h2>
-
-        <div class="grid gap-3">
-          <details
-            v-for="key in section.keys"
-            :key="key"
-            class="group rounded-2xl border-2 border-ink bg-white"
-          >
-            <summary
-              class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 text-body-lg font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden"
-            >
-              {{ t(`faq.${section.id}.${key}.q`) }}
-              <span
-                class="shrink-0 text-heading-sm leading-none transition-transform duration-200 group-open:rotate-45"
-                aria-hidden="true"
-                >+</span
-              >
-            </summary>
-            <p class="px-5 pb-5 text-body-md text-ink-2">
-              {{ t(`faq.${section.id}.${key}.a`) }}
-            </p>
-          </details>
-        </div>
-      </section>
+        {{ t(`faq.category.${id}`) }}
+      </button>
     </div>
+
+    <section
+      v-for="section in visible"
+      :key="section.id"
+      class="mt-10"
+      :aria-labelledby="`faq-${section.id}`"
+    >
+      <h2 :id="`faq-${section.id}`" class="mb-3 text-body-md font-bold text-primary">
+        {{ t(`faq.category.${section.id}`) }}
+      </h2>
+
+      <div class="border-t border-line">
+        <details v-for="key in section.keys" :key="key" class="group border-b border-line">
+          <summary
+            class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-body-md font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary [&::-webkit-details-marker]:hidden"
+          >
+            {{ t(`faq.${section.id}.${key}.q`) }}
+            <Icon
+              icon="plus-icon"
+              class="w-4.5 h-4.5 shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-45"
+            />
+          </summary>
+          <p class="pb-6 text-body-sm text-ink-2">{{ t(`faq.${section.id}.${key}.a`) }}</p>
+        </details>
+      </div>
+    </section>
   </div>
 </template>

@@ -219,5 +219,54 @@
     "opensNewTab": "새 창에서 열립니다",
     "affiliateBadge": "제휴",
     "affiliateItemTitle": "제휴 링크 — 이 링크로 구매하면 운영자에게 수수료가 지급됩니다"
+  },
+  "memory": {
+    "title": "카드 뒤집기",
+    "lead": "같은 그림의 카드 두 장을 찾아 모두 맞춰 보세요. 빨리, 적게 뒤집을수록 높은 순위에 올라갑니다.",
+    "start": "게임 시작",
+    "hint": "카드를 눌러 시작하세요. 첫 카드를 뒤집을 때부터 시간이 흐릅니다.",
+    "exit": "난이도 선택으로",
+    "empty": "아직 준비된 게임이 없습니다.",
+    "loadFail": "게임을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    "seconds": "{value}초",
+    "level": {
+      "title": "난이도"
+    },
+    "stat": {
+      "time": "시간",
+      "moves": "시도"
+    },
+    "card": {
+      "closed": "카드 {n}, 뒷면",
+      "open": "카드 {n}, 앞면",
+      "matched": "카드 {n}, 짝 맞춤"
+    },
+    "result": {
+      "title": "완료!",
+      "ranked": "{rank}위! 랭킹에 등록할 수 있어요",
+      "nickname": "닉네임 (2~10자)",
+      "nicknameRule": "닉네임은 {min}~{max}자로 입력해 주세요.",
+      "register": "랭킹 등록",
+      "registered": "{rank}위로 등록했어요!",
+      "notRanked": "아쉽게도 10위 안에 들지 못했어요. 다시 도전해 보세요!",
+      "submitFail": "등록하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+      "retry": "다시 하기",
+      "levels": "난이도 선택",
+      "close": "닫기",
+      "view": "결과 보기"
+    },
+    "ranking": {
+      "title": "랭킹",
+      "empty": "아직 기록이 없습니다. 첫 번째 주인공이 되어 보세요!",
+      "rank": "순위",
+      "nickname": "닉네임",
+      "time": "시간",
+      "moves": "시도"
+    },
+    "category": {
+      "title": "카테고리",
+      "all": "랜덤"
+    },
+    "previewHint": "카드 위치를 기억하세요!"
   }
 }

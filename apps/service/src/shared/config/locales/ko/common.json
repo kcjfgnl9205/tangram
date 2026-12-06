@@ -5,23 +5,23 @@
     "skipToContent": "본문 바로가기",
     "openMenu": "메뉴 열기",
     "nav": {
-      "puzzles": "도안 모음",
+      "puzzles": "칠교놀이",
       "shop": "칠교 사러 가기",
       "memory": "카드 뒤집기"
     }
   },
   "footer": {
-    "description": "고전적인 기하학 퍼즐을 현대적인 웹으로 가져옵니다. 놀고, 배우고, 창조하세요.",
+    "description": "퍼즐과 두뇌 게임을 한곳에서. 놀고, 배우고, 창조하세요.",
     "games": {
       "title": "게임",
-      "tangram": "칠교놀이(Tangram)"
+      "tangram": "칠교놀이(Tangram)",
+      "memory": "카드 뒤집기"
     },
     "creator": {
       "title": "제작자",
       "about": "소개",
       "contact": "문의"
     },
-    "howTo": "이용 방법",
     "faq": "자주 묻는 질문",
     "shop": "칠교 사러 가기"
   }

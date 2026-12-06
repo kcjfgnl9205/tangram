@@ -9,85 +9,21 @@
     }
   },
   "home": {
-    "hero": {
-      "badge": "No sign-up needed",
-      "title": "Make anything\nfrom seven pieces",
-      "lead": "A cat, a house, a boat. Just drag the pieces into place. Solve on screen, or print it on paper.",
-      "ctaPlay": "Browse puzzles",
-      "ctaPrint": "Get printables",
-      "note": "Runs in your browser — nothing to install or pay for.",
-      "shotAlt": "Tangram play screen — the shape to match on the left, seven scattered pieces on the right"
+    "badge": "No sign-up needed",
+    "title": "Puzzle & brain games\nthat make you sharper",
+    "lead": "From Tangram to card matching. No install, no sign-up — just play in your browser.",
+    "gamesTitle": "Which game shall we play?",
+    "tangram": {
+      "title": "Tangram",
+      "desc": "Arrange seven pieces to fill the shape. Solve it on screen or print it out on paper.",
+      "cta": "Play Tangram"
     },
-    "popular": {
-      "title": "Popular puzzles",
-      "sub": "Tap one to start solving",
-      "seeAll": "See all"
+    "memory": {
+      "title": "Memory Game",
+      "desc": "Find the matching picture cards. The faster you go with fewer flips, the higher you rank!",
+      "cta": "Play Memory Game"
     },
-    "modes": {
-      "eyebrow": "Two ways to use it",
-      "title": "On screen, or on paper",
-      "sub": "Different people need different screens",
-      "kid": {
-        "title": "For kids solving alone",
-        "desc": "Works even before they can read.",
-        "point1": "Difficulty shown as shapes, not numbers",
-        "point2": "Sound and vibration when a piece fits",
-        "point3": "No scores, no failure states",
-        "cta": "Pick a puzzle"
-      },
-      "adult": {
-        "title": "For planning a lesson",
-        "desc": "Pick what you need and print it all at once.",
-        "point1": "Filter by difficulty and theme",
-        "point2": "Bundle several into one PDF",
-        "point3": "Include answer sheets if you want",
-        "cta": "Open print view"
-      }
-    },
-    "how": {
-      "eyebrow": "How it works",
-      "title": "Three steps, that is all",
-      "step1": {
-        "title": "Pick a puzzle",
-        "desc": "Filter by difficulty and theme to find a shape."
-      },
-      "step2": {
-        "title": "Fit the pieces",
-        "desc": "Drag, rotate and flip to fill the outline."
-      },
-      "step3": {
-        "title": "Finish or print",
-        "desc": "Solve it on screen, or download a PDF."
-      }
-    },
-    "faq": {
-      "title": "Frequently asked questions",
-      "signup": {
-        "q": "Do I need an account?",
-        "a": "No. Solving, creating and downloading PDFs all work without signing up."
-      },
-      "age": {
-        "q": "What age is it for?",
-        "a": "Easy puzzles work from about age five. Difficulty is shown as shapes rather than words, so kids who cannot read yet can still choose."
-      },
-      "print": {
-        "q": "What does the printout look like?",
-        "a": "An A4 sheet with the puzzle and an answer page. You can bundle several puzzles into one file."
-      },
-      "create": {
-        "q": "Can I make my own?",
-        "a": "Yes. Arrange the pieces and save — it appears under community puzzles. Good ones get promoted to the featured list."
-      },
-      "school": {
-        "q": "Can I use it in a classroom?",
-        "a": "Yes. You are free to use the printouts as teaching material."
-      }
-    },
-    "closing": {
-      "title": "Give it a try",
-      "sub": "No sign-up, no install, no payment.",
-      "cta": "Browse puzzles"
-    }
+    "more": "More games are on the way."
   },
   "login": {
     "title": "Login",
@@ -268,5 +204,70 @@
     },
     "previewHint": "Remember where the cards are!",
     "leave": "Exit"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "lead": "Questions grouped by topic.",
+    "categoryLabel": "Topic",
+    "category": {
+      "all": "All",
+      "common": "General",
+      "tangram": "Tangram",
+      "memory": "Memory Game"
+    },
+    "common": {
+      "signup": {
+        "q": "Do I need to sign up?",
+        "a": "No. You can play every game right away without signing up."
+      },
+      "free": {
+        "q": "Is it free?",
+        "a": "Yes. No install and no payment — just play in your browser."
+      },
+      "age": {
+        "q": "How old do you have to be?",
+        "a": "Each game has levels, so kids from around age 5 can start with the easy ones. The hard levels are a challenge for adults too."
+      },
+      "school": {
+        "q": "Can I use it in class or at an organization?",
+        "a": "Yes. You are free to use the Tangram printouts as class material."
+      }
+    },
+    "tangram": {
+      "print": {
+        "q": "What do the printouts look like?",
+        "a": "On A4, you get a question side and an answer side. You can pick several puzzles and bundle them into one file."
+      },
+      "create": {
+        "q": "Can I make my own puzzle?",
+        "a": "Yes. Arrange the pieces freely and save — it appears in the community puzzles. Great ones get featured."
+      },
+      "hint": {
+        "q": "What if I get stuck?",
+        "a": "You can use a hint. Your progress is shown as an accuracy score."
+      }
+    },
+    "memory": {
+      "rank": {
+        "q": "How do I get on the leaderboard?",
+        "a": "Match every card and you can make the top 10 for that level. Faster times rank higher; ties are broken by fewer flips."
+      },
+      "nickname": {
+        "q": "How do I choose a nickname?",
+        "a": "When you make the leaderboard, enter a nickname of 2–10 characters. No sign-up needed. Please use a nickname, not your real name."
+      },
+      "time": {
+        "q": "When does the timer start?",
+        "a": "After the preview ends, the timer starts the moment you flip your first card."
+      },
+      "category": {
+        "q": "What are categories?",
+        "a": "The kind of pictures on the cards, like animals or objects. Choose Random to mix them. Leaderboards are per level, regardless of category."
+      },
+      "difficulty": {
+        "q": "How do the levels differ?",
+        "a": "More cards means harder, like 4×4 versus 6×6. More dots on a level button means a harder level."
+      }
+    }
   }
 }

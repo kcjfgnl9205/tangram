@@ -5,23 +5,23 @@
     "skipToContent": "本文へ移動",
     "openMenu": "メニューを開く",
     "nav": {
-      "puzzles": "図案一覧",
+      "puzzles": "タングラム",
       "shop": "タングラムを買う",
       "memory": "神経衰弱"
     }
   },
   "footer": {
-    "description": "古典的な幾何学パズルを現代のウェブに。遊んで、学んで、創りましょう。",
+    "description": "パズルと脳トレゲームをひとつの場所で。遊んで、学んで、創りましょう。",
     "games": {
       "title": "ゲーム",
-      "tangram": "タングラム(Tangram)"
+      "tangram": "タングラム(Tangram)",
+      "memory": "神経衰弱"
     },
     "creator": {
       "title": "クリエイター",
       "about": "紹介",
       "contact": "お問い合わせ"
     },
-    "howTo": "使い方",
     "faq": "よくある質問",
     "shop": "タングラムを買う"
   }

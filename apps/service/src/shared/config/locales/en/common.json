@@ -5,23 +5,23 @@
     "skipToContent": "Skip to content",
     "openMenu": "Open menu",
     "nav": {
-      "puzzles": "Puzzles",
+      "puzzles": "Tangram",
       "shop": "Where to buy",
       "memory": "Memory Game"
     }
   },
   "footer": {
-    "description": "Bringing classic geometric puzzles to the modern web. Play, learn, and create.",
+    "description": "Puzzles and brain games in one place. Play, learn, and create.",
     "games": {
       "title": "Games",
-      "tangram": "Tangram"
+      "tangram": "Tangram",
+      "memory": "Memory Game"
     },
     "creator": {
       "title": "Creator",
       "about": "About",
       "contact": "Contact"
     },
-    "howTo": "How it works",
     "faq": "FAQ",
     "shop": "Where to buy"
   }

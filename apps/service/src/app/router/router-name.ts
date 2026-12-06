@@ -7,6 +7,7 @@ export enum RouteNames {
   TANGRAM_LIST = 'tangramList',
   TANGRAM_DETAIL = 'tangramDetail',
   TANGRAM_CREATE = 'tangramCreate',
+  FAQ = 'faq', // 자주 묻는 질문
 
   SHOP = 'shop', // 실물 칠교 구매처 모음
   MEMORY = 'memory', // 카드 뒤집기 게임

@@ -16,31 +16,35 @@ const modalStore = useModalStore()
 const key = ref(props.tangram.key ?? '')
 const difficulty = ref(props.tangram.difficulty)
 const showAnswerPreview = ref(props.tangram.show_answer_preview)
+const isOfficial = ref(props.tangram.is_official)
 const isLoading = ref(false)
 const error = ref<string | null>(null)
 
 const isDirty = computed(() => {
   return (
-    key.value !== props.tangram.key ||
+    key.value !== (props.tangram.key ?? '') ||
     difficulty.value !== props.tangram.difficulty ||
-    showAnswerPreview.value !== props.tangram.show_answer_preview
+    showAnswerPreview.value !== props.tangram.show_answer_preview ||
+    isOfficial.value !== props.tangram.is_official
   )
 })
 
 const handleSave = async () => {
   error.value = null
 
-  if (!key.value.trim()) {
-    error.value = 'key를 입력해주세요'
+  // 추천 도안은 key 로 translation_meta 의 다국어 제목을 찾는다. 모두의 도안은 원문 title 을 쓰므로 비워도 된다.
+  if (isOfficial.value && !key.value.trim()) {
+    error.value = '추천 도안은 key를 입력해야 합니다 (메타데이터에 번역 등록 후 입력)'
     return
   }
 
   isLoading.value = true
   try {
     const result = await updateTangram(props.tangram.id, {
-      key: key.value,
+      key: key.value.trim() || null,
       difficulty: difficulty.value,
       show_answer_preview: showAnswerPreview.value,
+      is_official: isOfficial.value,
     })
 
     if (result.error) {
@@ -82,10 +86,43 @@ const handleClose = () => {
           {{ error }}
         </div>
 
+        <!-- 작성자 원문 제목 (모두의 도안) -->
+        <div v-if="tangram.title">
+          <span class="block text-sm font-medium text-gray-700 mb-1">작성자 제목</span>
+          <p class="text-sm text-gray-900">{{ tangram.title }}</p>
+        </div>
+
+        <!-- 추천 도안 여부 -->
+        <div class="flex items-center">
+          <input
+            v-model="isOfficial"
+            type="checkbox"
+            id="isOfficial"
+            class="w-4 h-4 rounded border-gray-300 cursor-pointer"
+            :disabled="isLoading"
+          />
+          <label for="isOfficial" class="ml-2 text-sm font-medium text-gray-700 cursor-pointer">
+            추천 도안으로 노출
+          </label>
+        </div>
+
         <!-- Key -->
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Key</label>
-          <input v-model="key" type="text" class="input-base" :disabled="isLoading" />
+          <label for="tangramKey" class="block text-sm font-medium text-gray-700 mb-1">
+            Key <span v-if="isOfficial" class="text-red-600">*</span>
+          </label>
+          <input
+            v-model="key"
+            id="tangramKey"
+            type="text"
+            class="input-base"
+            :disabled="isLoading"
+            aria-describedby="tangramKeyHint"
+          />
+          <p id="tangramKeyHint" class="mt-1 text-caption text-gray-500">
+            메타데이터 메뉴에 등록한 번역 key. 추천 도안은 필수, 모두의 도안은 비워 두면 작성자 제목이
+            그대로 보입니다.
+          </p>
         </div>
 
         <!-- 난이도 -->

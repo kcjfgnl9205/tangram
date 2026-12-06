@@ -114,7 +114,7 @@ const start = () => {
 </script>
 
 <template>
-  <div class="flex-1 bg-amber-50">
+  <div class="flex-1 bg-white">
     <!-- 플레이 중에는 제목을 걷어 내 판을 최대한 크게 쓴다 -->
     <div
       class="w-full mx-auto px-5 pb-16"

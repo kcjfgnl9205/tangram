@@ -114,108 +114,130 @@ const start = () => {
 </script>
 
 <template>
-  <div class="w-full max-w-[760px] mx-auto px-5 pt-11 pb-16">
-    <h1 class="text-heading-lg font-bold tracking-[-0.035em] text-ink">{{ t('memory.title') }}</h1>
-    <p class="mt-2 text-body-md text-ink-3">{{ t('memory.lead') }}</p>
+  <!-- 어린이가 주 사용자라 밝은 배경 · 큰 글씨 · 큰 버튼으로 간다 -->
+  <div class="flex-1 bg-gradient-to-b from-amber-50 via-sky-50 to-white">
+    <!-- 플레이 중에는 제목을 걷어 내 판을 최대한 크게 쓴다 -->
+    <div
+      class="w-full mx-auto px-5 pb-16"
+      :class="playing ? 'max-w-[1000px] pt-5' : 'max-w-[760px] pt-10'"
+    >
+      <h1 v-if="!playing" class="text-display-md font-extrabold tracking-[-0.03em] text-neutral-800">
+        <span aria-hidden="true">🃏</span> {{ t('memory.title') }}
+      </h1>
+      <p v-if="!playing" class="mt-3 text-body-lg text-neutral-600">{{ t('memory.lead') }}</p>
 
-    <div v-if="loading" class="py-20"><Loading /></div>
+      <div v-if="loading" class="py-20"><Loading /></div>
 
-    <p v-else-if="failed" class="py-20 text-center text-body-md text-ink-3">
-      {{ t('memory.loadFail') }}
-    </p>
+      <p v-else-if="failed" class="py-20 text-center text-body-lg text-neutral-500">
+        {{ t('memory.loadFail') }}
+      </p>
 
-    <p v-else-if="levels.length === 0" class="py-20 text-center text-body-md text-ink-3">
-      {{ t('memory.empty') }}
-    </p>
+      <p v-else-if="levels.length === 0" class="py-20 text-center text-body-lg text-neutral-500">
+        {{ t('memory.empty') }}
+      </p>
 
-    <div v-else-if="playing && selected" class="mt-8">
-      <MemoryBoard
-        :key="round"
-        :level-id="selected.id"
-        :size="selected.size"
-        :images="pool"
-        :back-image="activeBackImage"
-        @retry="start"
-        @exit="playing = false"
-      />
+      <div v-else-if="playing && selected">
+        <MemoryBoard
+          :key="round"
+          :level-id="selected.id"
+          :size="selected.size"
+          :images="pool"
+          :back-image="activeBackImage"
+          @retry="start"
+          @exit="playing = false"
+        />
+      </div>
+
+      <template v-else>
+        <fieldset v-if="showCategories" class="mt-8">
+          <legend class="flex items-center gap-2 text-heading-sm font-bold text-neutral-800">
+            <span
+              class="grid place-items-center w-8 h-8 rounded-full bg-orange-500 text-body-md text-white"
+              aria-hidden="true"
+              >1</span
+            >
+            {{ t('memory.category.title') }}
+          </legend>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <label
+              v-for="choice in categoryOptions"
+              :key="choice.value"
+              class="relative"
+              :class="
+                isCategoryPlayable(choice.value) ? 'cursor-pointer' : 'cursor-not-allowed opacity-40'
+              "
+            >
+              <input
+                v-model="categoryChoice"
+                type="radio"
+                name="memory-category"
+                class="peer sr-only"
+                :value="choice.value"
+                :disabled="!isCategoryPlayable(choice.value)"
+              />
+              <span class="block min-h-14 px-6 py-3 grid place-items-center rounded-2xl border-2 border-amber-200 bg-white text-heading-sm font-bold text-neutral-600 shadow-sm transition-transform duration-150 active:scale-95 peer-checked:border-sky-500 peer-checked:bg-sky-100 peer-checked:text-sky-700 peer-checked:shadow-md peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sky-500">{{ choice.label }}</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="mt-8">
+          <legend class="flex items-center gap-2 text-heading-sm font-bold text-neutral-800">
+            <span
+              class="grid place-items-center w-8 h-8 rounded-full bg-orange-500 text-body-md text-white"
+              aria-hidden="true"
+              >{{ showCategories ? 2 : 1 }}</span
+            >
+            {{ t('memory.level.title') }}
+          </legend>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <label
+              v-for="(level, i) in levels"
+              :key="level.id"
+              class="relative"
+              :class="isPlayable(level) ? 'cursor-pointer' : 'cursor-not-allowed opacity-40'"
+            >
+              <input
+                v-model="selectedId"
+                type="radio"
+                name="memory-level"
+                class="peer sr-only"
+                :value="level.id"
+                :disabled="!isPlayable(level)"
+              />
+              <span class="block min-h-14 px-6 py-3 grid place-items-center rounded-2xl border-2 border-amber-200 bg-white text-heading-sm font-bold text-neutral-600 shadow-sm transition-transform duration-150 active:scale-95 peer-checked:border-sky-500 peer-checked:bg-sky-100 peer-checked:text-sky-700 peer-checked:shadow-md peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sky-500 tabular-nums">
+                {{ level.size }} × {{ level.size }}
+                <!-- 별이 많을수록 어렵다 — 숫자를 모르는 저학년도 감으로 고를 수 있게 -->
+                <span class="text-body-sm" aria-hidden="true">{{ '⭐'.repeat(Math.min(i + 1, 5)) }}</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <button
+          type="button"
+          class="mt-10 w-full sm:w-auto min-h-16 px-14 rounded-full bg-orange-500 text-heading-sm font-extrabold text-white shadow-[0_6px_0_var(--color-orange-700)] transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-1 active:shadow-[0_2px_0_var(--color-orange-700)] disabled:cursor-not-allowed disabled:bg-neutral-300 disabled:shadow-[0_6px_0_var(--color-neutral-400)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500"
+          :disabled="!selected || !isPlayable(selected)"
+          @click="start"
+        >
+          <span aria-hidden="true">▶</span> {{ t('memory.start') }}
+        </button>
+
+        <section
+          class="mt-12 p-5 rounded-3xl bg-white border-2 border-amber-100 shadow-sm"
+          aria-labelledby="memory-ranking-title"
+        >
+          <h2 id="memory-ranking-title" class="text-heading-sm font-bold text-neutral-800">
+            <span aria-hidden="true">🏆</span> {{ t('memory.ranking.title') }}
+            <span v-if="selected" class="text-neutral-500 font-medium tabular-nums">
+              · {{ selected.size }} × {{ selected.size }}
+            </span>
+          </h2>
+          <div class="mt-3">
+            <div v-if="rankingLoading" class="py-8"><Loading /></div>
+            <MemoryRankingList v-else :rankings="rankings" />
+          </div>
+        </section>
+      </template>
     </div>
-
-    <template v-else>
-      <fieldset v-if="showCategories" class="mt-8">
-        <legend class="text-body-md font-bold text-ink">{{ t('memory.category.title') }}</legend>
-        <div class="mt-3 flex flex-wrap gap-2">
-          <label
-            v-for="choice in categoryOptions"
-            :key="choice.value"
-            class="relative"
-            :class="
-              isCategoryPlayable(choice.value) ? 'cursor-pointer' : 'cursor-not-allowed opacity-40'
-            "
-          >
-            <input
-              v-model="categoryChoice"
-              type="radio"
-              name="memory-category"
-              class="peer sr-only"
-              :value="choice.value"
-              :disabled="!isCategoryPlayable(choice.value)"
-            />
-            <span
-              class="block px-5 py-3 rounded-card border border-line text-body-md font-semibold text-ink-2 transition-colors peer-checked:border-primary peer-checked:text-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary"
-            >
-              {{ choice.label }}
-            </span>
-          </label>
-        </div>
-      </fieldset>
-
-      <fieldset class="mt-8">
-        <legend class="text-body-md font-bold text-ink">{{ t('memory.level.title') }}</legend>
-        <div class="mt-3 flex flex-wrap gap-2">
-          <label
-            v-for="level in levels"
-            :key="level.id"
-            class="relative"
-            :class="isPlayable(level) ? 'cursor-pointer' : 'cursor-not-allowed opacity-40'"
-          >
-            <input
-              v-model="selectedId"
-              type="radio"
-              name="memory-level"
-              class="peer sr-only"
-              :value="level.id"
-              :disabled="!isPlayable(level)"
-            />
-            <span
-              class="block px-5 py-3 rounded-card border border-line text-body-md font-semibold text-ink-2 tabular-nums transition-colors peer-checked:border-primary peer-checked:text-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary"
-            >
-              {{ level.size }} × {{ level.size }}
-            </span>
-          </label>
-        </div>
-      </fieldset>
-
-      <Button
-        variant="btn-blue"
-        class="mt-6 w-full sm:w-auto sm:px-10"
-        :disabled="!selected || !isPlayable(selected)"
-        @click="start"
-      >
-        {{ t('memory.start') }}
-      </Button>
-
-      <section class="mt-12" aria-labelledby="memory-ranking-title">
-        <h2 id="memory-ranking-title" class="text-body-lg font-bold text-ink">
-          {{ t('memory.ranking.title') }}
-          <span v-if="selected" class="text-ink-3 font-normal tabular-nums">
-            · {{ selected.size }} × {{ selected.size }}
-          </span>
-        </h2>
-        <div class="mt-3">
-          <div v-if="rankingLoading" class="py-8"><Loading /></div>
-          <MemoryRankingList v-else :rankings="rankings" />
-        </div>
-      </section>
-    </template>
   </div>
 </template>

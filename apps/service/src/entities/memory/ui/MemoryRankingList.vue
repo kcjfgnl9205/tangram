@@ -10,13 +10,16 @@ interface Props {
 }
 const { highlightRank = null } = defineProps<Props>()
 const { t } = useI18n()
+
+// 1~3위는 메달로 — 숫자만 보여 주는 것보다 한눈에 들어온다
+const MEDALS = ['🥇', '🥈', '🥉']
 </script>
 
 <template>
-  <p v-if="rankings.length === 0" class="py-8 text-center text-body-md text-ink-3">
+  <p v-if="rankings.length === 0" class="py-8 text-center text-body-md text-neutral-500">
     {{ t('memory.ranking.empty') }}
   </p>
-  <table v-else class="w-full border-collapse text-body-sm">
+  <table v-else class="w-full border-collapse text-body-md">
     <caption class="sr-only">
       {{ t('memory.ranking.title') }}
     </caption>
@@ -33,9 +36,12 @@ const { t } = useI18n()
         v-for="(row, i) in rankings"
         :key="row.id"
         class="border-b border-line"
-        :class="highlightRank === i + 1 ? 'bg-surface-sub font-bold' : ''"
+        :class="highlightRank === i + 1 ? 'bg-amber-100 font-bold' : ''"
       >
-        <td class="py-2.5 text-center tabular-nums">{{ i + 1 }}</td>
+        <td class="py-2.5 text-center tabular-nums">
+          <span v-if="MEDALS[i]" aria-hidden="true">{{ MEDALS[i] }}</span>
+          <span :class="MEDALS[i] ? 'sr-only' : ''">{{ i + 1 }}</span>
+        </td>
         <td class="py-2.5 text-ink truncate max-w-[10ch]">{{ row.nickname }}</td>
         <td class="py-2.5 text-right tabular-nums">
           {{ t('memory.seconds', { value: formatElapsed(row.elapsed_ms) }) }}

@@ -222,9 +222,9 @@
   },
   "memory": {
     "title": "Memory Game",
-    "lead": "Find every matching pair of cards. The faster and with fewer flips, the higher you rank.",
+    "lead": "Find the matching cards! The faster you go and the fewer flips you use, the higher you rank.",
     "start": "Start",
-    "hint": "Tap a card to start. The timer begins on your first flip.",
+    "hint": "Tap a card to start! The timer begins on your first flip.",
     "exit": "Back to levels",
     "empty": "No game is available yet.",
     "loadFail": "Couldn't load the game. Please try again later.",
@@ -242,13 +242,13 @@
       "matched": "Card {n}, matched"
     },
     "result": {
-      "title": "Complete!",
-      "ranked": "Rank #{rank}! You can join the leaderboard",
+      "title": "You matched them all!",
+      "ranked": "You're #{rank}! Leave your name on the board",
       "nickname": "Nickname (2–10 characters)",
       "nicknameRule": "Nickname must be {min}–{max} characters.",
       "register": "Submit score",
-      "registered": "Registered at #{rank}!",
-      "notRanked": "You missed the top 10 this time. Try again!",
+      "registered": "You're on the board at #{rank}!",
+      "notRanked": "Not in the top 10 this time. Try again!",
       "submitFail": "Couldn't submit. Please try again later.",
       "retry": "Play again",
       "levels": "Choose level",
@@ -267,6 +267,6 @@
       "title": "Category",
       "all": "Random"
     },
-    "previewHint": "Memorize the cards!"
+    "previewHint": "Remember where the cards are! 👀"
   }
 }

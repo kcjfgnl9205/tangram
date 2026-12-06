@@ -55,19 +55,26 @@ const gapClass = computed(() => (props.size >= 8 ? 'gap-1' : 'gap-2'))
 </script>
 
 <template>
-  <div class="w-full max-w-[560px] mx-auto">
-    <div class="flex items-center justify-between mb-3 text-body-md text-ink-2">
-      <span>{{ t('memory.stat.time') }}
-        <strong class="text-ink tabular-nums">
+  <!-- 폭은 화면 폭과 남은 높이 중 작은 쪽에 맞춘다 — 세로로 스크롤하지 않고 판 전체가 보이게 -->
+  <div class="mx-auto w-[min(100%,calc(100dvh-19rem))] min-w-[min(100%,340px)] max-w-[820px]">
+    <div class="flex items-center justify-between gap-2 mb-4 text-body-md text-neutral-600">
+      <span class="px-4 py-2 rounded-full bg-white shadow-sm font-medium">
+        <span aria-hidden="true">⏱</span> {{ t('memory.stat.time') }}
+        <strong class="ml-1 text-neutral-800 tabular-nums">
           {{ t('memory.seconds', { value: formatElapsed(game.elapsedMs.value) }) }}
         </strong>
       </span>
-      <span>{{ t('memory.stat.moves') }}
-        <strong class="text-ink tabular-nums">{{ game.moves.value }}</strong>
+      <span class="px-4 py-2 rounded-full bg-white shadow-sm font-medium">
+        <span aria-hidden="true">👆</span> {{ t('memory.stat.moves') }}
+        <strong class="ml-1 text-neutral-800 tabular-nums">{{ game.moves.value }}</strong>
       </span>
     </div>
 
-    <div class="grid" :class="gapClass" :style="gridStyle">
+    <div
+      class="grid p-3 rounded-3xl bg-white/70 border-2 border-white shadow-sm"
+      :class="gapClass"
+      :style="gridStyle"
+    >
       <MemoryCard
         v-for="(card, i) in game.cards.value"
         :key="i"
@@ -80,7 +87,7 @@ const gapClass = computed(() => (props.size >= 8 ? 'gap-1' : 'gap-2'))
 
     <p
       v-if="game.status.value === 'preview' || game.status.value === 'ready'"
-      class="mt-4 text-center text-body-sm text-ink-3"
+      class="mt-5 mx-auto w-fit px-5 py-2.5 rounded-full bg-amber-100 text-center text-body-md font-bold text-amber-800"
       role="status"
     >
       {{ game.status.value === 'preview' ? t('memory.previewHint') : t('memory.hint') }}
@@ -89,7 +96,7 @@ const gapClass = computed(() => (props.size >= 8 ? 'gap-1' : 'gap-2'))
     <div v-if="game.status.value === 'finished'" class="mt-6 flex flex-wrap justify-center gap-2">
       <Loading v-if="!game.result.value" size="sm" />
       <template v-else>
-        <Button variant="btn-blue" @click="openResult">{{ t('memory.result.view') }}</Button>
+        <Button variant="btn-blue" class="min-h-12 px-6 text-body-md font-bold" @click="openResult">{{ t('memory.result.view') }}</Button>
         <Button variant="btn-default" @click="$emit('retry')">{{ t('memory.result.retry') }}</Button>
         <Button variant="btn-default" @click="$emit('exit')">{{ t('memory.result.levels') }}</Button>
       </template>
@@ -97,7 +104,7 @@ const gapClass = computed(() => (props.size >= 8 ? 'gap-1' : 'gap-2'))
     <div v-else class="mt-4 text-center">
       <button
         type="button"
-        class="text-body-sm text-ink-3 underline hover:text-ink-2"
+        class="min-h-11 px-4 text-body-md text-neutral-500 underline hover:text-neutral-700"
         @click="$emit('exit')"
       >
         {{ t('memory.exit') }}

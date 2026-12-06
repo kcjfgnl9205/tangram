@@ -6,6 +6,7 @@ import { loginRoute } from '@/pages/login'
 import { signupRoute } from '@/pages/signup'
 import { shopRoute } from '@/pages/shop'
 import { memoryRoute } from '@/pages/memory'
+import { faqRoute } from '@/pages/faq'
 import { SHOP_ENABLED } from '@/shared/config/features'
 import { errorRoute } from '@/pages/error'
 import { notFoundRoute } from '@/pages/not-found'
@@ -24,6 +25,7 @@ const routes = [
       loginRoute,
       signupRoute,
       memoryRoute,
+      faqRoute,
       // 공개 전까지 등록하지 않는다 — 주소를 직접 쳐도 catch-all 이 404 로 보낸다
       ...(SHOP_ENABLED ? [shopRoute] : []),
       errorRoute,

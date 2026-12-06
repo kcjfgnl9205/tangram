@@ -1,9 +1,9 @@
 {
   "meta": {
     "home": {
-      "title": "Online Tangram",
-      "description": "Play the traditional Tangram puzzle online — arrange seven pieces into countless shapes. A classic game that builds creativity, spatial reasoning, and focus for kids and adults alike.",
-      "keywords": "tangram, online tangram, tangram puzzle, seven-piece puzzle, shape puzzle, spatial reasoning, brain training, educational tangram, kids tangram"
+      "title": "PUZMU | Puzzle & Brain Games",
+      "description": "A collection of puzzle and brain games you can play right away without signing up — Tangram, memory card matching and more. Build focus, memory, and spatial reasoning for kids and adults.",
+      "keywords": "puzzle games, brain games, kids games, tangram, memory game, card matching, memory training, educational games, online games"
     },
     "tangram": {
       "title": "Tangram",
@@ -43,6 +43,11 @@
       "title": "Memory Card Game",
       "description": "Flip cards and match the pairs. Pick a level and climb the leaderboard.",
       "keywords": "memory game, card matching, concentration game, pairs game"
+    },
+    "faq": {
+      "title": "FAQ | PUZMU",
+      "description": "Frequently asked questions about PUZMU, Tangram and the Memory Game, grouped by topic.",
+      "keywords": "FAQ, how to play tangram, memory game rules, leaderboard"
     }
   }
 }

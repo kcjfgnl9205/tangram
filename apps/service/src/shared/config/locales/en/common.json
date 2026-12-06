@@ -1,0 +1,28 @@
+{
+  "header": {
+    "tangram": "Tangram",
+    "logout": "Logout",
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "nav": {
+      "puzzles": "Puzzles",
+      "shop": "Where to buy",
+      "memory": "Memory Game"
+    }
+  },
+  "footer": {
+    "description": "Bringing classic geometric puzzles to the modern web. Play, learn, and create.",
+    "games": {
+      "title": "Games",
+      "tangram": "Tangram"
+    },
+    "creator": {
+      "title": "Creator",
+      "about": "About",
+      "contact": "Contact"
+    },
+    "howTo": "How it works",
+    "faq": "FAQ",
+    "shop": "Where to buy"
+  }
+}

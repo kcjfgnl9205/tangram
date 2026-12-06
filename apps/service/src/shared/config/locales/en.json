@@ -1,0 +1,272 @@
+{
+  "common": {
+    "copy": {
+      "success": "Link copied to clipboard!",
+      "error": "Failed to copy the link. Please try again."
+    },
+    "toast": {
+      "close": "Dismiss notification"
+    }
+  },
+  "home": {
+    "hero": {
+      "badge": "No sign-up needed",
+      "title": "Make anything\nfrom seven pieces",
+      "lead": "A cat, a house, a boat. Just drag the pieces into place. Solve on screen, or print it on paper.",
+      "ctaPlay": "Browse puzzles",
+      "ctaPrint": "Get printables",
+      "note": "Runs in your browser — nothing to install or pay for.",
+      "shotAlt": "Tangram play screen — the shape to match on the left, seven scattered pieces on the right"
+    },
+    "popular": {
+      "title": "Popular puzzles",
+      "sub": "Tap one to start solving",
+      "seeAll": "See all"
+    },
+    "modes": {
+      "eyebrow": "Two ways to use it",
+      "title": "On screen, or on paper",
+      "sub": "Different people need different screens",
+      "kid": {
+        "title": "For kids solving alone",
+        "desc": "Works even before they can read.",
+        "point1": "Difficulty shown as shapes, not numbers",
+        "point2": "Sound and vibration when a piece fits",
+        "point3": "No scores, no failure states",
+        "cta": "Pick a puzzle"
+      },
+      "adult": {
+        "title": "For planning a lesson",
+        "desc": "Pick what you need and print it all at once.",
+        "point1": "Filter by difficulty and theme",
+        "point2": "Bundle several into one PDF",
+        "point3": "Include answer sheets if you want",
+        "cta": "Open print view"
+      }
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Three steps, that is all",
+      "step1": {
+        "title": "Pick a puzzle",
+        "desc": "Filter by difficulty and theme to find a shape."
+      },
+      "step2": {
+        "title": "Fit the pieces",
+        "desc": "Drag, rotate and flip to fill the outline."
+      },
+      "step3": {
+        "title": "Finish or print",
+        "desc": "Solve it on screen, or download a PDF."
+      }
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "signup": {
+        "q": "Do I need an account?",
+        "a": "No. Solving, creating and downloading PDFs all work without signing up."
+      },
+      "age": {
+        "q": "What age is it for?",
+        "a": "Easy puzzles work from about age five. Difficulty is shown as shapes rather than words, so kids who cannot read yet can still choose."
+      },
+      "print": {
+        "q": "What does the printout look like?",
+        "a": "An A4 sheet with the puzzle and an answer page. You can bundle several puzzles into one file."
+      },
+      "create": {
+        "q": "Can I make my own?",
+        "a": "Yes. Arrange the pieces and save — it appears under community puzzles. Good ones get promoted to the featured list."
+      },
+      "school": {
+        "q": "Can I use it in a classroom?",
+        "a": "Yes. You are free to use the printouts as teaching material."
+      }
+    },
+    "closing": {
+      "title": "Give it a try",
+      "sub": "No sign-up, no install, no payment.",
+      "cta": "Browse puzzles"
+    }
+  },
+  "login": {
+    "title": "Login",
+    "success": "You are logged in.",
+    "fail": "Login failed",
+    "button": {
+      "submit": "Login",
+      "signUp": "Sign Up"
+    }
+  },
+  "signUp": {
+    "title": "Sign Up",
+    "success": "Sign up successful.",
+    "fail": "Sign up failed",
+    "button": {
+      "submit": "Sign Up",
+      "login": "Login"
+    }
+  },
+  "tangram": {
+    "title": "Tangram",
+    "list": {
+      "select": "Select",
+      "cancel": "Cancel",
+      "delete": "Delete ({count})",
+      "deleteConfirm": "Delete the {count} selected tangram puzzle(s)?",
+      "deleteSuccess": "Deleted {count} tangram puzzle(s).",
+      "deleteFail": "Failed to delete.",
+      "title": "Puzzles",
+      "tabsLabel": "Puzzle type",
+      "modeLabel": "View mode",
+      "levelLabel": "Difficulty",
+      "tab": {
+        "official": "Featured",
+        "community": "Everyone's"
+      },
+      "mode": {
+        "play": "Solve",
+        "print": "Print"
+      },
+      "empty": "No puzzles match these filters yet.",
+      "selectedCount": "{count} selected",
+      "clearSelection": "Clear",
+      "printSelected": "Print as one PDF",
+      "create": "Create puzzle",
+      "printFilename": "tangram-worksheets.pdf",
+      "printSuccess": "Saved {count} sheet(s) as PDF.",
+      "printPartial": "Saved {count} sheet(s); {failed} failed.",
+      "printFail": "Could not create the PDF.",
+      "printOneFilename": "tangram-{name}.pdf"
+    },
+    "detail": {
+      "accuracy": "Accuracy",
+      "showAccuracy": "Show Accuracy",
+      "solved": {
+        "title": "You solved it! 🎉",
+        "duration": "Time Taken",
+        "retry": "Retry",
+        "confirm": "OK"
+      },
+      "toolbar": {
+        "horizontalFlip": "Horizontal Flip",
+        "verticalFlip": "Vertical Flip",
+        "answerPreview": "Answer Preview",
+        "leftRotate": "Rotate Left (Hold to Continue)",
+        "rightRotate": "Rotate Right (Hold to Continue)",
+        "reset": "Reset",
+        "linkCopy": "Copy link",
+        "downloadPdf": "Download PDF"
+      }
+    },
+    "badge": {
+      "easy": "Easy",
+      "normal": "Normal",
+      "hard": "Hard"
+    },
+    "playground": {
+      "disclaimer1": "Your tangram will be published without sign-in and can be used freely by anyone.",
+      "disclaimer2": "As a public service, copyrights of registered content are not protected, and entries may be removed without notice by administrators per the service policy.",
+      "save": {
+        "title": "Save Tangram",
+        "description": "Save your tangram so others can solve it.",
+        "difficulty": "Difficulty",
+        "submit": "Save",
+        "cancel": "Cancel",
+        "close": "Close",
+        "success": "Saved.",
+        "fail": "Failed to save.",
+        "limitReached": "You can create up to {limit} tangrams per day. Please try again tomorrow.",
+        "level1": "1 (Very Easy)",
+        "level2": "2 (Easy)",
+        "level3": "3 (Normal)",
+        "level4": "4 (Hard)",
+        "level5": "5 (Very Hard)",
+        "titleLabel": "Title",
+        "titlePlaceholder": "e.g. Cat, Rocket, My House",
+        "titleRequired": "Please enter a title.",
+        "titleTooLong": "Title can be up to {max} characters."
+      }
+    },
+    "untitled": "Untitled puzzle",
+    "level": {
+      "all": "All",
+      "easy": "Easy",
+      "normal": "Normal",
+      "hard": "Hard"
+    },
+    "card": {
+      "print": "Print {name}",
+      "views": "Views",
+      "downloads": "Prints"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "subTitle": "Sorry, we couldn’t find the page you’re looking for.",
+    "button": "Go back home"
+  },
+  "error": {
+    "button": "Go back home"
+  },
+  "shop": {
+    "title": "Where to buy a tangram set",
+    "lead": "If cutting them out is a hassle, a physical set works too. Pick a shop below.",
+    "affiliateNotice": "This page contains affiliate links. If you buy through a link marked \"Affiliate\", we receive a commission on part of the purchase amount. It costs you nothing extra.",
+    "disclaimer": "Availability, price and stock depend on each shop. Purchases and delivery are handled by the shop.",
+    "empty": "No shops have been added yet.",
+    "loadFail": "Could not load the shop list. Please try again shortly.",
+    "opensNewTab": "Opens in a new tab",
+    "affiliateBadge": "Affiliate",
+    "affiliateItemTitle": "Affiliate link — we earn a commission if you buy through it"
+  },
+  "memory": {
+    "title": "Memory Game",
+    "lead": "Find the matching cards! The faster you go and the fewer flips you use, the higher you rank.",
+    "start": "Start",
+    "hint": "Tap a card to start!",
+    "empty": "No game is available yet.",
+    "loadFail": "Couldn't load the game. Please try again later.",
+    "seconds": "{value}s",
+    "level": {
+      "title": "Level"
+    },
+    "stat": {
+      "time": "Time",
+      "moves": "Moves"
+    },
+    "card": {
+      "closed": "Card {n}, face down",
+      "open": "Card {n}, face up",
+      "matched": "Card {n}, matched"
+    },
+    "result": {
+      "title": "You matched them all!",
+      "ranked": "You're #{rank}! Leave your name on the board",
+      "nickname": "Nickname (2–10 characters)",
+      "nicknameRule": "Nickname must be {min}–{max} characters.",
+      "register": "Submit score",
+      "registered": "You're on the board at #{rank}!",
+      "notRanked": "Not in the top 10 this time. Try again!",
+      "submitFail": "Couldn't submit. Please try again later.",
+      "retry": "Play again",
+      "levels": "Choose level",
+      "close": "Close",
+      "view": "View result"
+    },
+    "ranking": {
+      "title": "Leaderboard",
+      "empty": "No records yet. Be the first!",
+      "rank": "Rank",
+      "nickname": "Nickname",
+      "time": "Time",
+      "moves": "Moves"
+    },
+    "category": {
+      "title": "Category",
+      "all": "Random"
+    },
+    "previewHint": "Remember where the cards are!",
+    "leave": "Exit"
+  }
+}

@@ -11,9 +11,10 @@ const tangrams = ref<Tangram[]>([])
 const isLoading = ref(false)
 const error = ref<string | null>(null)
 const currentPage = ref(1)
-const pageSize = 12
+const PAGE_SIZES = [12, 24, 48, 100] as const
+const pageSize = ref<number>(PAGE_SIZES[0])
 const totalTangrams = ref(0)
-const totalPages = computed(() => Math.ceil(totalTangrams.value / pageSize))
+const totalPages = computed(() => Math.ceil(totalTangrams.value / pageSize.value))
 
 type FilterId = 'all' | 'official' | 'community'
 const FILTERS: { id: FilterId; label: string; official?: boolean }[] = [
@@ -26,14 +27,26 @@ const filter = ref<FilterId>('all')
 const searchInput = ref('')
 const search = ref('')
 
+// 선택은 지금 보이는 페이지 안에서만 유지한다 — 보이지 않는 행이 함께 지워지지 않도록 다시 조회할 때마다 비운다
+const selectedIds = ref<number[]>([])
+const isAllSelected = computed(
+  () => tangrams.value.length > 0 && selectedIds.value.length === tangrams.value.length,
+)
+const isBulkDeleting = ref(false)
+
+const toggleSelectAll = () => {
+  selectedIds.value = isAllSelected.value ? [] : tangrams.value.map((t) => t.id)
+}
+
 const modalStore = useModalStore()
 
 async function loadTangrams() {
   isLoading.value = true
   error.value = null
+  selectedIds.value = []
   try {
     const official = FILTERS.find((f) => f.id === filter.value)?.official
-    const result = await fetchTangrams(currentPage.value, pageSize, {
+    const result = await fetchTangrams(currentPage.value, pageSize.value, {
       official,
       search: search.value,
     })
@@ -81,6 +94,32 @@ const handleDeleteClick = async (id: number) => {
   }
 }
 
+const handleBulkDelete = async () => {
+  const ids = [...selectedIds.value]
+  if (ids.length === 0) return
+  if (
+    !confirm(`선택한 ${ids.length}개를 삭제하시겠습니까? R2 스토리지의 파일도 함께 삭제됩니다.`)
+  ) {
+    return
+  }
+
+  isBulkDeleting.value = true
+  let failed = 0
+  // 행마다 R2 삭제 + soft delete 를 하는 기존 deleteTangram 을 그대로 쓴다. 엣지 함수 동시 호출을 피하려고 순차 실행
+  for (const id of ids) {
+    const result = await deleteTangram(id).catch(() => ({ error: 'unknown' }))
+    if (result.error) failed++
+  }
+  isBulkDeleting.value = false
+
+  alert(
+    failed
+      ? `${ids.length - failed}개 삭제, ${failed}개 실패했습니다`
+      : `${ids.length}개 삭제되었습니다`,
+  )
+  loadTangrams()
+}
+
 // 필터와 페이지를 한 번에 바꿔도 watch 가 한 틱에 묶여 한 번만 조회한다
 const handleFilterChange = (id: FilterId) => {
   filter.value = id
@@ -92,7 +131,11 @@ const handleSearch = () => {
   currentPage.value = 1
 }
 
-watch([currentPage, filter, search], loadTangrams)
+const handlePageSizeChange = () => {
+  currentPage.value = 1
+}
+
+watch([currentPage, filter, search, pageSize], loadTangrams)
 onMounted(loadTangrams)
 </script>
 
@@ -116,22 +159,41 @@ onMounted(loadTangrams)
       <button type="submit" class="btn-primary text-sm">검색</button>
     </form>
 
-    <!-- 추천/모두의 도안 필터 -->
-    <div class="mb-4 flex gap-2" role="group" aria-label="도안 구분 필터">
-      <button
-        v-for="f in FILTERS"
-        :key="f.id"
-        type="button"
-        :aria-pressed="filter === f.id"
-        class="rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors"
-        :class="
-          filter === f.id
-            ? 'border-blue-600 bg-blue-600 text-white'
-            : 'border-gray-300 text-gray-700 hover:bg-gray-50'
-        "
-        @click="handleFilterChange(f.id)"
+    <!-- 추천/모두의 도안 필터 + 선택 삭제 -->
+    <div class="mb-4 flex flex-wrap items-center gap-2">
+      <div class="flex gap-2" role="group" aria-label="도안 구분 필터">
+        <button
+          v-for="f in FILTERS"
+          :key="f.id"
+          type="button"
+          :aria-pressed="filter === f.id"
+          class="rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors"
+          :class="
+            filter === f.id
+              ? 'border-blue-600 bg-blue-600 text-white'
+              : 'border-gray-300 text-gray-700 hover:bg-gray-50'
+          "
+          @click="handleFilterChange(f.id)"
+        >
+          {{ f.label }}
+        </button>
+      </div>
+      <label for="tangramPageSize" class="sr-only">페이지당 개수</label>
+      <select
+        id="tangramPageSize"
+        v-model.number="pageSize"
+        class="input-base ml-auto w-auto text-sm"
+        @change="handlePageSizeChange"
       >
-        {{ f.label }}
+        <option v-for="size in PAGE_SIZES" :key="size" :value="size">{{ size }}개씩 보기</option>
+      </select>
+      <button
+        type="button"
+        class="btn-danger text-sm"
+        :disabled="selectedIds.length === 0 || isBulkDeleting"
+        @click="handleBulkDelete"
+      >
+        {{ isBulkDeleting ? '삭제 중...' : `선택 삭제 (${selectedIds.length})` }}
       </button>
     </div>
 
@@ -161,6 +223,17 @@ onMounted(loadTangrams)
           <tr
             class="bg-gray-50 text-left text-xs font-semibold uppercase tracking-wider text-gray-600"
           >
+            <th class="table-header w-10">
+              <input
+                type="checkbox"
+                class="w-4 h-4 rounded border-gray-300 cursor-pointer"
+                aria-label="현재 페이지 전체 선택"
+                :checked="isAllSelected"
+                :indeterminate="selectedIds.length > 0 && !isAllSelected"
+                :disabled="isBulkDeleting"
+                @change="toggleSelectAll"
+              />
+            </th>
             <th class="table-header">썸네일</th>
             <th class="table-header">구분</th>
             <th class="table-header">Key / 제목</th>
@@ -175,6 +248,16 @@ onMounted(loadTangrams)
             :key="tangram.id"
             class="border-b border-gray-200 hover:bg-gray-50"
           >
+            <td class="table-cell w-10">
+              <input
+                v-model="selectedIds"
+                type="checkbox"
+                class="w-4 h-4 rounded border-gray-300 cursor-pointer"
+                :value="tangram.id"
+                :aria-label="`${tangram.key || tangram.title || tangram.id} 선택`"
+                :disabled="isBulkDeleting"
+              />
+            </td>
             <td class="table-cell w-24 p-2">
               <div class="h-16 w-24 overflow-hidden rounded-lg bg-gray-100">
                 <img

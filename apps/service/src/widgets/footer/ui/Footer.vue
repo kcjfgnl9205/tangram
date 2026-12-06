@@ -27,7 +27,7 @@ const openContact = () => {
           <p class="text-neutral-500 text-body-sm">{{ t('footer.description') }}</p>
         </div>
 
-        <!-- 링크 — 헤더를 '도안 모음' 하나로 줄이면서 이용 방법·FAQ 를 여기로 옮겼다 -->
+        <!-- 링크 -->
         <nav class="flex items-center gap-6 flex-wrap text-body-sm text-neutral-500">
           <router-link
             :to="{ name: RouteNames.TANGRAM_LIST }"
@@ -35,10 +35,16 @@ const openContact = () => {
           >
             {{ t('footer.games.tangram') }}
           </router-link>
-          <router-link :to="{ name: RouteNames.HOME, hash: '#how' }" class="hover:text-neutral-900">
-            {{ t('footer.howTo') }}
+          <router-link
+            :to="{ name: RouteNames.MEMORY }"
+            class="hover:text-neutral-900 [&.router-link-active]:text-neutral-900"
+          >
+            {{ t('footer.games.memory') }}
           </router-link>
-          <router-link :to="{ name: RouteNames.HOME, hash: '#faq' }" class="hover:text-neutral-900">
+          <router-link
+            :to="{ name: RouteNames.FAQ }"
+            class="hover:text-neutral-900 [&.router-link-active]:text-neutral-900"
+          >
             {{ t('footer.faq') }}
           </router-link>
           <router-link

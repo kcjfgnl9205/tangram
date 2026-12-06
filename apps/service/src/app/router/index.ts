@@ -102,7 +102,8 @@ router.beforeEach(async (to, _, next) => {
   }
 
   // Canonical
-  const canonical = (to.meta?.canonical as string) || `https://www.puzmu.com${to.fullPath}`
+  // 쿼리·해시는 빼고 경로만 쓴다 — ?page=2 같은 변형이 별개 페이지로 잡히지 않게
+  const canonical = (to.meta?.canonical as string) || `https://www.puzmu.com${to.path}`
   if (canonical) {
     updateCanonical(canonical)
     updateOgTag('og:url', canonical)

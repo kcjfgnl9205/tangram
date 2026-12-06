@@ -87,15 +87,19 @@ function playFile(path: string) {
   void audio.play().catch(() => {})
 }
 
-const FLIP_SOUND = 'assets/card_flip.mp3'
+const SOUND_FILES = {
+  flip: 'assets/card_flip.mp3',
+  place: 'assets/block-place.mp3',
+} as const
 
-/** 첫 클릭 때 다운로드를 기다리느라 소리가 늦지 않게 게임 시작 시 미리 받는다 */
-export const preloadSfx = () => {
-  loadFile(FLIP_SOUND)
+/** 첫 조작 때 다운로드를 기다리느라 소리가 늦지 않게 화면 진입 시 미리 받는다 */
+export const preloadSfx = (...names: (keyof typeof SOUND_FILES)[]) => {
+  names.forEach((name) => loadFile(SOUND_FILES[name]))
 }
 
 export const sfx = {
-  flip: () => playFile(FLIP_SOUND),
+  flip: () => playFile(SOUND_FILES.flip),
+  place: () => playFile(SOUND_FILES.place),
   // 뒤집는 소리 바로 뒤에 이어지도록 살짝 늦춘다
   match: () =>
     playNotes([

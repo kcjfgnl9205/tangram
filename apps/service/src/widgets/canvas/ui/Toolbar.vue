@@ -5,7 +5,13 @@ import { storeToRefs } from 'pinia'
 import { cloneDeep } from 'lodash-es'
 import { useCanvasStore } from '@/entities/canvas'
 import { useModalStore } from '@/shared/stores/modal.store'
-import { setSymmetryHorizontal, setSymmetryVertical, trackEvent } from '@/shared/lib'
+import {
+  setSymmetryHorizontal,
+  setSymmetryVertical,
+  soundMuted,
+  toggleSoundMuted,
+  trackEvent,
+} from '@/shared/lib'
 import { Icon } from '@/shared/ui'
 import { SettingsModal, SaveModal } from '@/widgets/canvas'
 import { RouteNames } from '@/app/router/router-name'
@@ -58,10 +64,16 @@ const handleSave = () => {
 // playground (자유 놀이) 모드 — currentPuzzle 이 없으면 정답/다운로드는 의미 없음
 const isPlayground = computed(() => !currentPuzzle.value)
 
+// 아이콘은 현재 상태를 보여 준다 — 켜져 있으면 스피커, 꺼져 있으면 X 스피커
+const soundToolbar = computed(() => ({
+  icon: soundMuted.value ? 'sound-off-icon' : 'sound-on-icon',
+  onClick: toggleSoundMuted,
+}))
+
 const toolbars = computed(() => {
-  // playground 모드: 저장 버튼만 노출
+  // playground 모드: 저장·소리 버튼만 노출
   if (isPlayground.value) {
-    return [{ icon: 'save-icon', onClick: handleSave }]
+    return [{ icon: 'save-icon', onClick: handleSave }, soundToolbar.value]
   }
 
   return [
@@ -70,6 +82,7 @@ const toolbars = computed(() => {
     { icon: 'eye-on-icon', onClick: toggleAnswerPreview, isVisible: !isAnswerPreview.value },
     { icon: 'eye-off-icon', onClick: toggleAnswerPreview, isVisible: isAnswerPreview.value },
     { icon: 'setting-icon', onClick: openSettings, isVisible: true },
+    { ...soundToolbar.value, isVisible: true },
   ].filter((item) => item.isVisible)
 })
 

@@ -69,7 +69,7 @@ export function useMemoryGame({ levelId, size, images }: Options) {
     }, previewMs(cards.value.length))
   }
   void runPreview()
-  preloadSfx()
+  preloadSfx('flip')
 
   function begin() {
     status.value = 'playing'

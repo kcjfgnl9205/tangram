@@ -22,6 +22,9 @@ const FILTERS: { id: FilterId; label: string; official?: boolean }[] = [
   { id: 'community', label: '모두의 도안', official: false },
 ]
 const filter = ref<FilterId>('all')
+// 입력 중에는 조회하지 않고, 제출(Enter/버튼) 시점의 값으로만 조회한다
+const searchInput = ref('')
+const search = ref('')
 
 const modalStore = useModalStore()
 
@@ -30,7 +33,10 @@ async function loadTangrams() {
   error.value = null
   try {
     const official = FILTERS.find((f) => f.id === filter.value)?.official
-    const result = await fetchTangrams(currentPage.value, pageSize, official)
+    const result = await fetchTangrams(currentPage.value, pageSize, {
+      official,
+      search: search.value,
+    })
     if (result.error) {
       error.value = result.error
     } else {
@@ -81,7 +87,12 @@ const handleFilterChange = (id: FilterId) => {
   currentPage.value = 1
 }
 
-watch([currentPage, filter], loadTangrams)
+const handleSearch = () => {
+  search.value = searchInput.value.trim()
+  currentPage.value = 1
+}
+
+watch([currentPage, filter, search], loadTangrams)
 onMounted(loadTangrams)
 </script>
 
@@ -91,6 +102,19 @@ onMounted(loadTangrams)
       <h1 class="text-display-md text-gray-900 mb-2">칠교놀이 관리</h1>
       <p class="text-body-md text-gray-600">칠교놀이 콘텐츠를 관리하고 편집합니다</p>
     </div>
+
+    <!-- 검색 -->
+    <form class="mb-4 flex gap-2" role="search" @submit.prevent="handleSearch">
+      <label for="tangramSearch" class="sr-only">Key 또는 제목 검색</label>
+      <input
+        id="tangramSearch"
+        v-model="searchInput"
+        type="search"
+        placeholder="Key 또는 제목으로 검색"
+        class="input-base max-w-sm"
+      />
+      <button type="submit" class="btn-primary text-sm">검색</button>
+    </form>
 
     <!-- 추천/모두의 도안 필터 -->
     <div class="mb-4 flex gap-2" role="group" aria-label="도안 구분 필터">

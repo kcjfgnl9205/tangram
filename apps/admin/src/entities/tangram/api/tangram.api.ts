@@ -4,18 +4,28 @@ import type { Tangram, TangramInsert, TangramUpdate } from '@/shared/types/types
 /**
  * 칠교놀이 목록 조회 (삭제되지 않은 것만)
  */
+export interface TangramListFilter {
+  /** undefined = 전체. true/false 는 서비스의 '추천 도안'/'모두의 도안' 탭과 같은 기준 */
+  official?: boolean
+  /** key(추천 도안) 또는 title(작성자 원문) 부분 일치 */
+  search?: string
+}
+
 export const fetchTangramList = async (
   page: number = 1,
   limit: number = 12,
-  official?: boolean,
+  filter: TangramListFilter = {},
 ): Promise<{ list: Tangram[]; totalCount: number }> => {
   const from = (page - 1) * limit
   const to = from + limit - 1
 
   let query = supabase.from('tangrams').select('*', { count: 'exact' }).is('deleted_at', null)
 
-  // undefined = 전체. true/false 는 서비스의 '추천 도안'/'모두의 도안' 탭과 같은 기준
-  if (official !== undefined) query = query.eq('is_official', official)
+  if (filter.official !== undefined) query = query.eq('is_official', filter.official)
+
+  // PostgREST or() 문법을 깨는 문자(, ( ))와 와일드카드(% _ *)는 검색어에서 뺀다
+  const search = filter.search?.replace(/[,()%_*\\]/g, '').trim()
+  if (search) query = query.or(`key.ilike.%${search}%,title.ilike.%${search}%`)
 
   const { data, error, count } = await query
     .order('created_at', { ascending: false })
@@ -29,10 +39,10 @@ export const fetchTangramList = async (
 export async function fetchTangrams(
   page: number = 1,
   limit: number = 12,
-  official?: boolean,
+  filter: TangramListFilter = {},
 ): Promise<{ tangrams: Tangram[]; total: number; error?: string }> {
   try {
-    const { list, totalCount } = await fetchTangramList(page, limit, official)
+    const { list, totalCount } = await fetchTangramList(page, limit, filter)
     return { tangrams: list, total: totalCount }
   } catch (err) {
     console.error('fetchTangrams error:', err)

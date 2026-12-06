@@ -203,7 +203,11 @@
       "all": "Random"
     },
     "previewHint": "Remember where the cards are!",
-    "leave": "Exit"
+    "leave": "Exit",
+    "sound": {
+      "on": "Turn sound on",
+      "off": "Turn sound off"
+    }
   },
   "faq": {
     "title": "Frequently Asked Questions",

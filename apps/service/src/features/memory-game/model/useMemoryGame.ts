@@ -7,6 +7,7 @@ import {
   submitMemoryScore,
   type MemoryFinishResult,
 } from '@/entities/memory'
+import { preloadSfx, sfx } from '@/shared/lib'
 
 interface Options {
   levelId: number
@@ -68,6 +69,7 @@ export function useMemoryGame({ levelId, size, images }: Options) {
     }, previewMs(cards.value.length))
   }
   void runPreview()
+  preloadSfx()
 
   function begin() {
     status.value = 'playing'
@@ -83,6 +85,7 @@ export function useMemoryGame({ levelId, size, images }: Options) {
     clearInterval(tickTimer)
     elapsedMs.value = performance.now() - startedAt
     status.value = 'finished'
+    sfx.clear()
 
     const id = await sessionId
     try {
@@ -102,10 +105,12 @@ export function useMemoryGame({ levelId, size, images }: Options) {
 
     if (first.pairId === second.pairId) {
       first.matched = second.matched = true
+      sfx.match()
       if (matchedCount.value === cards.value.length) void finish()
       return
     }
 
+    sfx.mismatch()
     locked = true
     mismatchTimer = setTimeout(() => {
       first.flipped = second.flipped = false
@@ -120,6 +125,7 @@ export function useMemoryGame({ levelId, size, images }: Options) {
     if (status.value === 'ready') begin()
 
     card.flipped = true
+    sfx.flip()
     opened.push(index)
     if (opened.length < 2) return
     const pair = opened

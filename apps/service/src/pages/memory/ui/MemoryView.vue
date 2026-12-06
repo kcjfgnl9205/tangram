@@ -14,8 +14,8 @@ import {
   type CategoryChoice,
   type MemoryCardImage,
 } from '@/entities/memory'
-import { MemoryBoard } from '@/features/memory-game'
-import { Button, Loading } from '@/shared/ui'
+import { kid, MemoryBoard } from '@/features/memory-game'
+import { Loading } from '@/shared/ui'
 import type { Locale, MemoryCategory, MemoryLevel, MemoryRanking } from '@/shared/types'
 
 const { t, locale } = useI18n()
@@ -114,25 +114,24 @@ const start = () => {
 </script>
 
 <template>
-  <!-- 어린이가 주 사용자라 밝은 배경 · 큰 글씨 · 큰 버튼으로 간다 -->
-  <div class="flex-1 bg-gradient-to-b from-amber-50 via-sky-50 to-white">
+  <div class="flex-1 bg-amber-50">
     <!-- 플레이 중에는 제목을 걷어 내 판을 최대한 크게 쓴다 -->
     <div
       class="w-full mx-auto px-5 pb-16"
       :class="playing ? 'max-w-[1000px] pt-5' : 'max-w-[760px] pt-10'"
     >
-      <h1 v-if="!playing" class="text-display-md font-extrabold tracking-[-0.03em] text-neutral-800">
-        <span aria-hidden="true">🃏</span> {{ t('memory.title') }}
+      <h1 v-if="!playing" class="text-display-md font-extrabold tracking-[-0.03em] text-ink">
+        {{ t('memory.title') }}
       </h1>
-      <p v-if="!playing" class="mt-3 text-body-lg text-neutral-600">{{ t('memory.lead') }}</p>
+      <p v-if="!playing" class="mt-3 text-body-lg text-ink-2">{{ t('memory.lead') }}</p>
 
       <div v-if="loading" class="py-20"><Loading /></div>
 
-      <p v-else-if="failed" class="py-20 text-center text-body-lg text-neutral-500">
+      <p v-else-if="failed" class="py-20 text-center text-body-lg text-ink-2">
         {{ t('memory.loadFail') }}
       </p>
 
-      <p v-else-if="levels.length === 0" class="py-20 text-center text-body-lg text-neutral-500">
+      <p v-else-if="levels.length === 0" class="py-20 text-center text-body-lg text-ink-2">
         {{ t('memory.empty') }}
       </p>
 
@@ -150,9 +149,9 @@ const start = () => {
 
       <template v-else>
         <fieldset v-if="showCategories" class="mt-8">
-          <legend class="flex items-center gap-2 text-heading-sm font-bold text-neutral-800">
+          <legend class="flex items-center gap-3 text-heading-sm font-bold text-ink">
             <span
-              class="grid place-items-center w-8 h-8 rounded-full bg-orange-500 text-body-md text-white"
+              class="grid place-items-center w-8 h-8 rounded-full bg-ink text-body-md text-white"
               aria-hidden="true"
               >1</span
             >
@@ -175,15 +174,15 @@ const start = () => {
                 :value="choice.value"
                 :disabled="!isCategoryPlayable(choice.value)"
               />
-              <span class="block min-h-14 px-6 py-3 grid place-items-center rounded-2xl border-2 border-amber-200 bg-white text-heading-sm font-bold text-neutral-600 shadow-sm transition-transform duration-150 active:scale-95 peer-checked:border-sky-500 peer-checked:bg-sky-100 peer-checked:text-sky-700 peer-checked:shadow-md peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sky-500">{{ choice.label }}</span>
+              <span :class="kid.chip">{{ choice.label }}</span>
             </label>
           </div>
         </fieldset>
 
         <fieldset class="mt-8">
-          <legend class="flex items-center gap-2 text-heading-sm font-bold text-neutral-800">
+          <legend class="flex items-center gap-3 text-heading-sm font-bold text-ink">
             <span
-              class="grid place-items-center w-8 h-8 rounded-full bg-orange-500 text-body-md text-white"
+              class="grid place-items-center w-8 h-8 rounded-full bg-ink text-body-md text-white"
               aria-hidden="true"
               >{{ showCategories ? 2 : 1 }}</span
             >
@@ -204,10 +203,16 @@ const start = () => {
                 :value="level.id"
                 :disabled="!isPlayable(level)"
               />
-              <span class="block min-h-14 px-6 py-3 grid place-items-center rounded-2xl border-2 border-amber-200 bg-white text-heading-sm font-bold text-neutral-600 shadow-sm transition-transform duration-150 active:scale-95 peer-checked:border-sky-500 peer-checked:bg-sky-100 peer-checked:text-sky-700 peer-checked:shadow-md peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sky-500 tabular-nums">
+              <span :class="[kid.chip, 'tabular-nums']">
                 {{ level.size }} × {{ level.size }}
-                <!-- 별이 많을수록 어렵다 — 숫자를 모르는 저학년도 감으로 고를 수 있게 -->
-                <span class="text-body-sm" aria-hidden="true">{{ '⭐'.repeat(Math.min(i + 1, 5)) }}</span>
+                <!-- 점이 많을수록 어렵다 — 숫자를 모르는 저학년도 감으로 고를 수 있게 -->
+                <span class="flex gap-1" aria-hidden="true">
+                  <span
+                    v-for="n in Math.min(i + 1, 5)"
+                    :key="n"
+                    class="w-2 h-2 rounded-full bg-ink"
+                  />
+                </span>
               </span>
             </label>
           </div>
@@ -215,20 +220,17 @@ const start = () => {
 
         <button
           type="button"
-          class="mt-10 w-full sm:w-auto min-h-16 px-14 rounded-full bg-orange-500 text-heading-sm font-extrabold text-white shadow-[0_6px_0_var(--color-orange-700)] transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-1 active:shadow-[0_2px_0_var(--color-orange-700)] disabled:cursor-not-allowed disabled:bg-neutral-300 disabled:shadow-[0_6px_0_var(--color-neutral-400)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500"
+          :class="[kid.btn, kid.btnPrimary, 'mt-10 w-full sm:w-auto sm:px-14 min-h-16']"
           :disabled="!selected || !isPlayable(selected)"
           @click="start"
         >
-          <span aria-hidden="true">▶</span> {{ t('memory.start') }}
+          {{ t('memory.start') }}
         </button>
 
-        <section
-          class="mt-12 p-5 rounded-3xl bg-white border-2 border-amber-100 shadow-sm"
-          aria-labelledby="memory-ranking-title"
-        >
-          <h2 id="memory-ranking-title" class="text-heading-sm font-bold text-neutral-800">
-            <span aria-hidden="true">🏆</span> {{ t('memory.ranking.title') }}
-            <span v-if="selected" class="text-neutral-500 font-medium tabular-nums">
+        <section :class="[kid.panel, 'mt-12 p-5']" aria-labelledby="memory-ranking-title">
+          <h2 id="memory-ranking-title" class="text-heading-sm font-bold text-ink">
+            {{ t('memory.ranking.title') }}
+            <span v-if="selected" class="text-ink-3 font-medium tabular-nums">
               · {{ selected.size }} × {{ selected.size }}
             </span>
           </h2>

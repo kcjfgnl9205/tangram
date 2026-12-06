@@ -26,7 +26,7 @@ const isOpen = computed(() => props.card.flipped || props.card.matched)
   <!-- 앞뒤 면을 겹쳐 두고 부모를 회전시킨다 — transform 만 움직여 레이아웃이 흔들리지 않는다 -->
   <button
     type="button"
-    class="relative aspect-square w-full perspective-midrange rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+    class="relative aspect-square w-full cursor-pointer perspective-midrange rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
     :aria-label="label"
     :aria-disabled="isOpen"
     @click="$emit('flip')"
@@ -36,7 +36,7 @@ const isOpen = computed(() => props.card.flipped || props.card.matched)
       :class="isOpen ? 'rotate-y-180' : ''"
     >
       <span
-        class="absolute inset-0 grid place-items-center overflow-hidden rounded-2xl border-[3px] border-white bg-gradient-to-br from-sky-400 to-indigo-500 shadow-md backface-hidden"
+        class="absolute inset-0 grid place-items-center overflow-hidden rounded-2xl border-2 border-ink bg-primary shadow-[0_3px_0_var(--color-ink)] backface-hidden"
       >
         <img
           v-if="backImage"
@@ -45,11 +45,11 @@ const isOpen = computed(() => props.card.flipped || props.card.matched)
           class="w-full h-full object-cover"
           draggable="false"
         />
-        <span v-else class="text-heading-md font-extrabold text-white/90" aria-hidden="true">?</span>
+        <span v-else class="text-heading-md font-extrabold text-white" aria-hidden="true">?</span>
       </span>
       <span
-        class="absolute inset-0 overflow-hidden rounded-2xl border-[3px] bg-white shadow-md backface-hidden rotate-y-180 transition-colors duration-150"
-        :class="card.matched ? 'border-emerald-400 bg-emerald-50' : 'border-amber-300'"
+        class="absolute inset-0 overflow-hidden rounded-2xl border-2 border-ink shadow-[0_3px_0_var(--color-ink)] backface-hidden rotate-y-180 transition-colors duration-150"
+        :class="card.matched ? 'bg-tan-5/30' : 'bg-white'"
       >
         <img
           :src="getMemoryImageUrl(card.image)"

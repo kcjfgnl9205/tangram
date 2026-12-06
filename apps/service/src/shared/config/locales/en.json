@@ -224,8 +224,7 @@
     "title": "Memory Game",
     "lead": "Find the matching cards! The faster you go and the fewer flips you use, the higher you rank.",
     "start": "Start",
-    "hint": "Tap a card to start! The timer begins on your first flip.",
-    "exit": "Back to levels",
+    "hint": "Tap a card to start!",
     "empty": "No game is available yet.",
     "loadFail": "Couldn't load the game. Please try again later.",
     "seconds": "{value}s",
@@ -267,6 +266,7 @@
       "title": "Category",
       "all": "Random"
     },
-    "previewHint": "Remember where the cards are! 👀"
+    "previewHint": "Remember where the cards are!",
+    "leave": "Exit"
   }
 }

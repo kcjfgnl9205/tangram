@@ -2,10 +2,11 @@
 import { computed, onBeforeUnmount, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { formatElapsed } from '@/entities/memory'
-import { Button, Loading } from '@/shared/ui'
+import { Loading } from '@/shared/ui'
 import { useModalStore } from '@/shared/stores/modal.store'
 import { useMemoryGame } from '../model/useMemoryGame'
 import MemoryCard from './MemoryCard.vue'
+import { kid } from '../lib/kidStyle'
 import MemoryResultModal from './MemoryResultModal.vue'
 
 interface Props {
@@ -51,30 +52,38 @@ onBeforeUnmount(() => {
 
 const gridStyle = computed(() => ({ gridTemplateColumns: `repeat(${props.size}, minmax(0, 1fr))` }))
 // 칸이 많을수록 간격을 줄여 모바일에서도 카드가 너무 작아지지 않게 한다
-const gapClass = computed(() => (props.size >= 8 ? 'gap-1' : 'gap-2'))
+const gapClass = computed(() => (props.size >= 8 ? 'gap-2' : 'gap-3'))
 </script>
 
 <template>
   <!-- 폭은 화면 폭과 남은 높이 중 작은 쪽에 맞춘다 — 세로로 스크롤하지 않고 판 전체가 보이게 -->
   <div class="mx-auto w-[min(100%,calc(100dvh-19rem))] min-w-[min(100%,340px)] max-w-[820px]">
-    <div class="flex items-center justify-between gap-2 mb-4 text-body-md text-neutral-600">
-      <span class="px-4 py-2 rounded-full bg-white shadow-sm font-medium">
-        <span aria-hidden="true">⏱</span> {{ t('memory.stat.time') }}
-        <strong class="ml-1 text-neutral-800 tabular-nums">
-          {{ t('memory.seconds', { value: formatElapsed(game.elapsedMs.value) }) }}
-        </strong>
-      </span>
-      <span class="px-4 py-2 rounded-full bg-white shadow-sm font-medium">
-        <span aria-hidden="true">👆</span> {{ t('memory.stat.moves') }}
-        <strong class="ml-1 text-neutral-800 tabular-nums">{{ game.moves.value }}</strong>
-      </span>
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <!-- 끝난 뒤에는 아래 버튼 줄에 '난이도 선택' 이 있으니 중복해서 두지 않는다 -->
+      <button
+        v-if="game.status.value !== 'finished'"
+        type="button"
+        class="min-h-10 cursor-pointer rounded-full border-2 border-ink bg-white px-4 text-body-md font-bold text-ink transition-transform duration-150 active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        @click="$emit('exit')"
+      >
+        {{ t('memory.leave') }}
+      </button>
+      <span v-else />
+      <div class="flex gap-2">
+        <span :class="kid.pill">
+          {{ t('memory.stat.time') }}
+          <strong class="ml-1 tabular-nums">
+            {{ t('memory.seconds', { value: formatElapsed(game.elapsedMs.value) }) }}
+          </strong>
+        </span>
+        <span :class="kid.pill">
+          {{ t('memory.stat.moves') }}
+          <strong class="ml-1 tabular-nums">{{ game.moves.value }}</strong>
+        </span>
+      </div>
     </div>
 
-    <div
-      class="grid p-3 rounded-3xl bg-white/70 border-2 border-white shadow-sm"
-      :class="gapClass"
-      :style="gridStyle"
-    >
+    <div class="grid" :class="gapClass" :style="gridStyle">
       <MemoryCard
         v-for="(card, i) in game.cards.value"
         :key="i"
@@ -87,28 +96,25 @@ const gapClass = computed(() => (props.size >= 8 ? 'gap-1' : 'gap-2'))
 
     <p
       v-if="game.status.value === 'preview' || game.status.value === 'ready'"
-      class="mt-5 mx-auto w-fit px-5 py-2.5 rounded-full bg-amber-100 text-center text-body-md font-bold text-amber-800"
+      class="mt-6 mx-auto w-fit rounded-full border-2 border-ink bg-tan-3 px-5 py-2 text-center text-body-md font-bold text-ink"
       role="status"
     >
       {{ game.status.value === 'preview' ? t('memory.previewHint') : t('memory.hint') }}
     </p>
 
-    <div v-if="game.status.value === 'finished'" class="mt-6 flex flex-wrap justify-center gap-2">
+    <div v-if="game.status.value === 'finished'" class="mt-6 flex flex-wrap justify-center gap-3">
       <Loading v-if="!game.result.value" size="sm" />
       <template v-else>
-        <Button variant="btn-blue" class="min-h-12 px-6 text-body-md font-bold" @click="openResult">{{ t('memory.result.view') }}</Button>
-        <Button variant="btn-default" @click="$emit('retry')">{{ t('memory.result.retry') }}</Button>
-        <Button variant="btn-default" @click="$emit('exit')">{{ t('memory.result.levels') }}</Button>
+        <button type="button" :class="[kid.btn, kid.btnPrimary]" @click="openResult">
+          {{ t('memory.result.view') }}
+        </button>
+        <button type="button" :class="[kid.btn, kid.btnSecondary]" @click="$emit('retry')">
+          {{ t('memory.result.retry') }}
+        </button>
+        <button type="button" :class="[kid.btn, kid.btnSecondary]" @click="$emit('exit')">
+          {{ t('memory.result.levels') }}
+        </button>
       </template>
-    </div>
-    <div v-else class="mt-4 text-center">
-      <button
-        type="button"
-        class="min-h-11 px-4 text-body-md text-neutral-500 underline hover:text-neutral-700"
-        @click="$emit('exit')"
-      >
-        {{ t('memory.exit') }}
-      </button>
     </div>
   </div>
 </template>

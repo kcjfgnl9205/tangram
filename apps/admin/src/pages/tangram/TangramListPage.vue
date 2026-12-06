@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { useModalStore } from '@/shared/stores/modal.store'
+import { Pagination } from '@/shared/ui'
 import { fetchTangrams, deleteTangram } from '@/entities/tangram/api/tangram.api'
 import type { Tangram } from '@/shared/types/types'
 import TangramEditModal from './TangramEditModal.vue'
@@ -12,6 +13,15 @@ const error = ref<string | null>(null)
 const currentPage = ref(1)
 const pageSize = 12
 const totalTangrams = ref(0)
+const totalPages = computed(() => Math.ceil(totalTangrams.value / pageSize))
+
+type FilterId = 'all' | 'official' | 'community'
+const FILTERS: { id: FilterId; label: string; official?: boolean }[] = [
+  { id: 'all', label: '전체' },
+  { id: 'official', label: '추천 도안', official: true },
+  { id: 'community', label: '모두의 도안', official: false },
+]
+const filter = ref<FilterId>('all')
 
 const modalStore = useModalStore()
 
@@ -19,7 +29,8 @@ async function loadTangrams() {
   isLoading.value = true
   error.value = null
   try {
-    const result = await fetchTangrams(currentPage.value, pageSize)
+    const official = FILTERS.find((f) => f.id === filter.value)?.official
+    const result = await fetchTangrams(currentPage.value, pageSize, official)
     if (result.error) {
       error.value = result.error
     } else {
@@ -64,6 +75,13 @@ const handleDeleteClick = async (id: number) => {
   }
 }
 
+// 필터와 페이지를 한 번에 바꿔도 watch 가 한 틱에 묶여 한 번만 조회한다
+const handleFilterChange = (id: FilterId) => {
+  filter.value = id
+  currentPage.value = 1
+}
+
+watch([currentPage, filter], loadTangrams)
 onMounted(loadTangrams)
 </script>
 
@@ -72,6 +90,25 @@ onMounted(loadTangrams)
     <div class="mb-6">
       <h1 class="text-display-md text-gray-900 mb-2">칠교놀이 관리</h1>
       <p class="text-body-md text-gray-600">칠교놀이 콘텐츠를 관리하고 편집합니다</p>
+    </div>
+
+    <!-- 추천/모두의 도안 필터 -->
+    <div class="mb-4 flex gap-2" role="group" aria-label="도안 구분 필터">
+      <button
+        v-for="f in FILTERS"
+        :key="f.id"
+        type="button"
+        :aria-pressed="filter === f.id"
+        class="rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors"
+        :class="
+          filter === f.id
+            ? 'border-blue-600 bg-blue-600 text-white'
+            : 'border-gray-300 text-gray-700 hover:bg-gray-50'
+        "
+        @click="handleFilterChange(f.id)"
+      >
+        {{ f.label }}
+      </button>
     </div>
 
     <!-- 에러 알림 -->
@@ -101,7 +138,8 @@ onMounted(loadTangrams)
             class="bg-gray-50 text-left text-xs font-semibold uppercase tracking-wider text-gray-600"
           >
             <th class="table-header">썸네일</th>
-            <th class="table-header">Key</th>
+            <th class="table-header">구분</th>
+            <th class="table-header">Key / 제목</th>
             <th class="table-header">조회/다운로드</th>
             <th class="table-header">생성일</th>
             <th class="table-header">작업</th>
@@ -127,8 +165,18 @@ onMounted(loadTangrams)
               </div>
             </td>
             <td class="table-cell">
+              <span
+                class="inline-block rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap"
+                :class="
+                  tangram.is_official ? 'bg-blue-50 text-blue-700' : 'bg-gray-100 text-gray-600'
+                "
+              >
+                {{ tangram.is_official ? '추천' : '모두의' }}
+              </span>
+            </td>
+            <td class="table-cell">
               <div class="text-sm font-medium text-gray-900 truncate max-w-[180px]">
-                {{ tangram.key }}
+                {{ tangram.key || tangram.title || '-' }}
               </div>
               <div class="text-caption text-gray-500">{{ String(tangram.id).slice(0, 8) }}...</div>
             </td>
@@ -160,6 +208,10 @@ onMounted(loadTangrams)
     <!-- 빈 상태 -->
     <div v-else class="text-center py-12 bg-gray-50 border border-gray-200 rounded-lg">
       <p class="text-gray-600">칠교놀이가 없습니다</p>
+    </div>
+
+    <div v-if="!isLoading && totalPages > 1" class="mt-6">
+      <Pagination v-model:currentPage="currentPage" :totalPages="totalPages" />
     </div>
   </div>
 </template>

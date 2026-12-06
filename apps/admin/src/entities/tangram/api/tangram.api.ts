@@ -7,14 +7,17 @@ import type { Tangram, TangramInsert, TangramUpdate } from '@/shared/types/types
 export const fetchTangramList = async (
   page: number = 1,
   limit: number = 12,
+  official?: boolean,
 ): Promise<{ list: Tangram[]; totalCount: number }> => {
   const from = (page - 1) * limit
   const to = from + limit - 1
 
-  const { data, error, count } = await supabase
-    .from('tangrams')
-    .select('*', { count: 'exact' })
-    .is('deleted_at', null)
+  let query = supabase.from('tangrams').select('*', { count: 'exact' }).is('deleted_at', null)
+
+  // undefined = 전체. true/false 는 서비스의 '추천 도안'/'모두의 도안' 탭과 같은 기준
+  if (official !== undefined) query = query.eq('is_official', official)
+
+  const { data, error, count } = await query
     .order('created_at', { ascending: false })
     .range(from, to)
 
@@ -26,9 +29,10 @@ export const fetchTangramList = async (
 export async function fetchTangrams(
   page: number = 1,
   limit: number = 12,
+  official?: boolean,
 ): Promise<{ tangrams: Tangram[]; total: number; error?: string }> {
   try {
-    const { list, totalCount } = await fetchTangramList(page, limit)
+    const { list, totalCount } = await fetchTangramList(page, limit, official)
     return { tangrams: list, total: totalCount }
   } catch (err) {
     console.error('fetchTangrams error:', err)

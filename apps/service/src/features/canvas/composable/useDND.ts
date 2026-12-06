@@ -1,7 +1,13 @@
 import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useCanvasStore } from '@/entities/canvas'
-import { type CommonObject, getCurrentCoordinates, getVertices } from '@/shared/lib'
+import {
+  type CommonObject,
+  getCurrentCoordinates,
+  getVertices,
+  preloadSfx,
+  sfx,
+} from '@/shared/lib'
 import type { Point } from '@/shared/types'
 
 export function useDND() {
@@ -13,6 +19,8 @@ export function useDND() {
   const originalPos = ref<Point | null>(null)
   const dragOrigin = ref<Point | null>(null) // pointerDown 시 포인터 기준점
   const startPositions = ref<Map<string, Point>>(new Map()) // 각 오브젝트의 시작 좌표
+
+  preloadSfx('place')
 
   const onPointerDown = (e: PointerEvent, obj: CommonObject) => {
     try {
@@ -112,6 +120,13 @@ export function useDND() {
           object.y = originalPos.value.y
         }
       }
+
+      // 클릭만 해서 선택한 경우나 캔버스 밖으로 놓아 제자리로 돌아간 경우에는 소리를 내지 않는다
+      const moved = selectedObjects.value.some((o) => {
+        const start = startPositions.value.get(o.id)
+        return start && (start.x !== o.x || start.y !== o.y)
+      })
+      if (moved) sfx.place()
 
       isDrag.value = false
       originalPos.value = null

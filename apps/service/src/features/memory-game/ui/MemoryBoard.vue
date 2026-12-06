@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { formatElapsed } from '@/entities/memory'
 import { Loading } from '@/shared/ui'
+import { soundMuted, toggleSoundMuted } from '@/shared/lib'
 import { useModalStore } from '@/shared/stores/modal.store'
 import { useMemoryGame } from '../model/useMemoryGame'
 import MemoryCard from './MemoryCard.vue'
@@ -70,6 +71,19 @@ const gapClass = computed(() => (props.size >= 8 ? 'gap-2' : 'gap-3'))
       </button>
       <span v-else />
       <div class="flex gap-2">
+        <!-- 라벨은 누르면 일어날 동작을 말한다 — 아이콘만으로는 켜짐/꺼짐이 헷갈린다 -->
+        <button
+          type="button"
+          :class="[
+            kid.pill,
+            'cursor-pointer transition-transform duration-150 active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink',
+          ]"
+          :aria-label="soundMuted ? t('memory.sound.on') : t('memory.sound.off')"
+          :title="soundMuted ? t('memory.sound.on') : t('memory.sound.off')"
+          @click="toggleSoundMuted"
+        >
+          <span aria-hidden="true">{{ soundMuted ? '🔇' : '🔊' }}</span>
+        </button>
         <span :class="kid.pill">
           {{ t('memory.stat.time') }}
           <strong class="ml-1 tabular-nums">

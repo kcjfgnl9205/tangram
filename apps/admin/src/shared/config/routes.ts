@@ -9,6 +9,7 @@ export enum ROUTE_NAME {
   CONTACTS = 'contacts',
   CONTACT_DETAIL = 'contacts-detail',
   SHOP_LINKS = 'shop-links',
+  MEMORY = 'memory',
 
   // Dev/UI routes
   UI_COMPONENTS = 'ui-components',

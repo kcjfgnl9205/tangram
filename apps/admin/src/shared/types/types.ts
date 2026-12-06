@@ -75,3 +75,12 @@ export type TangramPayload = Pick<
 export type ShopLink = Database['public']['Tables']['shop_links']['Row']
 export type ShopLinkInsert = Database['public']['Tables']['shop_links']['Insert']
 export type ShopLinkUpdate = Database['public']['Tables']['shop_links']['Update']
+
+// =====================================
+// 카드 뒤집기 게임 (Memory Game)
+// =====================================
+export type MemoryCardImage = Database['public']['Tables']['memory_card_images']['Row']
+export type MemoryLevel = Database['public']['Tables']['memory_levels']['Row']
+export type MemoryRanking = Database['public']['Tables']['memory_rankings']['Row']
+export type MemoryCategory = Database['public']['Tables']['memory_categories']['Row']
+export type MemoryCategoryInsert = Database['public']['Tables']['memory_categories']['Insert']

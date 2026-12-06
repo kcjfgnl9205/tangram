@@ -9,6 +9,7 @@ export enum RouteNames {
   TANGRAM_CREATE = 'tangramCreate',
 
   SHOP = 'shop', // 실물 칠교 구매처 모음
+  MEMORY = 'memory', // 카드 뒤집기 게임
 
   NOT_FOUND = 'notFound', // 404 페이지
   ERROR = 'error', // 에러 페이지

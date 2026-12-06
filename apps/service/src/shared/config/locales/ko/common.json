@@ -6,7 +6,8 @@
     "openMenu": "메뉴 열기",
     "nav": {
       "puzzles": "도안 모음",
-      "shop": "칠교 사러 가기"
+      "shop": "칠교 사러 가기",
+      "memory": "카드 뒤집기"
     }
   },
   "footer": {

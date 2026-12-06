@@ -219,5 +219,54 @@
     "opensNewTab": "Opens in a new tab",
     "affiliateBadge": "Affiliate",
     "affiliateItemTitle": "Affiliate link — we earn a commission if you buy through it"
+  },
+  "memory": {
+    "title": "Memory Game",
+    "lead": "Find the matching cards! The faster you go and the fewer flips you use, the higher you rank.",
+    "start": "Start",
+    "hint": "Tap a card to start!",
+    "empty": "No game is available yet.",
+    "loadFail": "Couldn't load the game. Please try again later.",
+    "seconds": "{value}s",
+    "level": {
+      "title": "Level"
+    },
+    "stat": {
+      "time": "Time",
+      "moves": "Moves"
+    },
+    "card": {
+      "closed": "Card {n}, face down",
+      "open": "Card {n}, face up",
+      "matched": "Card {n}, matched"
+    },
+    "result": {
+      "title": "You matched them all!",
+      "ranked": "You're #{rank}! Leave your name on the board",
+      "nickname": "Nickname (2–10 characters)",
+      "nicknameRule": "Nickname must be {min}–{max} characters.",
+      "register": "Submit score",
+      "registered": "You're on the board at #{rank}!",
+      "notRanked": "Not in the top 10 this time. Try again!",
+      "submitFail": "Couldn't submit. Please try again later.",
+      "retry": "Play again",
+      "levels": "Choose level",
+      "close": "Close",
+      "view": "View result"
+    },
+    "ranking": {
+      "title": "Leaderboard",
+      "empty": "No records yet. Be the first!",
+      "rank": "Rank",
+      "nickname": "Nickname",
+      "time": "Time",
+      "moves": "Moves"
+    },
+    "category": {
+      "title": "Category",
+      "all": "Random"
+    },
+    "previewHint": "Remember where the cards are!",
+    "leave": "Exit"
   }
 }

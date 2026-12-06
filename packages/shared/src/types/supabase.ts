@@ -42,6 +42,189 @@ export type Database = {
         }
         Relationships: []
       }
+      memory_categories: {
+        Row: {
+          back_image_url: string | null
+          created_at: string
+          id: number
+          is_active: boolean
+          name_en: string
+          name_ja: string
+          name_ko: string
+          sort_order: number
+        }
+        Insert: {
+          back_image_url?: string | null
+          created_at?: string
+          id?: number
+          is_active?: boolean
+          name_en: string
+          name_ja: string
+          name_ko: string
+          sort_order?: number
+        }
+        Update: {
+          back_image_url?: string | null
+          created_at?: string
+          id?: number
+          is_active?: boolean
+          name_en?: string
+          name_ja?: string
+          name_ko?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      memory_card_images: {
+        Row: {
+          category_id: number | null
+          created_at: string
+          deleted_at: string | null
+          id: number
+          image_url: string
+          is_active: boolean
+          sort_order: number
+        }
+        Insert: {
+          category_id?: number | null
+          created_at?: string
+          deleted_at?: string | null
+          id?: number
+          image_url: string
+          is_active?: boolean
+          sort_order?: number
+        }
+        Update: {
+          category_id?: number | null
+          created_at?: string
+          deleted_at?: string | null
+          id?: number
+          image_url?: string
+          is_active?: boolean
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'memory_card_images_category_id_fkey'
+            columns: ['category_id']
+            isOneToOne: false
+            referencedRelation: 'memory_categories'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      memory_levels: {
+        Row: {
+          created_at: string
+          id: number
+          is_active: boolean
+          size: number
+        }
+        Insert: {
+          created_at?: string
+          id?: number
+          is_active?: boolean
+          size: number
+        }
+        Update: {
+          created_at?: string
+          id?: number
+          is_active?: boolean
+          size?: number
+        }
+        Relationships: []
+      }
+      memory_rankings: {
+        Row: {
+          created_at: string
+          elapsed_ms: number
+          id: number
+          level_id: number
+          moves: number
+          nickname: string
+        }
+        Insert: {
+          created_at?: string
+          elapsed_ms: number
+          id?: number
+          level_id: number
+          moves: number
+          nickname: string
+        }
+        Update: {
+          created_at?: string
+          elapsed_ms?: number
+          id?: number
+          level_id?: number
+          moves?: number
+          nickname?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'memory_rankings_level_id_fkey'
+            columns: ['level_id']
+            isOneToOne: false
+            referencedRelation: 'memory_levels'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      memory_sessions: {
+        Row: {
+          elapsed_ms: number | null
+          finished_at: string | null
+          id: string
+          level_id: number
+          moves: number | null
+          started_at: string
+          submitted: boolean
+        }
+        Insert: {
+          elapsed_ms?: number | null
+          finished_at?: string | null
+          id?: string
+          level_id: number
+          moves?: number | null
+          started_at?: string
+          submitted?: boolean
+        }
+        Update: {
+          elapsed_ms?: number | null
+          finished_at?: string | null
+          id?: string
+          level_id?: number
+          moves?: number | null
+          started_at?: string
+          submitted?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'memory_sessions_level_id_fkey'
+            columns: ['level_id']
+            isOneToOne: false
+            referencedRelation: 'memory_levels'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      memory_settings: {
+        Row: {
+          back_image_url: string | null
+          id: number
+          updated_at: string
+        }
+        Insert: {
+          back_image_url?: string | null
+          id?: number
+          updated_at?: string
+        }
+        Update: {
+          back_image_url?: string | null
+          id?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -213,6 +396,19 @@ export type Database = {
         Returns: undefined
       }
       is_admin: { Args: { uid: string }; Returns: boolean }
+      memory_finish: {
+        Args: { p_moves: number; p_session_id: string }
+        Returns: Json
+      }
+      memory_rank_of: {
+        Args: { p_elapsed_ms: number; p_level_id: number; p_moves: number }
+        Returns: number
+      }
+      memory_start: { Args: { p_level_id: number }; Returns: string }
+      memory_submit: {
+        Args: { p_nickname: string; p_session_id: string }
+        Returns: number
+      }
     }
     Enums: {
       [_ in never]: never

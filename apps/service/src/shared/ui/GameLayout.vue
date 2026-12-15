@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useCopyLink } from '@/shared/composables'
 import { provideGameStatus } from './gameStatus'
 
 /**
@@ -13,14 +14,24 @@ import { provideGameStatus } from './gameStatus'
  * 높이에서 헤더(h-16 = 4rem)를 뺀다. 헤더를 숨긴 화면은 headerHeight 로 0 을 넘긴다.
  * 무대 맨 위에는 상태 줄이 늘 한 자리를 차지한다 — 시간이 생겼다 사라져도 판이 튀지 않게.
  * 값은 게임이 useGameStatus() 로 올린다(shared/ui/gameStatus).
+ *
+ * 링크 복사는 제목 줄 바로 아래 띠에 둔다 — 게임마다 설정 길이가 달라도 늘 같은
+ * 자리고, 스크롤 밖(shrink-0)이라 설정이 길어져도 밀려 올라가지 않는다.
+ * 폭을 꽉 채우지 않는 이유 — 같은 모양이면 '게임 시작' 보다 중요해 보인다.
  */
 interface Props {
   /** 펼쳤을 때 속성 패널 폭 (lg 이상에서만 쓰인다) */
   panelWidth?: string
   /** 이 화면 위에 깔린 헤더 높이 — 무대가 화면을 정확히 채우도록 빼 준다 */
   headerHeight?: string
+  /** 공유 링크의 utm_content — 어떤 판/도안에서 눌렀는지 구분할 때만 넘긴다 */
+  shareContent?: string | number
 }
-const props = withDefaults(defineProps<Props>(), { panelWidth: '304px', headerHeight: '4rem' })
+const props = withDefaults(defineProps<Props>(), {
+  panelWidth: '304px',
+  headerHeight: '4rem',
+  shareContent: undefined,
+})
 
 // Tailwind 는 런타임 값을 읽지 못한다 — 유틸은 고정해 두고 값만 CSS 변수로 넘긴다
 const vars = {
@@ -31,6 +42,19 @@ const vars = {
 const { t } = useI18n()
 const open = ref(true)
 const stats = provideGameStatus()
+
+const { handleCopy } = useCopyLink()
+
+const copyLink = () => {
+  const url = new URL(window.location.href)
+  url.searchParams.set('utm_source', 'share')
+  url.searchParams.set('utm_medium', 'copy')
+  url.searchParams.set('utm_campaign', 'game-share')
+  if (props.shareContent !== undefined) {
+    url.searchParams.set('utm_content', String(props.shareContent))
+  }
+  handleCopy(url.toString())
+}
 </script>
 
 <template>
@@ -87,6 +111,7 @@ const stats = provideGameStatus()
         :class="open ? '' : 'lg:hidden'"
       >
         <slot name="panelHeader" />
+
         <button
           type="button"
           class="ml-auto grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-lg text-ink-3 transition-colors hover:bg-surface-sub hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -110,6 +135,26 @@ const stats = provideGameStatus()
               stroke-linejoin="round"
             />
           </svg>
+        </button>
+      </div>
+
+      <!-- 공유 — 모든 게임이 공통으로 갖는다 -->
+      <div v-show="open" class="flex shrink-0 justify-end border-b border-line px-5 py-2">
+        <button
+          type="button"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1.5 text-body-sm text-ink-3 transition-colors hover:bg-surface-sub hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          @click="copyLink"
+        >
+          <svg viewBox="0 0 20 20" fill="none" class="h-4 w-4 shrink-0" aria-hidden="true">
+            <path
+              d="M8.5 11.5a3 3 0 0 0 4.24 0l2.4-2.4a3 3 0 1 0-4.24-4.24l-.86.86M11.5 8.5a3 3 0 0 0-4.24 0l-2.4 2.4a3 3 0 1 0 4.24 4.24l.86-.86"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          {{ t('common.copyLink') }}
         </button>
       </div>
 

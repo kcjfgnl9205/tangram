@@ -136,7 +136,9 @@ const placeholderGrid = computed(() =>
 
     <!-- ───────── 오른쪽(모바일에선 아래): 속성 ───────── -->
     <template #panelHeader>
-      <h1 class="text-body-lg font-semibold text-ink">{{ t('memory.title') }}</h1>
+      <h1 class="min-w-0 flex-1 truncate text-body-lg font-semibold text-ink">
+        {{ t('memory.title') }}
+      </h1>
       <button
         type="button"
         class="grid h-6 w-6 shrink-0 cursor-pointer place-items-center rounded-full border border-line-strong text-body-xs font-semibold text-ink-3 transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"

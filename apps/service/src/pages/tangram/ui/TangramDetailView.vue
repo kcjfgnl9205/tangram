@@ -129,7 +129,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <GameLayout>
+  <GameLayout :share-content="tangram?.key ?? tangram?.id">
     <TangramStage :loaded="loaded" />
 
     <template #panelHeader>

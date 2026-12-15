@@ -13,7 +13,8 @@
     },
     "close": "닫기",
     "sound": "소리",
-    "theme": "테마"
+    "theme": "테마",
+    "copyLink": "링크 복사"
   },
   "home": {
     "badge": "가입 없이 바로 이용",

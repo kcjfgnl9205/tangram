@@ -13,7 +13,8 @@
     },
     "close": "Close",
     "sound": "Sound",
-    "theme": "Theme"
+    "theme": "Theme",
+    "copyLink": "Copy link"
   },
   "home": {
     "badge": "No sign-up needed",

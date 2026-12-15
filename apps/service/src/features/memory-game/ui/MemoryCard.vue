@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { getMemoryImageUrl, type MemoryCardData } from '@/entities/memory'
+import { getMemoryImageUrl, MemoryCardBack, type MemoryCardData } from '@/entities/memory'
 
 interface Props {
   card: MemoryCardData
@@ -26,7 +26,7 @@ const isOpen = computed(() => props.card.flipped || props.card.matched)
   <!-- 앞뒤 면을 겹쳐 두고 부모를 회전시킨다 — transform 만 움직여 레이아웃이 흔들리지 않는다 -->
   <button
     type="button"
-    class="relative aspect-square w-full cursor-pointer perspective-midrange rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+    class="relative aspect-square w-full cursor-pointer perspective-midrange rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     :aria-label="label"
     :aria-disabled="isOpen"
     @click="$emit('flip')"
@@ -35,21 +35,12 @@ const isOpen = computed(() => props.card.flipped || props.card.matched)
       class="absolute inset-0 transform-3d transition-transform duration-300"
       :class="isOpen ? 'rotate-y-180' : ''"
     >
-      <span
-        class="absolute inset-0 grid place-items-center overflow-hidden rounded-2xl border-2 border-ink bg-primary shadow-[0_3px_0_var(--color-ink)] backface-hidden"
-      >
-        <img
-          v-if="backImage"
-          :src="getMemoryImageUrl(backImage)"
-          alt=""
-          class="w-full h-full object-cover"
-          draggable="false"
-        />
-        <span v-else class="text-heading-md font-extrabold text-white" aria-hidden="true">?</span>
+      <span class="absolute inset-0 backface-hidden">
+        <MemoryCardBack :back-image="backImage" />
       </span>
       <span
-        class="absolute inset-0 overflow-hidden rounded-2xl border-2 border-ink shadow-[0_3px_0_var(--color-ink)] backface-hidden rotate-y-180 transition-colors duration-150"
-        :class="card.matched ? 'bg-tan-5/30' : 'bg-white'"
+        class="absolute inset-0 overflow-hidden rounded-xl border shadow-sm backface-hidden rotate-y-180 transition-colors duration-150"
+        :class="card.matched ? 'border-primary/50 bg-primary/5' : 'border-line bg-white'"
       >
         <img
           :src="getMemoryImageUrl(card.image)"

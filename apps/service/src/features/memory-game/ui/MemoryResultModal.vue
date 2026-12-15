@@ -7,7 +7,7 @@ import {
   MemoryRankingList,
   type MemoryFinishResult,
 } from '@/entities/memory'
-import { kid } from '../lib/kidStyle'
+import { Button, Icon } from '@/shared/ui'
 import type { MemoryRanking } from '@/shared/types'
 
 interface Props {
@@ -79,38 +79,44 @@ const handleExit = () => {
 
 <template>
   <div
-    :class="[kid.panel, 'w-[min(90vw,420px)] max-h-[90dvh] overflow-y-auto shadow-[0_8px_0_var(--color-ink)]']"
+    class="max-h-[90dvh] w-[min(92vw,420px)] overflow-y-auto rounded-2xl bg-white shadow-xl"
     role="dialog"
     aria-modal="true"
     aria-labelledby="memory-result-title"
   >
-    <div class="px-6 pt-8 pb-5">
-      <h2
-        id="memory-result-title"
-        class="text-heading-lg font-extrabold text-ink text-center"
+    <div class="relative px-6 pt-7 pb-5">
+      <button
+        type="button"
+        class="absolute top-4 right-4 grid h-8 w-8 cursor-pointer place-items-center rounded-lg text-ink-3 transition-colors hover:bg-surface-sub hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        :aria-label="t('common.close')"
+        @click="emit('close')"
       >
+        <Icon icon="close-icon" class="h-4 w-4" />
+      </button>
+
+      <h2 id="memory-result-title" class="text-center text-heading-md font-semibold text-ink">
         {{ t('memory.result.title') }}
       </h2>
 
       <div class="mt-5 grid grid-cols-2 gap-3 text-center">
-        <div class="rounded-2xl border-2 border-ink bg-sky-200 py-4">
-          <p class="text-body-sm font-bold text-ink mb-1">{{ t('memory.stat.time') }}</p>
-          <p class="text-heading-md font-extrabold text-ink tabular-nums">
+        <div class="rounded-xl border border-line bg-surface-sub py-4">
+          <p class="mb-1 text-body-sm text-ink-3">{{ t('memory.stat.time') }}</p>
+          <p class="text-heading-sm font-semibold text-ink tabular-nums">
             {{ t('memory.seconds', { value: formatElapsed(result.elapsedMs) }) }}
           </p>
         </div>
-        <div class="rounded-2xl border-2 border-ink bg-tan-3/50 py-4">
-          <p class="text-body-sm font-bold text-ink mb-1">{{ t('memory.stat.moves') }}</p>
-          <p class="text-heading-md font-extrabold text-ink tabular-nums">{{ moves }}</p>
+        <div class="rounded-xl border border-line bg-surface-sub py-4">
+          <p class="mb-1 text-body-sm text-ink-3">{{ t('memory.stat.moves') }}</p>
+          <p class="text-heading-sm font-semibold text-ink tabular-nums">{{ moves }}</p>
         </div>
       </div>
 
       <form v-if="canRegister" class="mt-6 space-y-3" @submit.prevent="handleSubmit">
-        <p class="text-center text-body-lg font-extrabold text-ink" role="status">
+        <p class="text-center text-body-md font-semibold text-ink" role="status">
           {{ t('memory.result.ranked', { rank: result.rank }) }}
         </p>
         <div>
-          <label for="memory-nickname" class="block mb-1.5 text-body-md font-bold text-ink">
+          <label for="memory-nickname" class="mb-1.5 block text-body-sm font-medium text-ink-3">
             {{ t('memory.result.nickname') }}
           </label>
           <input
@@ -118,7 +124,7 @@ const handleExit = () => {
             v-model="nickname"
             type="text"
             :maxlength="NICKNAME_MAX"
-            :class="kid.input"
+            class="h-10 w-full rounded-lg border border-line-strong bg-white px-3 text-body-md text-ink outline-none transition-colors focus:border-primary disabled:bg-gray-100 disabled:text-gray-500"
             :disabled="submitting"
             :aria-invalid="error ? 'true' : undefined"
             :aria-describedby="error ? 'memory-nickname-error' : undefined"
@@ -128,23 +134,26 @@ const handleExit = () => {
           <p
             v-if="error"
             id="memory-nickname-error"
-            class="mt-1.5 text-body-sm font-bold text-danger"
+            class="mt-1.5 text-body-sm text-danger"
             role="alert"
           >
             {{ error }}
           </p>
         </div>
-        <button
+        <Button
           type="submit"
-          :class="[kid.btn, kid.btnPrimary, 'w-full']"
+          variant="btn-blue"
+          block
+          class="h-11"
           :disabled="submitting"
+          :is-loading="submitting"
         >
           {{ t('memory.result.register') }}
-        </button>
+        </Button>
       </form>
 
       <template v-else-if="rank !== null">
-        <p class="mt-6 text-center text-body-lg font-extrabold text-ink" role="status">
+        <p class="mt-6 text-center text-body-md font-semibold text-ink" role="status">
           {{ t('memory.result.registered', { rank }) }}
         </p>
         <div class="mt-3">
@@ -157,18 +166,18 @@ const handleExit = () => {
       </p>
     </div>
 
-    <div class="flex gap-3 px-5 pb-3">
-      <button type="button" :class="[kid.btn, kid.btnSecondary, 'flex-1 px-4']" @click="handleExit">
+    <div class="flex gap-2 border-t border-line px-5 py-4">
+      <Button variant="btn-default" block class="h-10" @click="handleExit">
         {{ t('memory.result.levels') }}
-      </button>
-      <button type="button" :class="[kid.btn, kid.btnSecondary, 'flex-1 px-4']" @click="handleRetry">
+      </Button>
+      <Button variant="btn-blue" block class="h-10" @click="handleRetry">
         {{ t('memory.result.retry') }}
-      </button>
+      </Button>
     </div>
-    <div class="px-5 pb-5 text-center">
+    <div class="pb-4 text-center">
       <button
         type="button"
-        class="min-h-11 px-4 text-body-md text-ink-2 underline hover:text-ink"
+        class="cursor-pointer px-4 py-1 text-body-sm text-ink-3 transition-colors hover:text-ink"
         @click="emit('close')"
       >
         {{ t('memory.result.close') }}

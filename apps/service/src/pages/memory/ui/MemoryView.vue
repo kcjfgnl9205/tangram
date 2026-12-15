@@ -5,15 +5,19 @@ import {
   fetchMemoryBackImage,
   fetchMemoryCardImages,
   fetchMemoryLevels,
-  fetchMemoryRankings,
-  MemoryRankingList,
+  MemoryCardBack,
+  MemoryRankingModal,
   pairsOf,
 } from '@/entities/memory'
-import { kid, MemoryBoard } from '@/features/memory-game'
-import { Loading } from '@/shared/ui'
-import type { MemoryLevel, MemoryRanking } from '@/shared/types'
+import { MemoryBoard } from '@/features/memory-game'
+import { soundMuted, toggleSoundMuted } from '@/shared/lib'
+import { Button, GameLayout, Loading, PanelSection, Radio, Toggle } from '@/shared/ui'
+import { useModalStore } from '@/shared/stores/modal.store'
+import MemoryInfoModal from './MemoryInfoModal.vue'
+import type { MemoryLevel } from '@/shared/types'
 
 const { t } = useI18n()
+const modalStore = useModalStore()
 
 const levels = ref<MemoryLevel[]>([])
 const pool = ref<string[]>([])
@@ -26,26 +30,17 @@ const playing = ref(false)
 // 같은 판을 다시 시작할 때 보드를 새로 만들기 위한 키
 const round = ref(0)
 
-const rankings = ref<MemoryRanking[]>([])
-const rankingLoading = ref(false)
-
 // 이미지가 짝 수보다 적으면 그 판은 고를 수 없다
 const isPlayable = (level: MemoryLevel) =>
   pairsOf(level.row_count, level.col_count) <= pool.value.length
 const selected = computed(() => levels.value.find((l) => l.id === selectedId.value) ?? null)
+const ready = computed(() => !loading.value && !failed.value && levels.value.length > 0)
 
-async function loadRankings() {
-  if (selectedId.value === null) return
-  rankingLoading.value = true
-  try {
-    rankings.value = await fetchMemoryRankings(selectedId.value)
-  } catch (e) {
-    console.error(e)
-    rankings.value = []
-  } finally {
-    rankingLoading.value = false
-  }
-}
+// Toggle 은 '켜짐' 을 받는데 저장된 값은 '꺼짐' 이라 뒤집어 넘긴다
+const soundOn = computed({
+  get: () => !soundMuted.value,
+  set: () => toggleSoundMuted(),
+})
 
 onMounted(async () => {
   try {
@@ -63,113 +58,143 @@ onMounted(async () => {
   }
 })
 
-watch([selectedId, playing], () => {
-  if (!playing.value) void loadRankings()
+// 판을 바꾸면 진행 중인 게임을 접고 시작 전 상태로 돌아간다.
+// 바로 새 판을 깔면 하던 판이 말없이 날아가므로, 시작은 한 번 더 누르게 한다.
+watch(selectedId, () => {
+  playing.value = false
 })
 
 const start = () => {
   round.value += 1
   playing.value = true
 }
+
+const openInfo = () => modalStore.onOpen(MemoryInfoModal)
+
+const openRanking = () => {
+  if (!selected.value) return
+  modalStore.onOpen(MemoryRankingModal, {
+    levelId: selected.value.id,
+    rowCount: selected.value.row_count,
+    colCount: selected.value.col_count,
+  })
+}
+
+// 시작 전에도 뒤집힌 카드가 깔려 있는 것처럼 보이게 한다 — MemoryBoard 와 같은 식으로 폭을 잡는다
+const placeholderCells = computed(() =>
+  selected.value ? selected.value.row_count * selected.value.col_count : 0,
+)
+const placeholderWidth = computed(() => {
+  if (!selected.value) return {}
+  const { row_count: rows, col_count: cols } = selected.value
+  return { width: `min(100%, 820px, calc((100dvh - 10rem) * ${cols} / ${rows}))` }
+})
+const placeholderGrid = computed(() =>
+  selected.value
+    ? { gridTemplateColumns: `repeat(${selected.value.col_count}, minmax(0, 1fr))` }
+    : {},
+)
 </script>
 
 <template>
-  <div class="flex-1 bg-white">
-    <!-- 플레이 중에는 제목을 걷어 내 판을 최대한 크게 쓴다 -->
-    <div
-      class="w-full mx-auto px-5 pb-16"
-      :class="playing ? 'max-w-[1000px] pt-5' : 'max-w-[760px] pt-10'"
-    >
-      <h1 v-if="!playing" class="text-display-md font-extrabold tracking-[-0.03em] text-ink">
-        {{ t('memory.title') }}
-      </h1>
-      <p v-if="!playing" class="mt-3 text-body-lg text-ink-2">{{ t('memory.lead') }}</p>
+  <GameLayout>
+    <!-- ───────── 왼쪽(모바일에선 위): 게임 ───────── -->
+    <div v-if="loading" class="py-20"><Loading /></div>
 
-      <div v-if="loading" class="py-20"><Loading /></div>
+    <p v-else-if="failed" class="py-20 text-center text-body-md text-ink-3">
+      {{ t('memory.loadFail') }}
+    </p>
 
-      <p v-else-if="failed" class="py-20 text-center text-body-lg text-ink-2">
-        {{ t('memory.loadFail') }}
-      </p>
+    <p v-else-if="levels.length === 0" class="py-20 text-center text-body-md text-ink-3">
+      {{ t('memory.empty') }}
+    </p>
 
-      <p v-else-if="levels.length === 0" class="py-20 text-center text-body-lg text-ink-2">
-        {{ t('memory.empty') }}
-      </p>
+    <template v-else>
+      <MemoryBoard
+        v-if="playing && selected"
+        :key="round"
+        :level-id="selected.id"
+        :row-count="selected.row_count"
+        :col-count="selected.col_count"
+        :images="pool"
+        :back-image="backImage"
+        @retry="start"
+        @exit="playing = false"
+      />
 
-      <div v-else-if="playing && selected">
-        <MemoryBoard
-          :key="round"
-          :level-id="selected.id"
-          :row-count="selected.row_count"
-          :col-count="selected.col_count"
-          :images="pool"
-          :back-image="backImage"
-          @retry="start"
-          @exit="playing = false"
-        />
+      <div
+        v-else-if="selected"
+        class="mx-auto grid gap-3"
+        :style="[placeholderWidth, placeholderGrid]"
+        aria-hidden="true"
+      >
+        <span v-for="n in placeholderCells" :key="n" class="aspect-square">
+          <MemoryCardBack :back-image="backImage" />
+        </span>
       </div>
+    </template>
 
-      <template v-else>
-        <fieldset class="mt-8">
-          <legend class="flex items-center gap-3 text-heading-sm font-bold text-ink">
-            <span
-              class="grid place-items-center w-8 h-8 rounded-full bg-ink text-body-md text-white"
-              aria-hidden="true"
-              >1</span
-            >
-            {{ t('memory.level.title') }}
-          </legend>
-          <div class="mt-4 flex flex-wrap gap-3">
-            <label
-              v-for="(level, i) in levels"
+    <!-- ───────── 오른쪽(모바일에선 아래): 속성 ───────── -->
+    <template #panelHeader>
+      <h1 class="text-body-lg font-semibold text-ink">{{ t('memory.title') }}</h1>
+      <button
+        type="button"
+        class="grid h-6 w-6 shrink-0 cursor-pointer place-items-center rounded-full border border-line-strong text-body-xs font-semibold text-ink-3 transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        :aria-label="t('memory.info.open')"
+        @click="openInfo"
+      >
+        <span aria-hidden="true">i</span>
+      </button>
+    </template>
+
+    <template #panel>
+      <!-- 판 목록을 못 받았으면 설정도 보여 줄 게 없다 -->
+      <template v-if="ready">
+        <PanelSection :label="t('memory.level.title')">
+          <div class="grid grid-cols-2 gap-x-3 gap-y-2.5">
+            <Radio
+              v-for="level in levels"
               :key="level.id"
-              class="relative"
-              :class="isPlayable(level) ? 'cursor-pointer' : 'cursor-not-allowed opacity-40'"
+              v-model="selectedId"
+              name="memory-level"
+              :value="level.id"
+              :disabled="!isPlayable(level)"
             >
-              <input
-                v-model="selectedId"
-                type="radio"
-                name="memory-level"
-                class="peer sr-only"
-                :value="level.id"
-                :disabled="!isPlayable(level)"
-              />
-              <span :class="[kid.chip, 'tabular-nums']">
-                {{ level.row_count }} × {{ level.col_count }}
-                <!-- 점이 많을수록 어렵다 — 숫자를 모르는 저학년도 감으로 고를 수 있게 -->
-                <span class="flex gap-1" aria-hidden="true">
-                  <span
-                    v-for="n in Math.min(i + 1, 5)"
-                    :key="n"
-                    class="w-2 h-2 rounded-full bg-ink"
-                  />
-                </span>
-              </span>
-            </label>
+              <span class="tabular-nums">{{ level.row_count }} × {{ level.col_count }}</span>
+            </Radio>
           </div>
-        </fieldset>
+        </PanelSection>
 
-        <button
-          type="button"
-          :class="[kid.btn, kid.btnPrimary, 'mt-10 w-full sm:w-auto sm:px-14 min-h-16']"
-          :disabled="!selected || !isPlayable(selected)"
-          @click="start"
-        >
-          {{ t('memory.start') }}
-        </button>
-
-        <section :class="[kid.panel, 'mt-12 p-5']" aria-labelledby="memory-ranking-title">
-          <h2 id="memory-ranking-title" class="text-heading-sm font-bold text-ink">
-            {{ t('memory.ranking.title') }}
-            <span v-if="selected" class="text-ink-3 font-medium tabular-nums">
-              · {{ selected.row_count }} × {{ selected.col_count }}
-            </span>
-          </h2>
-          <div class="mt-3">
-            <div v-if="rankingLoading" class="py-8"><Loading /></div>
-            <MemoryRankingList v-else :rankings="rankings" />
+        <PanelSection>
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-body-sm text-ink">{{ t('memory.sound.label') }}</span>
+            <Toggle v-model="soundOn" :aria-label="t('memory.sound.label')" />
           </div>
-        </section>
+        </PanelSection>
+
+        <PanelSection>
+          <div class="flex flex-col gap-2">
+            <Button
+              variant="btn-blue"
+              block
+              class="h-11"
+              :disabled="!selected || !isPlayable(selected)"
+              @click="start"
+            >
+              {{ playing ? t('memory.result.retry') : t('memory.start') }}
+            </Button>
+            <Button
+              variant="btn-default"
+              block
+              class="h-11"
+              :disabled="!selected"
+              @click="openRanking"
+            >
+              {{ t('memory.ranking.open') }}
+            </Button>
+          </div>
+        </PanelSection>
       </template>
-    </div>
-  </div>
+    </template>
+  </GameLayout>
 </template>

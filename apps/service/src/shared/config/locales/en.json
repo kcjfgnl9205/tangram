@@ -6,7 +6,12 @@
     },
     "toast": {
       "close": "Dismiss notification"
-    }
+    },
+    "panel": {
+      "expand": "Show settings",
+      "collapse": "Hide settings"
+    },
+    "close": "Close"
   },
   "home": {
     "badge": "No sign-up needed",
@@ -160,7 +165,6 @@
     "title": "Memory Game",
     "lead": "Find the matching cards! The faster you go and the fewer flips you use, the higher you rank.",
     "start": "Start",
-    "hint": "Tap a card to start!",
     "empty": "No game is available yet.",
     "loadFail": "Couldn't load the game. Please try again later.",
     "seconds": "{value}s",
@@ -196,13 +200,22 @@
       "rank": "Rank",
       "nickname": "Nickname",
       "time": "Time",
-      "moves": "Moves"
+      "moves": "Moves",
+      "open": "View rankings"
     },
-    "previewHint": "Remember where the cards are!",
-    "leave": "Exit",
     "sound": {
       "on": "Turn sound on",
-      "off": "Turn sound off"
+      "off": "Turn sound off",
+      "label": "Sound"
+    },
+    "info": {
+      "open": "How to play",
+      "title": "How Card Match works",
+      "summary": "A memory game: find the two cards with the same picture and match every pair.",
+      "step1": "Pick a board size on the right, then press Start.",
+      "step2": "All cards are shown for a moment — memorise where each picture is.",
+      "step3": "Flip two cards at a time. A matching pair stays face up.",
+      "step4": "Match them all, and your time and number of flips go on the leaderboard."
     }
   },
   "faq": {

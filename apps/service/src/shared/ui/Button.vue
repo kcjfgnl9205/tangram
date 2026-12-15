@@ -13,6 +13,8 @@ interface ButtonProps {
   variant?: Variant
   size?: ButtonSize
   isLoading?: boolean
+  /** 폭을 부모에 꽉 채운다 — 속성 패널의 세로 버튼 줄에 쓴다 */
+  block?: boolean
 }
 
 const props = withDefaults(defineProps<ButtonProps>(), {
@@ -21,6 +23,7 @@ const props = withDefaults(defineProps<ButtonProps>(), {
   variant: 'btn-default',
   size: 'md',
   isLoading: false,
+  block: false,
 })
 
 // 칩·셀렉트 같은 줄에 놓을 때 높이를 맞추기 위한 프리셋
@@ -59,8 +62,14 @@ const variantClasses = computed(() => {
 <template>
   <button
     :type="props.type"
-    class="disabled:bg-neutral-500 disabled:cursor-not-allowed cursor-pointer w-fit inline-flex items-center justify-center gap-2 leading-none"
-    :class="['transition-colors rounded-xl', sizeClasses[props.size], variantClasses, attrs.class]"
+    class="disabled:bg-neutral-500 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center gap-2 leading-none"
+    :class="[
+      'transition-colors rounded-xl',
+      props.block ? 'w-full' : 'w-fit',
+      sizeClasses[props.size],
+      variantClasses,
+      attrs.class,
+    ]"
     :disabled="props.disabled || props.isLoading"
     @click="handleClick($event)"
   >

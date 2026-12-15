@@ -1,3 +1,5 @@
 export * from './api/memory'
 export * from './lib/deck'
+export { default as MemoryCardBack } from './ui/MemoryCardBack.vue'
 export { default as MemoryRankingList } from './ui/MemoryRankingList.vue'
+export { default as MemoryRankingModal } from './ui/MemoryRankingModal.vue'

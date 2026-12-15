@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue'
-import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import { useCanvasStore } from '@/entities/canvas'
-import { usePreferencesStore } from '@/entities/preferences'
 import { useDND, useRotate } from '@/features/canvas'
 import { useResizeObserver } from '@/shared/lib/composable'
-import { Toolbar, Timer } from '@/widgets/canvas'
+import { Toolbar } from '@/widgets/canvas'
 import { getPath, getSize, type AnswerObject, updateSize, type TangramObject } from '@/shared/lib'
 
 interface Props {
@@ -14,37 +12,14 @@ interface Props {
 }
 defineProps<Props>()
 
-const { t } = useI18n()
-
 const container = ref<HTMLElement | null>(null)
 
 const dnd = useDND()
 const rotateComposable = useRotate()
 
 const canvasStore = useCanvasStore()
-const {
-  width,
-  height,
-  viewBox,
-  gap,
-  objects,
-  selectedObjects,
-  isAnswerPreview,
-  currentScore,
-  sessionStartedAt,
-  mode,
-} = storeToRefs(canvasStore)
-
-const preferencesStore = usePreferencesStore()
-const { showAccuracy } = storeToRefs(preferencesStore)
-
-// 점수 표시: 플레이 세션이 시작됐고 사용자가 표시 옵션을 켠 경우에만
-const isScoreVisible = computed(() => sessionStartedAt.value != null && showAccuracy.value)
-const scoreColor = computed(() => {
-  if (currentScore.value >= 99) return '#16a34a' // green-600
-  if (currentScore.value >= 80) return '#2563eb' // blue-600
-  return '#525252' // neutral-600
-})
+const { width, height, viewBox, gap, objects, selectedObjects, isAnswerPreview, mode } =
+  storeToRefs(canvasStore)
 
 const tangramFill = (obj: TangramObject) => ({ fill: `var(--theme-${obj.tangramType})` })
 const tangramFillStroke = (obj: TangramObject) => ({
@@ -99,19 +74,7 @@ const SvgViewBox = computed(() => {
       preserveAspectRatio="none"
       @pointerdown="onBackgroundDown"
     >
-      <Timer v-if="mode !== 'playground'" />
-      <text
-        v-if="isScoreVisible && mode !== 'playground'"
-        x="1070"
-        y="50"
-        text-anchor="start"
-        dominant-baseline="middle"
-        font-size="28"
-        font-weight="600"
-        :fill="scoreColor"
-      >
-        ({{ t('tangram.detail.accuracy') }}: {{ currentScore }}%)
-      </text>
+      <!-- 시간·횟수·정답률은 캔버스 밖 상태 줄에서 보여 준다 (TangramStage) -->
       <!-- 정답영역 (puzzle 모드 전용) -->
       <g v-if="mode !== 'playground'" class="answer-area">
         <!-- 정답 도형 -->

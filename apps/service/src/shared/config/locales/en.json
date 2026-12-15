@@ -11,7 +11,9 @@
       "expand": "Show settings",
       "collapse": "Hide settings"
     },
-    "close": "Close"
+    "close": "Close",
+    "sound": "Sound",
+    "theme": "Theme"
   },
   "home": {
     "badge": "No sign-up needed",
@@ -82,7 +84,6 @@
     },
     "detail": {
       "accuracy": "Accuracy",
-      "showAccuracy": "Show Accuracy",
       "solved": {
         "title": "You solved it! 🎉",
         "duration": "Time Taken",
@@ -96,9 +97,10 @@
         "leftRotate": "Rotate Left (Hold to Continue)",
         "rightRotate": "Rotate Right (Hold to Continue)",
         "reset": "Reset",
-        "linkCopy": "Copy link",
         "downloadPdf": "Download PDF"
-      }
+      },
+      "time": "Time",
+      "moves": "Moves"
     },
     "badge": {
       "easy": "Easy",
@@ -140,6 +142,15 @@
       "print": "Print {name}",
       "views": "Views",
       "downloads": "Prints"
+    },
+    "info": {
+      "open": "How to play",
+      "title": "How Tangram works",
+      "summary": "Fill the given shape exactly, using all seven pieces.",
+      "step1": "Drag a piece onto the shape on the left.",
+      "step2": "Tap a piece, then use the handle above it to rotate.",
+      "step3": "If a piece needs mirroring, use the flip buttons in the settings panel.",
+      "step4": "Cover the whole shape with all seven pieces to finish. Stuck? Turn on the answer preview."
     }
   },
   "notFound": {

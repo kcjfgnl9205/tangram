@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
-import { CommonObject, createObject, type TangramType } from '@/shared/lib'
+import { CommonObject, createObject, trackEvent, type TangramType } from '@/shared/lib'
 
 export const useCanvasStore = defineStore('canvas', () => {
   const viewBox = ref({ x: 0, y: 0, width: 1980, height: 1080 })
@@ -77,6 +77,26 @@ export const useCanvasStore = defineStore('canvas', () => {
     return Math.round((Date.now() - sessionStartedAt.value) / 1000)
   }
 
+  /**
+   * 정답 미리보기를 켜고 끈다.
+   * 켜지는 순간만 힌트로 센다 — 끄기까지 세면 같은 힌트가 두 번 잡힌다.
+   * 캔버스 툴바와 오른쪽 설정 패널이 같은 동작을 쓰도록 스토어가 들고 있다.
+   */
+  const toggleAnswerPreview = () => {
+    const willEnable = !isAnswerPreview.value
+    isAnswerPreview.value = willEnable
+    if (!willEnable || !currentPuzzle.value) return
+
+    hintUsedCount.value++
+    trackEvent('hint_toggled', {
+      tangram_id: currentPuzzle.value.id,
+      key: currentPuzzle.value.key ?? '',
+      difficulty: currentPuzzle.value.difficulty,
+      current_score: currentScore.value,
+      time_since_start_sec: getElapsedSec(),
+    })
+  }
+
   const tangramInit = () => {
     const tangrams: TangramType[] = [
       'tangram01',
@@ -110,6 +130,7 @@ export const useCanvasStore = defineStore('canvas', () => {
     originalObjects,
     selectedObjects,
     isAnswerPreview,
+    toggleAnswerPreview,
     tangramInit,
     removeElementById,
     actionCount,

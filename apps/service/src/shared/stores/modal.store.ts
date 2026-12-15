@@ -76,9 +76,30 @@ export const useModalStore = defineStore('v2_modal', () => {
     }
   }
 
+  // 모달이 열린 동안 뒤 화면이 스크롤되지 않게 body 를 잠근다.
+  // 스크롤바가 사라지며 생기는 가로 밀림은 같은 폭의 padding 으로 메운다.
+  let lockedOverflow = ''
+  let lockedPaddingRight = ''
+
+  function lockScroll(open: boolean) {
+    const { style } = document.body
+    if (open) {
+      const gap = window.innerWidth - document.documentElement.clientWidth
+      lockedOverflow = style.overflow
+      lockedPaddingRight = style.paddingRight
+      style.overflow = 'hidden'
+      if (gap > 0) style.paddingRight = `${gap}px`
+      return
+    }
+    style.overflow = lockedOverflow
+    style.paddingRight = lockedPaddingRight
+  }
+
   // inert 동기화: 모달이 열려 있으면 body 직계 자식(모달 포탈 제외)에 inert 설정
   // federation 환경에서도 호스트 앱의 #app을 직접 참조하지 않아 안전
   watch(isOpen, (open) => {
+    lockScroll(open)
+
     const bodyChildren = document.body.children
     for (let i = 0; i < bodyChildren.length; i++) {
       const el = bodyChildren[i] as HTMLElement

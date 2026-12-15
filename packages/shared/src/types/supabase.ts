@@ -42,42 +42,8 @@ export type Database = {
         }
         Relationships: []
       }
-      memory_categories: {
-        Row: {
-          back_image_url: string | null
-          created_at: string
-          id: number
-          is_active: boolean
-          name_en: string
-          name_ja: string
-          name_ko: string
-          sort_order: number
-        }
-        Insert: {
-          back_image_url?: string | null
-          created_at?: string
-          id?: number
-          is_active?: boolean
-          name_en: string
-          name_ja: string
-          name_ko: string
-          sort_order?: number
-        }
-        Update: {
-          back_image_url?: string | null
-          created_at?: string
-          id?: number
-          is_active?: boolean
-          name_en?: string
-          name_ja?: string
-          name_ko?: string
-          sort_order?: number
-        }
-        Relationships: []
-      }
       memory_card_images: {
         Row: {
-          category_id: number | null
           created_at: string
           deleted_at: string | null
           id: number
@@ -86,7 +52,6 @@ export type Database = {
           sort_order: number
         }
         Insert: {
-          category_id?: number | null
           created_at?: string
           deleted_at?: string | null
           id?: number
@@ -95,7 +60,6 @@ export type Database = {
           sort_order?: number
         }
         Update: {
-          category_id?: number | null
           created_at?: string
           deleted_at?: string | null
           id?: number
@@ -103,34 +67,29 @@ export type Database = {
           is_active?: boolean
           sort_order?: number
         }
-        Relationships: [
-          {
-            foreignKeyName: 'memory_card_images_category_id_fkey'
-            columns: ['category_id']
-            isOneToOne: false
-            referencedRelation: 'memory_categories'
-            referencedColumns: ['id']
-          },
-        ]
+        Relationships: []
       }
       memory_levels: {
         Row: {
           created_at: string
           id: number
           is_active: boolean
-          size: number
+          row_count: number
+          col_count: number
         }
         Insert: {
           created_at?: string
           id?: number
           is_active?: boolean
-          size: number
+          row_count: number
+          col_count: number
         }
         Update: {
           created_at?: string
           id?: number
           is_active?: boolean
-          size?: number
+          row_count?: number
+          col_count?: number
         }
         Relationships: []
       }

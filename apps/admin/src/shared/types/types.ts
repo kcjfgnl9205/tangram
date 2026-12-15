@@ -82,5 +82,3 @@ export type ShopLinkUpdate = Database['public']['Tables']['shop_links']['Update'
 export type MemoryCardImage = Database['public']['Tables']['memory_card_images']['Row']
 export type MemoryLevel = Database['public']['Tables']['memory_levels']['Row']
 export type MemoryRanking = Database['public']['Tables']['memory_rankings']['Row']
-export type MemoryCategory = Database['public']['Tables']['memory_categories']['Row']
-export type MemoryCategoryInsert = Database['public']['Tables']['memory_categories']['Insert']

@@ -4,52 +4,34 @@ import { useI18n } from 'vue-i18n'
 import {
   fetchMemoryBackImage,
   fetchMemoryCardImages,
-  fetchMemoryCategories,
   fetchMemoryLevels,
   fetchMemoryRankings,
-  getCategoryName,
   MemoryRankingList,
   pairsOf,
-  poolFor,
-  type CategoryChoice,
-  type MemoryCardImage,
 } from '@/entities/memory'
 import { kid, MemoryBoard } from '@/features/memory-game'
 import { Loading } from '@/shared/ui'
-import type { Locale, MemoryCategory, MemoryLevel, MemoryRanking } from '@/shared/types'
+import type { MemoryLevel, MemoryRanking } from '@/shared/types'
 
-const { t, locale } = useI18n()
+const { t } = useI18n()
 
 const levels = ref<MemoryLevel[]>([])
-const images = ref<MemoryCardImage[]>([])
-const categories = ref<MemoryCategory[]>([])
-const categoryChoice = ref<CategoryChoice>('all')
+const pool = ref<string[]>([])
 const backImage = ref<string | null>(null)
 const loading = ref(true)
 const failed = ref(false)
 
 const selectedId = ref<number | null>(null)
 const playing = ref(false)
-// 같은 난이도를 다시 시작할 때 보드를 새로 만들기 위한 키
+// 같은 판을 다시 시작할 때 보드를 새로 만들기 위한 키
 const round = ref(0)
 
 const rankings = ref<MemoryRanking[]>([])
 const rankingLoading = ref(false)
 
-// 카테고리가 하나라도 있으면 고르게 한다(카테고리별 뒷면이 적용되려면 선택이 필요하다).
-// 하나도 없을 때만 단계를 건너뛴다
-const showCategories = computed(() => categories.value.length >= 1)
-const pool = computed(() =>
-  poolFor(images.value, categories.value, showCategories.value ? categoryChoice.value : 'all'),
-)
-
-// 이미지가 짝 수보다 적으면 그 난이도는 고를 수 없다
-const canPlay = (level: MemoryLevel, count: number) => pairsOf(level.size) <= count
-const isPlayable = (level: MemoryLevel) => canPlay(level, pool.value.length)
-const isCategoryPlayable = (choice: CategoryChoice) => {
-  const count = poolFor(images.value, categories.value, choice).length
-  return levels.value.some((l) => canPlay(l, count))
-}
+// 이미지가 짝 수보다 적으면 그 판은 고를 수 없다
+const isPlayable = (level: MemoryLevel) =>
+  pairsOf(level.row_count, level.col_count) <= pool.value.length
 const selected = computed(() => levels.value.find((l) => l.id === selectedId.value) ?? null)
 
 async function loadRankings() {
@@ -67,10 +49,9 @@ async function loadRankings() {
 
 onMounted(async () => {
   try {
-    ;[levels.value, images.value, categories.value, backImage.value] = await Promise.all([
+    ;[levels.value, pool.value, backImage.value] = await Promise.all([
       fetchMemoryLevels(),
       fetchMemoryCardImages(),
-      fetchMemoryCategories(),
       fetchMemoryBackImage(),
     ])
     selectedId.value = levels.value.find(isPlayable)?.id ?? levels.value[0]?.id ?? null
@@ -82,30 +63,9 @@ onMounted(async () => {
   }
 })
 
-// 카테고리를 바꿔 이미지가 모자라게 되면 고를 수 있는 첫 난이도로 옮긴다
-watch(pool, () => {
-  if (selected.value && isPlayable(selected.value)) return
-  selectedId.value = levels.value.find(isPlayable)?.id ?? selectedId.value
-})
-
 watch([selectedId, playing], () => {
   if (!playing.value) void loadRankings()
 })
-
-// 뒷면: 고른 카테고리의 뒷면 → 전체 기본 뒷면 → (null 이면 기본 디자인)
-const activeBackImage = computed(() => {
-  const choice = showCategories.value ? categoryChoice.value : 'all'
-  const category = categories.value.find((c) => c.id === choice)
-  return category?.back_image_url || backImage.value
-})
-
-const categoryOptions = computed(() => [
-  ...categories.value.map((c) => ({
-    value: c.id as CategoryChoice,
-    label: getCategoryName(c, locale.value as Locale),
-  })),
-  { value: 'all' as CategoryChoice, label: t('memory.category.all') },
-])
 
 const start = () => {
   round.value += 1
@@ -139,52 +99,22 @@ const start = () => {
         <MemoryBoard
           :key="round"
           :level-id="selected.id"
-          :size="selected.size"
+          :row-count="selected.row_count"
+          :col-count="selected.col_count"
           :images="pool"
-          :back-image="activeBackImage"
+          :back-image="backImage"
           @retry="start"
           @exit="playing = false"
         />
       </div>
 
       <template v-else>
-        <fieldset v-if="showCategories" class="mt-8">
-          <legend class="flex items-center gap-3 text-heading-sm font-bold text-ink">
-            <span
-              class="grid place-items-center w-8 h-8 rounded-full bg-ink text-body-md text-white"
-              aria-hidden="true"
-              >1</span
-            >
-            {{ t('memory.category.title') }}
-          </legend>
-          <div class="mt-4 flex flex-wrap gap-3">
-            <label
-              v-for="choice in categoryOptions"
-              :key="choice.value"
-              class="relative"
-              :class="
-                isCategoryPlayable(choice.value) ? 'cursor-pointer' : 'cursor-not-allowed opacity-40'
-              "
-            >
-              <input
-                v-model="categoryChoice"
-                type="radio"
-                name="memory-category"
-                class="peer sr-only"
-                :value="choice.value"
-                :disabled="!isCategoryPlayable(choice.value)"
-              />
-              <span :class="kid.chip">{{ choice.label }}</span>
-            </label>
-          </div>
-        </fieldset>
-
         <fieldset class="mt-8">
           <legend class="flex items-center gap-3 text-heading-sm font-bold text-ink">
             <span
               class="grid place-items-center w-8 h-8 rounded-full bg-ink text-body-md text-white"
               aria-hidden="true"
-              >{{ showCategories ? 2 : 1 }}</span
+              >1</span
             >
             {{ t('memory.level.title') }}
           </legend>
@@ -204,7 +134,7 @@ const start = () => {
                 :disabled="!isPlayable(level)"
               />
               <span :class="[kid.chip, 'tabular-nums']">
-                {{ level.size }} × {{ level.size }}
+                {{ level.row_count }} × {{ level.col_count }}
                 <!-- 점이 많을수록 어렵다 — 숫자를 모르는 저학년도 감으로 고를 수 있게 -->
                 <span class="flex gap-1" aria-hidden="true">
                   <span
@@ -231,7 +161,7 @@ const start = () => {
           <h2 id="memory-ranking-title" class="text-heading-sm font-bold text-ink">
             {{ t('memory.ranking.title') }}
             <span v-if="selected" class="text-ink-3 font-medium tabular-nums">
-              · {{ selected.size }} × {{ selected.size }}
+              · {{ selected.row_count }} × {{ selected.col_count }}
             </span>
           </h2>
           <div class="mt-3">

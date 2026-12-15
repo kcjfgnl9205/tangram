@@ -11,7 +11,8 @@ import { preloadSfx, sfx } from '@/shared/lib'
 
 interface Options {
   levelId: number
-  size: number
+  /** 이 판에 필요한 짝 수 (row×col÷2) */
+  pairs: number
   /** 이미지 풀 — 필요한 짝 수보다 많거나 같아야 한다 */
   images: string[]
 }
@@ -38,9 +39,9 @@ const preloadImages = (urls: string[]) =>
     new Promise<void>((resolve) => setTimeout(resolve, 3000)),
   ])
 
-export function useMemoryGame({ levelId, size, images }: Options) {
+export function useMemoryGame({ levelId, pairs, images }: Options) {
   // 미리보기 동안은 모든 카드가 앞면이다
-  const cards = ref(buildDeck(images, size).map((c) => ({ ...c, flipped: true })))
+  const cards = ref(buildDeck(images, pairs).map((c) => ({ ...c, flipped: true })))
   const moves = ref(0)
   const elapsedMs = ref(0)
   // preview: 전체 공개 중(입력 무시) → ready: 첫 카드를 누르면 시작 → playing → finished

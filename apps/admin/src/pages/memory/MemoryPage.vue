@@ -1,26 +1,24 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import MemoryImagesTab from './MemoryImagesTab.vue'
-import MemoryCategoriesTab from './MemoryCategoriesTab.vue'
 import MemoryLevelsTab from './MemoryLevelsTab.vue'
 import MemoryRankingsTab from './MemoryRankingsTab.vue'
 
 const TABS = [
-  { key: 'categories', label: '카테고리' },
   { key: 'images', label: '카드 이미지' },
-  { key: 'levels', label: '난이도' },
+  { key: 'levels', label: '판 크기' },
   { key: 'rankings', label: '랭킹' },
 ] as const
 type TabKey = (typeof TABS)[number]['key']
 
-const active = ref<TabKey>('categories')
+const active = ref<TabKey>('images')
 </script>
 
 <template>
   <div class="p-6">
     <h1 class="text-heading-lg text-gray-900">카드게임 관리</h1>
     <p class="mt-1 text-sm text-gray-500">
-      카드 뒤집기 게임의 이미지 · 난이도 · 랭킹을 관리합니다.
+      카드 뒤집기 게임의 이미지 · 판 크기 · 랭킹을 관리합니다.
     </p>
 
     <div class="mt-6 flex gap-1 border-b border-gray-200" role="tablist">
@@ -50,8 +48,7 @@ const active = ref<TabKey>('categories')
       :aria-labelledby="`memory-tab-${active}`"
       class="pt-6"
     >
-      <MemoryCategoriesTab v-if="active === 'categories'" />
-      <MemoryImagesTab v-else-if="active === 'images'" />
+      <MemoryImagesTab v-if="active === 'images'" />
       <MemoryLevelsTab v-else-if="active === 'levels'" />
       <MemoryRankingsTab v-else />
     </div>

@@ -1,46 +1,30 @@
 import { supabase } from '@/shared/lib/supabase/supabaseClient'
-import type { MemoryCategory, MemoryLevel, MemoryRanking } from '@/shared/types'
+import type { MemoryLevel, MemoryRanking } from '@/shared/types'
 
-/** 노출 중인 난이도 — 작은 판부터 */
+/** 노출 중인 판 — 칸 수가 적은 것부터 */
 export const fetchMemoryLevels = async (): Promise<MemoryLevel[]> => {
   const { data, error } = await supabase
     .from('memory_levels')
     .select('*')
     .eq('is_active', true)
-    .order('size', { ascending: true })
-  if (error) throw new Error(`난이도 조회 실패: ${error.message}`)
-  return data ?? []
+    .order('row_count', { ascending: true })
+    .order('col_count', { ascending: true })
+  if (error) throw new Error(`판 목록 조회 실패: ${error.message}`)
+  // 2×6 과 3×4 처럼 행 수가 달라도 칸 수가 같을 수 있어, 쉬운 순서로 다시 세운다
+  return (data ?? []).sort((a, b) => a.row_count * a.col_count - b.row_count * b.col_count)
 }
 
-/** 노출 중인 카테고리 */
-export const fetchMemoryCategories = async (): Promise<MemoryCategory[]> => {
-  const { data, error } = await supabase
-    .from('memory_categories')
-    .select('*')
-    .eq('is_active', true)
-    .order('sort_order', { ascending: true })
-    .order('id', { ascending: true })
-  if (error) throw new Error(`카테고리 조회 실패: ${error.message}`)
-  return data ?? []
-}
-
-export interface MemoryCardImage {
-  url: string
-  /** null = 미분류 */
-  categoryId: number | null
-}
-
-/** 노출 중인 카드 앞면 이미지 */
-export const fetchMemoryCardImages = async (): Promise<MemoryCardImage[]> => {
+/** 노출 중인 카드 앞면 이미지 경로 — 분류 없이 한 풀로 쓴다 */
+export const fetchMemoryCardImages = async (): Promise<string[]> => {
   const { data, error } = await supabase
     .from('memory_card_images')
-    .select('image_url, category_id')
+    .select('image_url')
     .is('deleted_at', null)
     .eq('is_active', true)
     .order('sort_order', { ascending: true })
     .order('id', { ascending: true })
   if (error) throw new Error(`카드 이미지 조회 실패: ${error.message}`)
-  return (data ?? []).map((row) => ({ url: row.image_url, categoryId: row.category_id }))
+  return (data ?? []).map((row) => row.image_url)
 }
 
 /** 뒷면 이미지 경로. 없으면 null → 기본 디자인 */
@@ -54,7 +38,7 @@ export const fetchMemoryBackImage = async (): Promise<string | null> => {
   return data?.back_image_url ?? null
 }
 
-/** 한 난이도의 Top 10 */
+/** 한 판의 Top 10 */
 export const fetchMemoryRankings = async (levelId: number): Promise<MemoryRanking[]> => {
   const { data, error } = await supabase
     .from('memory_rankings')

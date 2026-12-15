@@ -45,7 +45,7 @@ async function remove(row: MemoryRanking) {
 
 async function clearAll() {
   if (levelId.value === null) return
-  if (!confirm('이 난이도의 랭킹을 모두 삭제하시겠습니까? 되돌릴 수 없습니다.')) return
+  if (!confirm('이 판 크기의 랭킹을 모두 삭제하시겠습니까? 되돌릴 수 없습니다.')) return
   const result = await clearRankings(levelId.value)
   if (result.error) {
     error.value = result.error
@@ -58,7 +58,7 @@ async function clearAll() {
 <template>
   <div class="space-y-4">
     <p class="text-sm text-gray-500">
-      난이도별 상위 10위까지만 보관됩니다. 11위 이하는 새 기록이 등록될 때 자동으로 삭제됩니다.
+      판 크기별 상위 10위까지만 보관됩니다. 11위 이하는 새 기록이 등록될 때 자동으로 삭제됩니다.
     </p>
 
     <div
@@ -70,17 +70,19 @@ async function clearAll() {
     </div>
 
     <p v-if="levels.length === 0" class="py-16 text-center text-gray-500">
-      먼저 '난이도' 탭에서 난이도를 등록하세요.
+      먼저 '판 크기' 탭에서 판 크기를 등록하세요.
     </p>
 
     <template v-else>
       <div class="flex items-end justify-between gap-2 flex-wrap">
         <div>
           <label for="memory-rank-level" class="block text-sm font-medium text-gray-700 mb-1">
-            난이도
+            판 크기
           </label>
           <select id="memory-rank-level" v-model.number="levelId" class="input-base">
-            <option v-for="l in levels" :key="l.id" :value="l.id">{{ l.size }} × {{ l.size }}</option>
+            <option v-for="l in levels" :key="l.id" :value="l.id">
+              {{ l.row_count }} × {{ l.col_count }}
+            </option>
           </select>
         </div>
         <button
@@ -89,7 +91,7 @@ async function clearAll() {
           :disabled="rankings.length === 0"
           @click="clearAll"
         >
-          이 난이도 랭킹 전체 삭제
+          이 판 크기 랭킹 전체 삭제
         </button>
       </div>
 

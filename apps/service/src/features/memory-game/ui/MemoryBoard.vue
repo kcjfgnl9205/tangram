@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { formatElapsed } from '@/entities/memory'
+import { formatElapsed, pairsOf } from '@/entities/memory'
 import { Loading } from '@/shared/ui'
 import { soundMuted, toggleSoundMuted } from '@/shared/lib'
 import { useModalStore } from '@/shared/stores/modal.store'
@@ -12,7 +12,10 @@ import MemoryResultModal from './MemoryResultModal.vue'
 
 interface Props {
   levelId: number
-  size: number
+  /** 세로 칸 수 */
+  rowCount: number
+  /** 가로 칸 수 */
+  colCount: number
   images: string[]
   backImage: string | null
 }
@@ -20,7 +23,11 @@ const props = defineProps<Props>()
 const emit = defineEmits<{ retry: []; exit: [] }>()
 
 const { t } = useI18n()
-const game = useMemoryGame({ levelId: props.levelId, size: props.size, images: props.images })
+const game = useMemoryGame({
+  levelId: props.levelId,
+  pairs: pairsOf(props.rowCount, props.colCount),
+  images: props.images,
+})
 
 const modalStore = useModalStore()
 
@@ -51,16 +58,25 @@ onBeforeUnmount(() => {
   }
 })
 
-const gridStyle = computed(() => ({ gridTemplateColumns: `repeat(${props.size}, minmax(0, 1fr))` }))
+const gridStyle = computed(() => ({
+  gridTemplateColumns: `repeat(${props.colCount}, minmax(0, 1fr))`,
+}))
+
 // 칸이 많을수록 간격을 줄여 모바일에서도 카드가 너무 작아지지 않게 한다
-const gapClass = computed(() => (props.size >= 8 ? 'gap-2' : 'gap-3'))
+const gapClass = computed(() => (Math.max(props.rowCount, props.colCount) >= 8 ? 'gap-2' : 'gap-3'))
+
+// 카드가 정사각이라 판의 높이는 폭 × (세로칸÷가로칸) 이다.
+// 가로로 긴 판(2×6)은 넓게, 세로로 긴 판(6×2)은 좁게 잡아야 세로 스크롤이 생기지 않는다.
+const boardStyle = computed(() => ({
+  width: `min(100%, 820px, calc((100dvh - 19rem) * ${props.colCount} / ${props.rowCount}))`,
+}))
 </script>
 
 <template>
   <!-- 폭은 화면 폭과 남은 높이 중 작은 쪽에 맞춘다 — 세로로 스크롤하지 않고 판 전체가 보이게 -->
-  <div class="mx-auto w-[min(100%,calc(100dvh-19rem))] min-w-[min(100%,340px)] max-w-[820px]">
+  <div class="mx-auto min-w-[min(100%,340px)]" :style="boardStyle">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-      <!-- 끝난 뒤에는 아래 버튼 줄에 '난이도 선택' 이 있으니 중복해서 두지 않는다 -->
+      <!-- 끝난 뒤에는 아래 버튼 줄에 '판 고르기' 가 있으니 중복해서 두지 않는다 -->
       <button
         v-if="game.status.value !== 'finished'"
         type="button"

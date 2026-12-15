@@ -165,7 +165,7 @@
     "loadFail": "게임을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
     "seconds": "{value}초",
     "level": {
-      "title": "난이도"
+      "title": "판 크기"
     },
     "stat": {
       "time": "시간",
@@ -186,7 +186,7 @@
       "notRanked": "아쉽지만 10등 안에는 못 들었어요. 다시 도전해 봐요!",
       "submitFail": "등록하지 못했습니다. 잠시 후 다시 시도해 주세요.",
       "retry": "다시 하기",
-      "levels": "난이도 선택",
+      "levels": "판 고르기",
       "close": "닫기",
       "view": "결과 보기"
     },
@@ -197,10 +197,6 @@
       "nickname": "닉네임",
       "time": "시간",
       "moves": "시도"
-    },
-    "category": {
-      "title": "카테고리",
-      "all": "랜덤"
     },
     "previewHint": "카드 위치를 잘 기억하세요!",
     "leave": "나가기",

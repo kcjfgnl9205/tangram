@@ -36,6 +36,13 @@
   --color-tan-6: #f472b6;
   --color-tan-7: #84cc16;
 
+  /* === 그림자 ===
+     떠 있는 면(토스트·드롭다운)은 여러 겹을 얕게 쌓아 가장자리를 부드럽게 만든다.
+     사용 예: shadow-dropdown */
+  --shadow-dropdown:
+    0 4px 12px -4px rgba(0, 0, 0, 0.08), 0 12px 24px -8px rgba(0, 0, 0, 0.08),
+    0 20px 48px -16px rgba(0, 0, 0, 0.08);
+
   /* === 모서리 === */
   --radius-card: 12px;
   --radius-panel: 16px;

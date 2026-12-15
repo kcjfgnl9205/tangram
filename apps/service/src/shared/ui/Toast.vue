@@ -44,6 +44,7 @@ function getLeaveClass(pos: ToastPosition) {
   return `absolute ${isTop(pos) ? 'animate-toast-out-top' : 'animate-toast-out-bottom'}`
 }
 
+// 어두운 면 위에 얹히므로 300 단계를 쓴다 — 500 대는 검정 배경에서 탁해진다
 const typeConfig: Record<ToastType, { icon: string; color: string }> = {
   info: { icon: 'circle-check-icon', color: 'text-sky-300' },
   success: { icon: 'circle-check-icon', color: 'text-emerald-300' },
@@ -71,35 +72,31 @@ const liveRole = (type: ToastType) => (type === 'error' || type === 'warning' ? 
           :key="toast.id"
           :role="liveRole(toast.type)"
           :aria-live="toast.type === 'error' || toast.type === 'warning' ? 'assertive' : 'polite'"
-          class="pointer-events-auto w-full bg-[#1A1A1ACC] rounded-[0.625rem] shadow-dropdown overflow-hidden flex"
+          class="pointer-events-auto flex min-w-[17.5rem] max-w-[min(92vw,26rem)] items-center gap-3 rounded-xl bg-ink/92 px-4 py-3 shadow-dropdown backdrop-blur-sm"
         >
-          <div class="flex items-start gap-10 px-4 py-2.5 flex-1 min-w-0">
-            <div class="flex items-start gap-2 min-w-0">
-              <Icon
-                :icon="typeConfig[toast.type].icon"
-                :class="typeConfig[toast.type].color"
-                class="w-5 h-5 shrink-0 mt-0.5"
-                aria-hidden="true"
-              />
-              <div class="flex flex-col gap-0.5 min-w-0">
-                <span class="text-body-sm font-medium text-white">
-                  {{ toast.message }}
-                </span>
-                <span v-if="toast.description" class="text-body-xs text-white/70 line-clamp-2">
-                  {{ toast.description }}
-                </span>
-              </div>
-            </div>
+          <Icon
+            :icon="typeConfig[toast.type].icon"
+            :class="[typeConfig[toast.type].color, toast.description ? 'mt-0.5 self-start' : '']"
+            class="h-5 w-5 shrink-0"
+            aria-hidden="true"
+          />
 
-            <button
-              type="button"
-              class="shrink-0 rounded-md p-0.5 cursor-pointer text-white/70 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              :aria-label="t('common.toast.close')"
-              @click="store.remove(toast.id)"
-            >
-              <Icon icon="x-close-icon" class="w-5 h-5" aria-hidden="true" />
-            </button>
+          <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="text-body-sm font-medium text-white">{{ toast.message }}</span>
+            <span v-if="toast.description" class="text-body-xs text-white/70 line-clamp-2">
+              {{ toast.description }}
+            </span>
           </div>
+
+          <button
+            type="button"
+            class="-mr-1 grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-lg text-white/60 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            :class="toast.description ? 'self-start' : ''"
+            :aria-label="t('common.toast.close')"
+            @click="store.remove(toast.id)"
+          >
+            <Icon icon="x-close-icon" class="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
       </TransitionGroup>
     </template>

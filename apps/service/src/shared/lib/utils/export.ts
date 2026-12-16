@@ -1,3 +1,4 @@
+import { renderSilhouettePng } from '@tangram/shared/canvas'
 import jsPDF from 'jspdf'
 import { useCanvasStore } from '@/entities/canvas'
 import { getPath } from './utils'
@@ -129,44 +130,9 @@ export const generatePlaygroundPng = async (
   areaSelector = 'g.problem-area',
   fillColor = '#333333',
 ): Promise<Blob> => {
-  const svg = document.querySelector(svgSelector)
+  const svg = document.querySelector<SVGSVGElement>(svgSelector)
   if (!svg) throw new Error(`SVG element not found: ${svgSelector}`)
-  const area = svg.querySelector(areaSelector) as SVGGraphicsElement | null
-  if (!area) throw new Error(`Area not found: ${areaSelector}`)
-  const [x, y, width, height] = svg.getAttribute('viewBox')?.split(' ') ?? []
-  if (!width || !height) throw new Error('SVG viewBox is missing')
-
-  // 클론 후 모든 path 의 fill/stroke 를 단색으로 통일
-  const cloned = area.cloneNode(true) as SVGElement
-  // 선택 시 표시되는 회전 핸들(.rotate) 등 비-조각 UI 는 제거
-  cloned.querySelectorAll('.rotate, .toolbar').forEach((el) => el.remove())
-  cloned.querySelectorAll('path').forEach((el) => {
-    el.setAttribute('fill', fillColor)
-    el.setAttribute('stroke', fillColor)
-    el.removeAttribute('style')
-    el.removeAttribute('stroke-width')
-  })
-
-  const newSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${width} ${height}">${cloned.outerHTML}</svg>`
-  const blobSvg = new Blob([newSvg], { type: 'image/svg+xml;charset=utf-8' })
-  const url = URL.createObjectURL(blobSvg)
-
-  return new Promise((resolve) => {
-    const img = new Image()
-    img.onload = () => {
-      const canvas = document.createElement('canvas')
-      canvas.width = Number(width)
-      canvas.height = Number(height)
-      const ctx = canvas.getContext('2d')!
-      ctx.drawImage(img, 0, 0)
-
-      canvas.toBlob((b) => {
-        resolve(b!)
-        URL.revokeObjectURL(url)
-      }, 'image/png')
-    }
-    img.src = url
-  })
+  return renderSilhouettePng(svg, { areaSelector, fillColor })
 }
 
 // SVG answer-area → PNG Blob 변환

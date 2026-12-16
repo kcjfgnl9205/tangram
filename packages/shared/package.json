@@ -7,12 +7,30 @@
     ".": {
       "types": "./src/index.ts",
       "import": "./src/index.ts"
+    },
+    "./pentomino": {
+      "types": "./src/pentomino/index.ts",
+      "import": "./src/pentomino/index.ts"
+    },
+    "./canvas": {
+      "types": "./src/canvas/index.ts",
+      "import": "./src/canvas/index.ts"
+    },
+    "./storage": {
+      "types": "./src/storage/index.ts",
+      "import": "./src/storage/index.ts"
     }
   },
   "scripts": {
-    "type-check": "tsc --noEmit"
+    "type-check": "vue-tsc --noEmit"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.28"
   },
   "devDependencies": {
-    "typescript": "~5.9.3"
+    "@vue/tsconfig": "^0.8.1",
+    "typescript": "~5.9.3",
+    "vue": "^3.5.28",
+    "vue-tsc": "^3.2.4"
   }
 }

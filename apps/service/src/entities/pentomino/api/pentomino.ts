@@ -94,7 +94,8 @@ type UntypedRpc = (
   name: string,
   params: Record<string, unknown>,
 ) => PromiseLike<{ error: unknown }>
-const callRpc = supabase.rpc as unknown as UntypedRpc
+// rpc 는 내부에서 this.rest 를 쓰는 메서드라 꺼내 쓰려면 bind 해야 한다
+const callRpc = supabase.rpc.bind(supabase) as unknown as UntypedRpc
 
 export const incrementPentominoView = async (pentominoId: number) => {
   try {

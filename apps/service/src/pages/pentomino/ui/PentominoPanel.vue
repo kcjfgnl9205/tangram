@@ -1,18 +1,21 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { PiecePreview } from '@tangram/shared/pentomino'
+import { PiecePreview, type PentominoDesign } from '@tangram/shared/pentomino'
 import { THEMES, useThemeStore, type ThemeId } from '@/entities/theme'
-import { soundMuted, toggleSoundMuted } from '@/shared/lib'
+import { downloadPentominoPdf, soundMuted, toggleSoundMuted } from '@/shared/lib'
 import { Button, PanelSection, SelectBox, Toggle } from '@/shared/ui'
 import type { usePentominoGame } from '../model/usePentominoGame'
 
 interface Props {
   game: ReturnType<typeof usePentominoGame>
+  design: PentominoDesign
+  /** 다운로드 파일명에 쓰는 도안 제목 */
+  title: string
 }
 const props = defineProps<Props>()
 const game = props.game
-const emit = defineEmits<{ reset: [] }>()
+const emit = defineEmits<{ reset: []; downloaded: [] }>()
 
 const { t } = useI18n()
 const themeStore = useThemeStore()
@@ -31,6 +34,25 @@ const soundOn = computed({
   get: () => !soundMuted.value,
   set: () => toggleSoundMuted(),
 })
+
+// PDF 생성은 몇 초 걸린다 — 끝날 때까지 다시 누르지 못하게 막는다
+const downloading = ref(false)
+
+const handleDownloadPdf = async () => {
+  if (downloading.value) return
+  downloading.value = true
+  try {
+    await downloadPentominoPdf(
+      props.design,
+      props.title ? `${t('pentomino.title')}(${props.title})` : t('pentomino.title'),
+    )
+    emit('downloaded')
+  } catch (e) {
+    console.error('PDF 다운로드 실패:', e)
+  } finally {
+    downloading.value = false
+  }
+}
 </script>
 
 <template>
@@ -98,10 +120,7 @@ const soundOn = computed({
     <div class="flex flex-col gap-3">
       <div class="flex items-center justify-between gap-3">
         <span class="text-body-sm text-ink">{{ t('pentomino.detail.answerPreview') }}</span>
-        <Toggle
-          v-model="answerPreview"
-          :aria-label="t('pentomino.detail.answerPreview')"
-        />
+        <Toggle v-model="answerPreview" :aria-label="t('pentomino.detail.answerPreview')" />
       </div>
       <div class="flex items-center justify-between gap-3">
         <span class="text-body-sm text-ink">{{ t('common.sound') }}</span>
@@ -116,5 +135,18 @@ const soundOn = computed({
       :options="themeOptions"
       @update:model-value="(v) => themeStore.setTheme(v as ThemeId)"
     />
+  </PanelSection>
+
+  <!-- 문제 1쪽 + 그 도안이 쓰는 조각 쪽. 칠교와 달리 도안마다 조각 구성이 다르다 -->
+  <PanelSection>
+    <Button
+      variant="btn-default"
+      block
+      class="h-11"
+      :is-loading="downloading"
+      @click="handleDownloadPdf"
+    >
+      {{ t('pentomino.detail.downloadPdf') }}
+    </Button>
   </PanelSection>
 </template>

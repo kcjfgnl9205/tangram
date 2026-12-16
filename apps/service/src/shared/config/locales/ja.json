@@ -171,7 +171,20 @@
       },
       "levelLabel": "難易度",
       "empty": "まだ図案がありません。",
-      "create": "作る"
+      "create": "作る",
+      "modeLabel": "表示モード",
+      "mode": {
+        "play": "遊ぶ",
+        "print": "印刷"
+      },
+      "selectedCount": "{count}枚選択中",
+      "clearSelection": "選択解除",
+      "printSelected": "PDFにまとめて印刷",
+      "printFilename": "ペントミノまとめ.pdf",
+      "printOneFilename": "ペントミノ({name}).pdf",
+      "printSuccess": "{count}枚をPDFに保存しました。",
+      "printPartial": "{count}枚を保存しました。{failed}枚は失敗しました。",
+      "printFail": "PDFの保存に失敗しました。"
     },
     "detail": {
       "pieces": "ピース",
@@ -181,7 +194,8 @@
       "take": "{name}のピースを出す",
       "putBack": "{name}のピースを1つ戻す",
       "reset": "やり直す",
-      "answerPreview": "正解プレビュー"
+      "answerPreview": "正解プレビュー",
+      "downloadPdf": "PDFダウンロード"
     },
     "info": {
       "open": "遊び方を見る",

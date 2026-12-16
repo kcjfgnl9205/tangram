@@ -154,7 +154,7 @@ export function getInitCoordinates(type: PieceName, size: number = PENTOMINO_SIZ
  * 조각 색 — **테마가 정한다**(`--theme-pentomino-f` … `-z`).
  * 변수를 정의하지 않은 앱(어드민)에서는 아래 기본 팔레트로 떨어진다.
  */
-const FALLBACK_FILL: Record<PieceName, string> = {
+export const FALLBACK_FILL: Record<PieceName, string> = {
   F: '#F97316',
   I: '#3B82F6',
   L: '#22C55E',

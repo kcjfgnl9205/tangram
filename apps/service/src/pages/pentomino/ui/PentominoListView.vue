@@ -5,12 +5,14 @@ import { useI18n } from 'vue-i18n'
 import {
   fetchPentominoCounts,
   fetchPentominoList,
+  incrementPentominoDownload,
   type PentominoListFilter,
 } from '@/entities/pentomino'
+import { useTangramTitle } from '@/entities/tangram'
 import { Card } from '@/widgets/tangram-card'
 import { useInfiniteScroll } from '@/shared/composables'
 import { Button, Icon, Loading } from '@/shared/ui'
-import { canCreatePentominoToday, DAILY_CREATE_LIMIT } from '@/shared/lib'
+import { canCreatePentominoToday, DAILY_CREATE_LIMIT, downloadPentominosPdf } from '@/shared/lib'
 import { useToastStore } from '@/shared/stores/toast.store'
 import { RouteNames } from '@/app/router/router-name'
 import type { Pentomino } from '@/shared/types'
@@ -22,8 +24,10 @@ const toast = useToastStore()
 
 type TabId = 'official' | 'community'
 type LevelId = 'all' | 'easy' | 'normal' | 'hard'
+type ViewMode = 'play' | 'print'
 
 const TABS = ['official', 'community'] as const
+const MODES = ['play', 'print'] as const
 const LEVELS = ['all', 'easy', 'normal', 'hard'] as const
 const LEVEL_RANGE: Record<Exclude<LevelId, 'all'>, [number, number]> = {
   easy: [1, 2],
@@ -38,6 +42,7 @@ const fromQuery = <T extends string>(key: string, allowed: readonly T[], fallbac
   return allowed.includes(value as T) ? (value as T) : fallback
 }
 
+const mode = ref<ViewMode>('play')
 const tab = ref<TabId>(fromQuery('tab', TABS, 'official'))
 const level = ref<LevelId>(fromQuery('level', LEVELS, 'all'))
 
@@ -84,9 +89,99 @@ const { items, loading, hasMore, sentinelEl, load, reset } = useInfiniteScroll<P
 onMounted(load)
 
 watch(filter, () => {
+  clearSelection()
   reset()
   load()
 })
+
+/* ---------------- 인쇄 모드 선택 ---------------- */
+const selectedIds = ref<Set<number>>(new Set())
+const selectedCount = computed(() => selectedIds.value.size)
+
+const toggleSelect = (id: number) => {
+  const next = new Set(selectedIds.value)
+  if (next.has(id)) next.delete(id)
+  else next.add(id)
+  selectedIds.value = next
+}
+
+function clearSelection() {
+  selectedIds.value = new Set()
+}
+
+watch(mode, (value) => {
+  if (value === 'play') clearSelection()
+})
+
+/* ---------------- 인쇄 ---------------- */
+const { getTitle } = useTangramTitle()
+const printing = ref(false)
+const printingId = ref<number | null>(null)
+
+/** 묶음·낱장이 같은 경로를 쓴다 — 결과물(문제 1쪽 + 그 도안의 조각 쪽)도 같다 */
+const printEntries = async (
+  picked: Pentomino[],
+  filename: string,
+  onDone: (failedTitles: string[]) => void,
+) => {
+  const { printed, failed } = await downloadPentominosPdf(
+    picked.map((item) => ({ title: getTitle(item), jsonUrl: item.json_url })),
+    filename,
+  )
+
+  if (failed.length > 0) {
+    toast.add(
+      t('pentomino.list.printPartial', { count: printed, failed: failed.length }),
+      'warning',
+      {
+        description: failed.join(', '),
+      },
+    )
+  } else {
+    toast.add(t('pentomino.list.printSuccess', { count: printed }), 'success')
+  }
+  onDone(failed)
+}
+
+const handlePrintSelected = async () => {
+  if (printing.value) return
+  const picked = items.value.filter((item) => selectedIds.value.has(item.id))
+  if (picked.length === 0) return
+
+  try {
+    printing.value = true
+    await printEntries(picked, t('pentomino.list.printFilename'), (failed) => {
+      // 성공한 건만 다운로드 수를 올린다 (브라우저당 1시간 throttle)
+      picked
+        .filter((item) => !failed.includes(getTitle(item)))
+        .forEach((item) => incrementPentominoDownload(item.id))
+      clearSelection()
+    })
+  } catch (e) {
+    console.error(e)
+    toast.add(t('pentomino.list.printFail'), 'error')
+  } finally {
+    printing.value = false
+  }
+}
+
+/** 카드의 인쇄 버튼 — 목록에서 바로 한 장짜리 PDF 를 뽑는다 */
+const handleCardPrint = async (item: Pentomino) => {
+  if (printingId.value !== null) return
+  const name = getTitle(item)
+
+  try {
+    printingId.value = item.id
+    await printEntries([item], t('pentomino.list.printOneFilename', { name }), (failed) => {
+      if (failed.length === 0) incrementPentominoDownload(item.id)
+    })
+  } catch (e) {
+    console.error(e)
+    toast.add(t('pentomino.list.printFail'), 'error')
+  } finally {
+    printingId.value = null
+  }
+}
 
 // GA 이벤트는 아직 붙이지 않는다 — puzzle_* 이벤트가 tangram_id 를 쓰고 있어서
 // 그대로 쓰면 칠교 퍼널 수치가 섞인다. 펜토미노용 파라미터를 따로 정한 뒤에 붙인다
@@ -99,6 +194,10 @@ const goPlayground = () => {
 }
 
 const handleCardClick = (item: Pentomino) => {
+  if (mode.value === 'print') {
+    toggleSelect(item.id)
+    return
+  }
   router.push({ name: RouteNames.PENTOMINO_DETAIL, params: { id: item.id } })
 }
 </script>
@@ -130,6 +229,25 @@ const handleCardClick = (item: Pentomino) => {
           >
             {{ counts[id] }}
           </span>
+        </button>
+      </div>
+
+      <div
+        class="inline-flex gap-0.5 rounded-lg border border-line bg-surface-sub p-[3px]"
+        role="group"
+        :aria-label="t('pentomino.list.modeLabel')"
+      >
+        <button
+          v-for="id in MODES"
+          :key="id"
+          type="button"
+          :aria-pressed="mode === id"
+          class="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-md px-3 text-body-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
+          :class="mode === id ? 'bg-white text-ink shadow-sm' : 'text-ink-3 hover:text-ink-2'"
+          @click="mode = id"
+        >
+          <Icon :icon="id === 'play' ? 'logo-icon' : 'print-icon'" class="h-4 w-4" />
+          {{ t(`pentomino.list.mode.${id}`) }}
         </button>
       </div>
     </div>
@@ -168,13 +286,16 @@ const handleCardClick = (item: Pentomino) => {
     </div>
 
     <div class="grid grid-cols-2 gap-3.5 pt-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-      <!-- 펜토미노는 인쇄가 없다 — 카드는 칠교와 같은 것을 쓴다 -->
+      <!-- 카드는 칠교와 같은 것을 쓴다 -->
       <Card
         v-for="item of items"
         :key="item.id"
         :item="item"
-        :printable="false"
+        :selectable="mode === 'print'"
+        :selected="selectedIds.has(item.id)"
+        :printing="printingId === item.id"
         @click="handleCardClick(item)"
+        @print="handleCardPrint(item)"
       />
     </div>
 
@@ -186,5 +307,32 @@ const handleCardClick = (item: Pentomino) => {
     <div v-if="hasMore" ref="sentinelEl" class="flex h-16 w-full items-center justify-center">
       <Loading v-if="loading" />
     </div>
+
+    <!-- 선택 바 — 인쇄 모드의 핵심 -->
+    <Transition
+      enter-active-class="animate-toast-in-bottom"
+      leave-active-class="animate-toast-out-bottom"
+    >
+      <div
+        v-if="mode === 'print' && selectedCount > 0"
+        class="sticky bottom-4 z-40 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-card bg-ink px-4 py-3 text-white shadow-lg"
+      >
+        <span class="text-body-md font-semibold">
+          {{ t('pentomino.list.selectedCount', { count: selectedCount }) }}
+        </span>
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            class="cursor-pointer rounded-lg px-3 py-2 text-body-sm text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+            @click="clearSelection"
+          >
+            {{ t('pentomino.list.clearSelection') }}
+          </button>
+          <Button variant="btn-blue" :is-loading="printing" @click="handlePrintSelected">
+            {{ t('pentomino.list.printSelected') }}
+          </Button>
+        </div>
+      </div>
+    </Transition>
   </div>
 </template>

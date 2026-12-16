@@ -171,7 +171,20 @@
       },
       "levelLabel": "난이도",
       "empty": "아직 도안이 없어요.",
-      "create": "만들기"
+      "create": "만들기",
+      "modeLabel": "보기 모드",
+      "mode": {
+        "play": "풀기",
+        "print": "인쇄"
+      },
+      "selectedCount": "{count}장 선택됨",
+      "clearSelection": "선택 해제",
+      "printSelected": "PDF로 묶어 인쇄",
+      "printFilename": "펜토미노 모음.pdf",
+      "printOneFilename": "펜토미노({name}).pdf",
+      "printSuccess": "{count}장을 PDF로 저장했습니다.",
+      "printPartial": "{count}장을 저장했습니다. {failed}장은 실패했습니다.",
+      "printFail": "PDF 저장에 실패했습니다."
     },
     "detail": {
       "pieces": "조각",
@@ -181,7 +194,8 @@
       "take": "{name} 조각 꺼내기",
       "putBack": "{name} 조각 하나 넣기",
       "reset": "다시하기",
-      "answerPreview": "정답 미리보기"
+      "answerPreview": "정답 미리보기",
+      "downloadPdf": "PDF 다운로드"
     },
     "info": {
       "open": "게임 설명 보기",

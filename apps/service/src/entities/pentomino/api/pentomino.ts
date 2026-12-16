@@ -82,6 +82,8 @@ export const fetchPentominoDesign = async (jsonUrl: string): Promise<PentominoDe
 
 // 조회수 증가 — 같은 브라우저에서 하루 1회만 센다 (칠교와 같은 규칙)
 const VIEW_THROTTLE_MS = 24 * 60 * 60 * 1000
+/** 다운로드는 다시 받는 일이 흔하다 — 칠교와 같이 1시간만 막는다 */
+const DOWNLOAD_THROTTLE_MS = 60 * 60 * 1000
 
 /**
  * 생성된 DB 타입에 아직 이 RPC 가 없다.
@@ -150,4 +152,23 @@ export const createPentomino = async (payload: PentominoCreatePayload) => {
   if (!data || error) throw new Error(`펜토미노 생성 실패: ${error?.message}`)
 
   return data[0] as unknown as Pentomino
+}
+
+export const incrementPentominoDownload = async (pentominoId: number) => {
+  try {
+    const storageKey = `pentomino_download_${pentominoId}_at`
+    const lastAt = Number(localStorage.getItem(storageKey) ?? 0)
+    const now = Date.now()
+    if (now - lastAt < DOWNLOAD_THROTTLE_MS) return
+
+    const { error } = await callRpc('increment_pentomino_download', {
+      p_pentomino_id: pentominoId,
+    })
+    if (error) throw error
+
+    localStorage.setItem(storageKey, String(now))
+  } catch (e) {
+    // 다운로드 수는 보조 정보다 — 실패해도 PDF 는 이미 받아졌다
+    console.warn('다운로드 수 증가 실패:', e)
+  }
 }

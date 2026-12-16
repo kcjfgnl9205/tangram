@@ -127,7 +127,11 @@ const handleSave = async () => {
             <button
               type="button"
               class="flex h-20 w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              :class="editor.countOf(piece) ? 'border-line bg-surface' : 'border-dashed border-line bg-surface-sub'"
+              :class="
+                editor.countOf(piece)
+                  ? 'border-line bg-surface'
+                  : 'border-dashed border-line bg-surface-sub'
+              "
               :aria-label="t('pentomino.detail.take', { name: piece })"
               @click="editor.add(piece)"
             >

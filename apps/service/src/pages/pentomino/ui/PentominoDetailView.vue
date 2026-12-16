@@ -7,6 +7,7 @@ import { RouteNames } from '@/app/router/router-name'
 import {
   fetchPentominoDesign,
   fetchPentominoDetail,
+  incrementPentominoDownload,
   incrementPentominoView,
 } from '@/entities/pentomino'
 import { useTangramTitle } from '@/entities/tangram'
@@ -100,7 +101,14 @@ onMounted(async () => {
     </template>
 
     <template #panel>
-      <PentominoPanel v-if="game" :game="game" @reset="resetPuzzle" />
+      <PentominoPanel
+        v-if="game && design"
+        :game="game"
+        :design="design"
+        :title="title"
+        @reset="resetPuzzle"
+        @downloaded="pentomino && incrementPentominoDownload(pentomino.id)"
+      />
     </template>
   </GameLayout>
 </template>

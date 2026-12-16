@@ -179,7 +179,7 @@ export const generateAnswerAreaPng = async (
 // SVG 문자열 → PNG dataURL
 // NOTE: <img> 로 로드할 때 SVG 에 width/height 가 없으면 기본 300x150 으로 잡혀
 // 캔버스에 축소 렌더링되므로, drawImage 에 명시 크기를 넘겨 viewBox 를 캔버스에 맞춤.
-const svgStringToPngDataUrl = (
+export const svgStringToPngDataUrl = (
   svgString: string,
   width: number,
   height: number,
@@ -207,7 +207,7 @@ const svgStringToPngDataUrl = (
 }
 
 // PDF 페이지 안에 이미지를 비율 유지하며 가운데 배치
-const addImageContain = (
+export const addImageContain = (
   pdf: jsPDF,
   dataUrl: string,
   aspect: number,
@@ -228,9 +228,9 @@ const addImageContain = (
 
 // SVG 단위 → 물리 mm 변환 — 페이지2 viewBox(990) 가 A4 가로 사용가능폭(190mm) 에 맞춰지므로
 // 두 페이지 모두 이 비율로 환산해야 silhouette 과 조각의 물리 사이즈가 일치
-const PAGE_USABLE_W_MM = 190
+export const PAGE_USABLE_W_MM = 190
 const PAGE_USABLE_H_MM = 277
-const PIECES_VIEWBOX = 990
+export const PIECES_VIEWBOX = 990
 const MM_PER_SVG_UNIT = PAGE_USABLE_W_MM / PIECES_VIEWBOX
 
 const escapeHtml = (s: string) =>
@@ -240,7 +240,7 @@ const escapeHtml = (s: string) =>
   )
 
 // 현재 적용된 테마 색상 읽기 (base.css 의 [data-theme="..."] 변수)
-const readThemeColors = () => {
+export const readThemeColors = () => {
   const cs = getComputedStyle(document.documentElement)
   const get = (name: string) => cs.getPropertyValue(name).trim()
   return {
@@ -258,10 +258,10 @@ const readThemeColors = () => {
     ],
   }
 }
-type ThemeColors = ReturnType<typeof readThemeColors>
+export type ThemeColors = ReturnType<typeof readThemeColors>
 
 /** 실루엣 한 장을 담은 워크시트 — 출처(라이브 캔버스 / JSON)와 무관한 공통 부분 */
-interface SilhouetteSvg {
+export interface SilhouetteSvg {
   /** <svg> 안쪽 마크업 */
   inner: string
   /** viewBox */
@@ -269,7 +269,7 @@ interface SilhouetteSvg {
 }
 
 // Page 1: 워크시트 HTML 을 off-screen 에 마운트 (html2canvas 로 캡처할 대상)
-const buildWorksheetEl = (
+export const buildWorksheetEl = (
   silhouette: SilhouetteSvg,
   title: string,
   theme: ThemeColors,
@@ -394,7 +394,7 @@ const inferTangramSize = (tangrams: Array<{ coordinates: number[][] }>): number 
   return absVals.length ? Math.max(...absVals) * 2 : 500
 }
 
-const captureWorksheetPng = async (
+export const captureWorksheetPng = async (
   mount: HTMLElement,
   scale = 2,
 ): Promise<{ dataUrl: string; widthPx: number; heightPx: number }> => {

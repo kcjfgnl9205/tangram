@@ -171,7 +171,20 @@
       },
       "levelLabel": "Difficulty",
       "empty": "No puzzles yet.",
-      "create": "Create"
+      "create": "Create",
+      "modeLabel": "View mode",
+      "mode": {
+        "play": "Play",
+        "print": "Print"
+      },
+      "selectedCount": "{count} selected",
+      "clearSelection": "Clear",
+      "printSelected": "Print as one PDF",
+      "printFilename": "Pentomino collection.pdf",
+      "printOneFilename": "Pentomino({name}).pdf",
+      "printSuccess": "Saved {count} sheet(s) as PDF.",
+      "printPartial": "Saved {count} sheet(s). {failed} failed.",
+      "printFail": "Failed to save the PDF."
     },
     "detail": {
       "pieces": "Pieces",
@@ -181,7 +194,8 @@
       "take": "Take one {name} piece",
       "putBack": "Put back one {name} piece",
       "reset": "Restart",
-      "answerPreview": "Show solution outline"
+      "answerPreview": "Show solution outline",
+      "downloadPdf": "Download PDF"
     },
     "info": {
       "open": "How to play",

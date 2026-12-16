@@ -3,7 +3,7 @@ export { PIECES, PIECE_NAMES, PIECE_SIZE, ORIENTATIONS, orientationsOf } from '.
 export { shapeOf, shapeKey, sizeOf, locate } from './pieces'
 export type { Cell, PieceName, Rotation } from './pieces'
 
-export { PENTOMINO_SIZE, getInitCoordinates, getInitFill } from './shapes'
+export { PENTOMINO_SIZE, getInitCoordinates, getInitFill, FALLBACK_FILL } from './shapes'
 // 패스 생성은 공용 캔버스가 단일 출처다
 export { getPath } from '../../canvas/geometry'
 

@@ -14,6 +14,7 @@ import TangramStage from './TangramStage.vue'
 import { PuzzleSolvedModal } from '@/widgets/puzzle-solved-modal'
 import { createObject, getResourceUrl } from '@/shared/lib'
 import { useModalStore } from '@/shared/stores/modal.store'
+import { useDocumentTitle } from '@/shared/lib/composable'
 import { useTangramSolver, type ValidationResult } from '@/features/tangram-solver'
 import { usePuzzleAnalytics } from '@/features/puzzle-analytics'
 import type { Tangram } from '@/shared/types'
@@ -34,6 +35,10 @@ const title = computed(() => getTitle(tangram.value))
 // 패널 제목 — 칠교놀이(도안 이름). 도안을 아직 못 받았으면 게임 이름만 쓴다
 const panelTitle = computed(() =>
   title.value ? `${t('tangram.title')}(${title.value})` : t('tangram.title'),
+)
+// 도안마다 다른 제목으로 검색되도록 "도안 이름 - 칠교놀이 풀기" 로 바꾼다
+useDocumentTitle(
+  computed(() => (title.value ? `${title.value} - ${t('meta.tangram.detail.title')}` : '')),
 )
 
 const openInfo = () => modalStore.onOpen(TangramInfoModal)

@@ -13,6 +13,7 @@ import {
 import { useTangramTitle } from '@/entities/tangram'
 import { GameLayout, Loading } from '@/shared/ui'
 import { useModalStore } from '@/shared/stores/modal.store'
+import { useDocumentTitle } from '@/shared/lib/composable'
 import { PuzzleSolvedModal } from '@/widgets/puzzle-solved-modal'
 import type { Pentomino } from '@/shared/types'
 import PentominoInfoModal from './PentominoInfoModal.vue'
@@ -36,6 +37,10 @@ const game = shallowRef<ReturnType<typeof usePentominoGame> | null>(null)
 const title = computed(() => getTitle(pentomino.value))
 const panelTitle = computed(() =>
   title.value ? `${t('pentomino.title')}(${title.value})` : t('pentomino.title'),
+)
+// 도안마다 다른 제목으로 검색되도록 "도안 이름 - 펜토미노 풀기" 로 바꾼다
+useDocumentTitle(
+  computed(() => (title.value ? `${title.value} - ${t('meta.pentomino.detail.title')}` : '')),
 )
 
 const openInfo = () => modalStore.onOpen(PentominoInfoModal)

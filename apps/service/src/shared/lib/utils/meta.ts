@@ -33,3 +33,14 @@ export function updateCanonical(url: string) {
   }
   linkTag.setAttribute('href', url)
 }
+
+export function updateAlternate(hreflang: string, href: string) {
+  let linkTag = document.querySelector(`link[rel='alternate'][hreflang='${hreflang}']`)
+  if (!linkTag) {
+    linkTag = document.createElement('link')
+    linkTag.setAttribute('rel', 'alternate')
+    linkTag.setAttribute('hreflang', hreflang)
+    document.head.appendChild(linkTag)
+  }
+  linkTag.setAttribute('href', href)
+}

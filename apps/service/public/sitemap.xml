@@ -46,4 +46,15 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Pentomino Page -->
+  <url>
+    <loc>https://www.puzmu.com/ko/pentomino</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.puzmu.com/ko/pentomino"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.puzmu.com/en/pentomino"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.puzmu.com/ja/pentomino"/>
+    <lastmod>2026-12-16T00:00:00+09:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>

@@ -13,7 +13,7 @@ import { errorRoute } from '@/pages/error'
 import { notFoundRoute } from '@/pages/not-found'
 import { useMetaStore } from '@/entities/meta'
 import type { Locale } from '@/shared/types'
-import { updateCanonical, updateMetaTag, updateOgTag } from '@/shared/lib'
+import { updateAlternate, updateCanonical, updateMetaTag, updateOgTag } from '@/shared/lib'
 
 export const SUPPORTED_LOCALES = ['en', 'ko', 'ja'] as const
 
@@ -112,6 +112,14 @@ router.beforeEach(async (to, _, next) => {
     updateCanonical(canonical)
     updateOgTag('og:url', canonical)
   }
+
+  // 같은 페이지의 언어별 주소 — 검색엔진이 사용자 언어에 맞는 쪽을 보여 준다.
+  // x-default 는 사이트맵의 대표 언어(ko)와 맞춘다
+  const pathWithoutLocale = to.path.replace(/^\/(ko|en|ja)(?=\/|$)/, '')
+  for (const lang of SUPPORTED_LOCALES) {
+    updateAlternate(lang, `https://www.puzmu.com/${lang}${pathWithoutLocale}`)
+  }
+  updateAlternate('x-default', `https://www.puzmu.com/ko${pathWithoutLocale}`)
 
   next()
 })

@@ -1,11 +1,16 @@
-// pnpm gen:types  (supabase gen types typescript --linked --schema public)
-export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
 
 export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: '13.0.5'
+    PostgrestVersion: "13.0.5"
   }
   public: {
     Tables: {
@@ -20,6 +25,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           contents: string
           created_at?: string
@@ -51,6 +57,7 @@ export type Database = {
           is_active: boolean
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deleted_at?: string | null
@@ -71,25 +78,26 @@ export type Database = {
       }
       memory_levels: {
         Row: {
+          col_count: number
           created_at: string
           id: number
           is_active: boolean
           row_count: number
-          col_count: number
         }
+        ComputedFields: never
         Insert: {
+          col_count: number
           created_at?: string
           id?: number
           is_active?: boolean
           row_count: number
-          col_count: number
         }
         Update: {
+          col_count?: number
           created_at?: string
           id?: number
           is_active?: boolean
           row_count?: number
-          col_count?: number
         }
         Relationships: []
       }
@@ -102,6 +110,7 @@ export type Database = {
           moves: number
           nickname: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           elapsed_ms: number
@@ -120,11 +129,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'memory_rankings_level_id_fkey'
-            columns: ['level_id']
+            foreignKeyName: "memory_rankings_level_id_fkey"
+            columns: ["level_id"]
             isOneToOne: false
-            referencedRelation: 'memory_levels'
-            referencedColumns: ['id']
+            referencedRelation: "memory_levels"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -138,6 +147,7 @@ export type Database = {
           started_at: string
           submitted: boolean
         }
+        ComputedFields: never
         Insert: {
           elapsed_ms?: number | null
           finished_at?: string | null
@@ -158,11 +168,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'memory_sessions_level_id_fkey'
-            columns: ['level_id']
+            foreignKeyName: "memory_sessions_level_id_fkey"
+            columns: ["level_id"]
             isOneToOne: false
-            referencedRelation: 'memory_levels'
-            referencedColumns: ['id']
+            referencedRelation: "memory_levels"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -172,6 +182,7 @@ export type Database = {
           id: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           back_image_url?: string | null
           id?: number
@@ -181,6 +192,67 @@ export type Database = {
           back_image_url?: string | null
           id?: number
           updated_at?: string
+        }
+        Relationships: []
+      }
+      pentominos: {
+        Row: {
+          category: string | null
+          created_at: string
+          deleted_at: string | null
+          difficulty: number
+          download_count: number
+          id: number
+          is_official: boolean
+          json_url: string
+          key: string | null
+          pieces: NonNullable<Json>
+          show_answer_preview: boolean
+          thumbnail_url: string
+          title: string | null
+          title_lang: string | null
+          updated_at: string
+          user_id: string | null
+          view_count: number
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          difficulty?: number
+          download_count?: number
+          id?: number
+          is_official?: boolean
+          json_url: string
+          key?: string | null
+          pieces?: NonNullable<Json>
+          show_answer_preview?: boolean
+          thumbnail_url: string
+          title?: string | null
+          title_lang?: string | null
+          updated_at?: string
+          user_id?: string | null
+          view_count?: number
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          difficulty?: number
+          download_count?: number
+          id?: number
+          is_official?: boolean
+          json_url?: string
+          key?: string | null
+          pieces?: NonNullable<Json>
+          show_answer_preview?: boolean
+          thumbnail_url?: string
+          title?: string | null
+          title_lang?: string | null
+          updated_at?: string
+          user_id?: string | null
+          view_count?: number
         }
         Relationships: []
       }
@@ -194,6 +266,7 @@ export type Database = {
           tier: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deleted_at?: string | null
@@ -228,6 +301,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deleted_at?: string | null
@@ -275,6 +349,7 @@ export type Database = {
           user_id: string | null
           view_count: number
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -322,6 +397,7 @@ export type Database = {
           key: string
           ko: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           en?: string
@@ -345,7 +421,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      current_user_tier: { Args: never; Returns: number }
+      current_user_tier: { Args: Record<PropertyKey, never>; Returns: number }
       increment_tangram_download: {
         Args: { p_tangram_id: number }
         Returns: undefined
@@ -355,6 +431,7 @@ export type Database = {
         Returns: undefined
       }
       is_admin: { Args: { uid: string }; Returns: boolean }
+      is_valid_pentomino_pieces: { Args: { pieces: Json }; Returns: boolean }
       memory_finish: {
         Args: { p_moves: number; p_session_id: string }
         Returns: Json
@@ -378,31 +455,33 @@ export type Database = {
   }
 }
 
-type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
 
-type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, 'public'>]
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
-    | keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
-        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])
-    : never = never,
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
-  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
-      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])[TableName] extends {
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
       Row: infer R
     }
     ? R
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
-    ? (DefaultSchema['Tables'] & DefaultSchema['Views'])[DefaultSchemaTableNameOrOptions] extends {
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
         Row: infer R
       }
       ? R
@@ -411,23 +490,23 @@ export type Tables<
 
 export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
-    | keyof DefaultSchema['Tables']
+    | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
-    : never = never,
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
-  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Insert: infer I
     }
     ? I
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
-    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
         Insert: infer I
       }
       ? I
@@ -436,23 +515,23 @@ export type TablesInsert<
 
 export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
-    | keyof DefaultSchema['Tables']
+    | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
-    : never = never,
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
-  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Update: infer U
     }
     ? U
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
-    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
         Update: infer U
       }
       ? U
@@ -461,36 +540,36 @@ export type TablesUpdate<
 
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
-    | keyof DefaultSchema['Enums']
+    | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums']
-    : never = never,
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
-  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums'][EnumName]
-  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums']
-    ? DefaultSchema['Enums'][DefaultSchemaEnumNameOrOptions]
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
     : never
 
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
-    | keyof DefaultSchema['CompositeTypes']
+    | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes']
-    : never = never,
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
-  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes'][CompositeTypeName]
-  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema['CompositeTypes']
-    ? DefaultSchema['CompositeTypes'][PublicCompositeTypeNameOrOptions]
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
     : never
 
 export const Constants = {

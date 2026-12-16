@@ -8,7 +8,8 @@
       "puzzles": "タングラム",
       "pentomino": "ペントミノ",
       "shop": "タングラムを買う",
-      "memory": "神経衰弱"
+      "memory": "神経衰弱",
+      "sequence": "順番記憶"
     }
   },
   "footer": {
@@ -17,7 +18,8 @@
       "title": "ゲーム",
       "tangram": "タングラム(Tangram)",
       "pentomino": "ペントミノ(Pentomino)",
-      "memory": "神経衰弱"
+      "memory": "神経衰弱",
+      "sequence": "順番記憶"
     },
     "creator": {
       "title": "クリエイター",

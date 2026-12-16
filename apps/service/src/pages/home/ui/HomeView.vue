@@ -122,6 +122,31 @@ const { t } = useI18n()
             </svg>
           </template>
         </GameCard>
+
+        <GameCard
+          :to="{ name: RouteNames.SEQUENCE }"
+          :title="t('home.sequence.title')"
+          :description="t('home.sequence.desc')"
+          :cta="t('home.sequence.cta')"
+          art-class="bg-surface-sub"
+        >
+          <template #art>
+            <!-- 한 칸만 켜진 3×2 판 -->
+            <svg viewBox="0 0 240 150" class="block h-auto w-full max-w-[280px]">
+              <g>
+                <rect x="36" y="14" width="52" height="52" rx="12" fill="var(--color-tan-1)" opacity="0.35" />
+                <rect x="94" y="14" width="52" height="52" rx="12" fill="var(--color-tan-2)" />
+                <rect x="152" y="14" width="52" height="52" rx="12" fill="var(--color-tan-3)" opacity="0.35" />
+                <rect x="36" y="76" width="52" height="52" rx="12" fill="var(--color-tan-4)" opacity="0.35" />
+                <rect x="94" y="76" width="52" height="52" rx="12" fill="var(--color-tan-5)" opacity="0.35" />
+                <rect x="152" y="76" width="52" height="52" rx="12" fill="var(--color-tan-6)" opacity="0.35" />
+              </g>
+              <g fill="#fff" font-size="22" font-weight="700" text-anchor="middle" font-family="sans-serif">
+                <text x="120" y="48">1</text>
+              </g>
+            </svg>
+          </template>
+        </GameCard>
       </div>
 
       <p class="mt-8 text-center text-body-md text-ink-3">{{ t('home.more') }}</p>

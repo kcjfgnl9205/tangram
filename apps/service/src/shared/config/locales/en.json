@@ -36,6 +36,11 @@
       "title": "Pentominoes",
       "desc": "Rotate and flip twelve shapes to fill the puzzle without a gap.",
       "cta": "Play pentominoes"
+    },
+    "sequence": {
+      "title": "Sequence Memory",
+      "desc": "Remember the order the tiles light up and tap them back. The sequence grows each round!",
+      "cta": "Play Sequence Memory"
     }
   },
   "login": {
@@ -373,6 +378,64 @@
         "q": "How do the levels differ?",
         "a": "More cards means harder, like 4×4 versus 6×6. More dots on a level button means a harder level."
       }
+    }
+  },
+  "sequence": {
+    "title": "Sequence Memory",
+    "start": "Start",
+    "watch": "Watch the order",
+    "yourTurn": "Your turn!",
+    "tile": "Tile {n}",
+    "level": {
+      "title": "Difficulty",
+      "easy": "Easy",
+      "normal": "Normal",
+      "hard": "Hard",
+      "buttons": "{n} buttons"
+    },
+    "stat": {
+      "score": "Score",
+      "best": "Best"
+    },
+    "result": {
+      "score": "You remembered {n} steps!",
+      "newBest": "New best!",
+      "retry": "Play again",
+      "close": "Close",
+      "title": "You made the ranking!",
+      "ranked": "You're #{rank}! Leave your name on the board",
+      "nickname": "Nickname (2–10 chars)",
+      "nicknameRule": "Nickname must be {min}–{max} characters.",
+      "register": "Submit",
+      "registered": "Registered as #{rank}!",
+      "submitFail": "Couldn't register. Please try again shortly."
+    },
+    "info": {
+      "open": "How to play",
+      "title": "How Sequence Memory works",
+      "summary": "Tiles light up one by one. Remember the order and tap them back exactly.",
+      "step1": "Pick a difficulty on the right and press Start.",
+      "step2": "Tiles light up in turn with a sound. Remember the order.",
+      "step3": "Tap the tiles in the same order. Get it right and the sequence grows by one.",
+      "step4": "One mistake ends the game. Your score is how many steps you reached."
+    },
+    "ready": "Press Start",
+    "speed": {
+      "title": "Speed",
+      "slow": "Slow",
+      "normal": "Normal",
+      "fast": "Fast"
+    },
+    "seconds": "{value}s",
+    "ranking": {
+      "title": "Ranking",
+      "empty": "No records yet. Be the first!",
+      "rank": "Rank",
+      "nickname": "Nickname",
+      "steps": "Steps",
+      "time": "Time",
+      "open": "View ranking",
+      "onlyNormal": "Only Normal speed counts for the ranking."
     }
   }
 }

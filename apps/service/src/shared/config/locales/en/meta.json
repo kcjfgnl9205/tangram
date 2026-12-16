@@ -66,6 +66,11 @@
       "title": "FAQ | PUZMU",
       "description": "Frequently asked questions about PUZMU, Tangram and the Memory Game, grouped by topic.",
       "keywords": "FAQ, how to play tangram, memory game rules, leaderboard"
+    },
+    "sequence": {
+      "title": "Sequence Memory Game",
+      "description": "A memory game where you repeat the order of lighting tiles. Each correct round adds one more step — how far can you go?",
+      "keywords": "sequence memory, memory game, repeat the pattern, concentration game, brain game, kids game"
     }
   }
 }

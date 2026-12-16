@@ -8,7 +8,8 @@
       "puzzles": "칠교놀이",
       "pentomino": "펜토미노",
       "shop": "칠교 사러 가기",
-      "memory": "카드 뒤집기"
+      "memory": "카드 뒤집기",
+      "sequence": "순서 기억"
     }
   },
   "footer": {
@@ -17,7 +18,8 @@
       "title": "게임",
       "tangram": "칠교놀이(Tangram)",
       "pentomino": "펜토미노(Pentomino)",
-      "memory": "카드 뒤집기"
+      "memory": "카드 뒤집기",
+      "sequence": "순서 기억"
     },
     "creator": {
       "title": "제작자",

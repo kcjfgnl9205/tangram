@@ -48,6 +48,12 @@ const openContact = () => {
             {{ t('footer.games.memory') }}
           </router-link>
           <router-link
+            :to="{ name: RouteNames.SEQUENCE }"
+            class="hover:text-neutral-900 [&.router-link-active]:text-neutral-900"
+          >
+            {{ t('footer.games.sequence') }}
+          </router-link>
+          <router-link
             :to="{ name: RouteNames.FAQ }"
             class="hover:text-neutral-900 [&.router-link-active]:text-neutral-900"
           >

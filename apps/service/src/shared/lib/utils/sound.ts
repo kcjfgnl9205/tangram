@@ -97,6 +97,8 @@ export const preloadSfx = (...names: (keyof typeof SOUND_FILES)[]) => {
   names.forEach((name) => loadFile(SOUND_FILES[name]))
 }
 
+const PENTATONIC = [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568]
+
 export const sfx = {
   flip: () => playFile(SOUND_FILES.flip),
   place: () => playFile(SOUND_FILES.place),
@@ -112,4 +114,8 @@ export const sfx = {
     playNotes(
       [523, 659, 784, 1047].map((freq, i) => ({ freq, at: 0.35 + i * 0.1, duration: 0.25 })),
     ),
+  // 순서 기억 게임의 칸마다 다른 음. 5음계라 어떤 순서로 이어도 거슬리지 않는다
+  tone: (index: number) =>
+    playNotes([{ freq: PENTATONIC[index % PENTATONIC.length] ?? 523, duration: 0.3, type: 'triangle' }]),
+  fail: () => playNotes([{ freq: 220, to: 110, duration: 0.45, type: 'sawtooth', volume: 0.06 }]),
 }

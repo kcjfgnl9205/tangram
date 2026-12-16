@@ -8,7 +8,8 @@
       "puzzles": "Tangram",
       "pentomino": "Pentominoes",
       "shop": "Where to buy",
-      "memory": "Memory Game"
+      "memory": "Memory Game",
+      "sequence": "Sequence"
     }
   },
   "footer": {
@@ -17,7 +18,8 @@
       "title": "Games",
       "tangram": "Tangram",
       "pentomino": "Pentominoes",
-      "memory": "Memory Game"
+      "memory": "Memory Game",
+      "sequence": "Sequence Memory"
     },
     "creator": {
       "title": "Creator",

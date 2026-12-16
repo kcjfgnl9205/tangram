@@ -75,6 +75,12 @@ const handleLocaleChange = (value: string | number) => {
           {{ t('header.nav.memory') }}
         </router-link>
         <router-link
+          :to="{ name: RouteNames.SEQUENCE }"
+          class="text-ink-3 hover:text-ink-2 transition-colors [&.router-link-active]:text-ink [&.router-link-active]:font-bold"
+        >
+          {{ t('header.nav.sequence') }}
+        </router-link>
+        <router-link
           v-if="SHOP_ENABLED"
           :to="{ name: RouteNames.SHOP }"
           class="text-ink-3 hover:text-ink-2 transition-colors [&.router-link-active]:text-ink [&.router-link-active]:font-bold"

@@ -40,15 +40,18 @@ const props = withDefaults(defineProps<Props>(), {
 })
 const editor = props.editor
 
-/** 조작이 끝난 시점 — 게임 화면이 여기서 정답을 채점한다 (끌기 중에는 채점하지 않는다) */
-const emit = defineEmits<{ actionEnd: [] }>()
+/**
+ * 조작이 끝난 시점 — 게임 화면이 여기서 정답을 채점한다 (끌기 중에는 채점하지 않는다).
+ * 놓는 소리처럼 조작 종류에 따라 반응이 다른 건 앱이 정하도록 종류를 함께 넘긴다.
+ */
+const emit = defineEmits<{ actionEnd: [kind: 'move' | 'rotate' | 'flip'] }>()
 
 const canvas = useTemplateRef<ShapeCanvasExposed>('canvas')
 const toPoint = (event: PointerEvent) => canvas.value?.toPoint(event) ?? null
 
 const viewBox = computed(() => ({ x: 0, y: 0, width: editor.width, height: editor.height }))
 
-// 칠교놀이와 같은 끌기·회전. 소리·기록이 없을 뿐이다
+// 칠교놀이와 같은 끌기·회전. 소리는 actionEnd 를 받은 앱이 낸다
 const drag = useShapeDrag({
   objects: editor.pieces,
   selected: editor.selectedObjects,
@@ -56,12 +59,12 @@ const drag = useShapeDrag({
   // 도안을 만드는 화면이라 꼭짓점–변 스냅까지 켠다 (칠교 playground 와 같다)
   includeEdgeSnap: true,
   extraSnapTargets: () => props.snapTargets,
-  onEnd: (moved) => moved && emit('actionEnd'),
+  onEnd: (moved) => moved && emit('actionEnd', 'move'),
 })
 const rotate = useShapeRotate({
   selected: editor.selectedObjects,
   toPoint,
-  onEnd: () => emit('actionEnd'),
+  onEnd: () => emit('actionEnd', 'rotate'),
 })
 
 const rotatingAngle = computed(() =>
@@ -86,7 +89,7 @@ defineExpose({ toSilhouettePng })
 
 const onFlip = (axis: 'horizontal' | 'vertical') => {
   editor.flip(axis)
-  emit('actionEnd')
+  emit('actionEnd', 'flip')
 }
 
 const onBackgroundDown = (event: PointerEvent) => {

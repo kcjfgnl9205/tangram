@@ -10,6 +10,7 @@ import {
   isValidPieces,
   useCanvasEditor,
 } from '@tangram/shared/pentomino'
+import { preloadSfx, sfx } from '@/shared/lib'
 import { useResizeObserver } from '@/shared/lib/composable'
 import { Button, GameLayout, PanelSection } from '@/shared/ui'
 import { useModalStore } from '@/shared/stores/modal.store'
@@ -27,6 +28,10 @@ const modalStore = useModalStore()
 const toast = useToastStore()
 
 const editor = useCanvasEditor()
+
+// 칠교놀이와 같은 놓는 소리 — 회전·반전에는 내지 않는다
+preloadSfx('place')
+const onActionEnd = (kind: 'move' | 'rotate' | 'flip') => kind === 'move' && sfx.place()
 const canvas = useTemplateRef<{ toSilhouettePng: () => Promise<Blob> }>('canvas')
 
 // 상세 화면과 같은 방식 — 판을 컨테이너에 맞춰 px 로 잡는다
@@ -101,6 +106,7 @@ const handleSave = async () => {
         :style="canvasStyle"
         preserveAspectRatio="none"
         board-class="rounded-2xl border-2 border-[var(--theme-border)] bg-[var(--theme-bg)]"
+        @action-end="onActionEnd"
       />
     </div>
 

@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { PentominoCanvas, getPath } from '@tangram/shared/pentomino'
 import type { PentominoDesign } from '@tangram/shared/pentomino'
 import type { CanvasObject } from '@tangram/shared/canvas'
+import { preloadSfx, sfx } from '@/shared/lib'
 import { useResizeObserver } from '@/shared/lib/composable'
 import { useGameStatus, type GameStat } from '@/shared/ui'
 import type { usePentominoGame } from '../model/usePentominoGame'
@@ -16,6 +17,13 @@ const props = defineProps<Props>()
 const game = props.game
 
 const { t } = useI18n()
+
+// 칠교놀이와 같은 놓는 소리 — 회전·반전에는 내지 않는다
+preloadSfx('place')
+const onActionEnd = (kind: 'move' | 'rotate' | 'flip') => {
+  if (kind === 'move') sfx.place()
+  game.noteAction()
+}
 
 /**
  * 판 크기는 컨테이너에 맞춰 픽셀로 계산한다 — 칠교놀이(`updateSize`)와 같은 방식이다.
@@ -105,7 +113,7 @@ watchEffect(() => {
       preserveAspectRatio="none"
       board-class="rounded-2xl border-2 border-[var(--theme-border)] bg-[var(--theme-bg)]"
       :snap-targets="snapTargets"
-      @action-end="game.noteAction()"
+      @action-end="onActionEnd"
     >
       <!-- 정답 실루엣 — 이 위에 조각을 올려 맞춘다 -->
       <template #background>

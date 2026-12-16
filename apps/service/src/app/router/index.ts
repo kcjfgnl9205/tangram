@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { i18n } from '@/app/providers/i18n'
 import { homeRoute } from '@/pages/home'
 import { tangramRoute } from '@/pages/tangram'
+import { pentominoRoute } from '@/pages/pentomino'
 import { loginRoute } from '@/pages/login'
 import { signupRoute } from '@/pages/signup'
 import { shopRoute } from '@/pages/shop'
@@ -22,6 +23,7 @@ const routes = [
     children: [
       homeRoute,
       tangramRoute,
+      pentominoRoute,
       loginRoute,
       signupRoute,
       memoryRoute,

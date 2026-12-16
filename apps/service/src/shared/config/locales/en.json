@@ -31,7 +31,12 @@
       "desc": "Find the matching picture cards. The faster you go with fewer flips, the higher you rank!",
       "cta": "Play Memory Game"
     },
-    "more": "More games are on the way."
+    "more": "More games are on the way.",
+    "pentomino": {
+      "title": "Pentominoes",
+      "desc": "Rotate and flip twelve shapes to fill the puzzle without a gap.",
+      "cta": "Play pentominoes"
+    }
   },
   "login": {
     "title": "Login",
@@ -152,6 +157,67 @@
       "step2": "Tap a piece, then use the handle above it to rotate.",
       "step3": "If a piece needs mirroring, use the flip buttons in the settings panel.",
       "step4": "Cover the whole shape with all seven pieces to finish. Stuck? Turn on the answer preview."
+    }
+  },
+  "pentomino": {
+    "title": "Pentominoes",
+    "untitled": "Untitled puzzle",
+    "list": {
+      "title": "Pentomino puzzles",
+      "tabsLabel": "Puzzle type",
+      "tab": {
+        "official": "Featured",
+        "community": "Community"
+      },
+      "levelLabel": "Difficulty",
+      "empty": "No puzzles yet.",
+      "create": "Create"
+    },
+    "detail": {
+      "pieces": "Pieces",
+      "piecesHint": "Tap a piece to drop it onto the board.",
+      "remainingAll": "{count} pieces left",
+      "allUsed": "All pieces are on the board",
+      "take": "Take one {name} piece",
+      "putBack": "Put back one {name} piece",
+      "reset": "Restart",
+      "answerPreview": "Show solution outline"
+    },
+    "info": {
+      "open": "How to play",
+      "title": "How pentominoes work",
+      "summary": "Use every piece — each made of five squares — to fill the given shape exactly.",
+      "step1": "Tap a piece in the list on the right to drop it onto the board.",
+      "step2": "Select a piece and use the handle above it to rotate.",
+      "step3": "Use the flip icons below the board to mirror a piece.",
+      "step4": "Fill the grey shape using all of your pieces to finish."
+    },
+    "playground": {
+      "title": "Create a pentomino puzzle",
+      "piecesHint": "Tap a piece to drop it on the board, then drag it into shape. Reuse the same piece as often as you like.",
+      "placed": "{count} pieces · {cells} squares",
+      "clear": "Remove all",
+      "empty": "Place at least one piece.",
+      "disclaimer": "Your puzzle will appear under Community. You can create 5 a day.",
+      "save": {
+        "title": "Save your puzzle",
+        "description": "The shape on the board becomes the solution, and the pieces you used become the pieces players receive.",
+        "titleLabel": "Puzzle name",
+        "titlePlaceholder": "e.g. Dog",
+        "titleRequired": "Please enter a name.",
+        "titleTooLong": "The name can be up to {max} characters.",
+        "difficulty": "Difficulty",
+        "level1": "1 - Very easy",
+        "level2": "2 - Easy",
+        "level3": "3 - Normal",
+        "level4": "4 - Hard",
+        "level5": "5 - Very hard",
+        "cancel": "Cancel",
+        "submit": "Save",
+        "success": "Your puzzle has been saved!",
+        "fail": "Could not save. Please try again in a moment.",
+        "limitReached": "You can create {limit} a day. Please come back tomorrow."
+      }
     }
   },
   "notFound": {

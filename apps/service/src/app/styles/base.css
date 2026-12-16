@@ -2,6 +2,9 @@
 @import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 @import 'tailwindcss';
 
+/* 공용 패키지의 컴포넌트도 훑는다 — 자동 탐지는 node_modules 아래를 건너뛴다 */
+@source '../../../../../packages/shared/src';
+
 @theme {
   --font-sans:
     'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto,
@@ -284,6 +287,20 @@
   --theme-tangram05: #b2c9ab;
   --theme-tangram06: #c0e8d5;
   --theme-tangram07: #e7afaf;
+
+  /* 펜토미노 12조각 — 칠교 팔레트와 같은 결로 고른다 */
+  --theme-pentomino-f: #ffc9b3;
+  --theme-pentomino-i: #a8d8f0;
+  --theme-pentomino-l: #ffeea8;
+  --theme-pentomino-n: #ded6f5;
+  --theme-pentomino-p: #b2c9ab;
+  --theme-pentomino-t: #b3e6d4;
+  --theme-pentomino-u: #f5b8c4;
+  --theme-pentomino-v: #ffd9a8;
+  --theme-pentomino-w: #d8e8a8;
+  --theme-pentomino-x: #b8c4e8;
+  --theme-pentomino-y: #ecc2ec;
+  --theme-pentomino-z: #a8ddda;
 }
 
 [data-theme='vivid-bauhaus'] {
@@ -298,6 +315,20 @@
   --theme-tangram05: #37474f;
   --theme-tangram06: #fbc02d;
   --theme-tangram07: #fb8c00;
+
+  /* 펜토미노 12조각 — 칠교 팔레트와 같은 결로 고른다 */
+  --theme-pentomino-f: #ee4e34;
+  --theme-pentomino-i: #00539c;
+  --theme-pentomino-l: #2e7d32;
+  --theme-pentomino-n: #fbc02d;
+  --theme-pentomino-p: #fb8c00;
+  --theme-pentomino-t: #37474f;
+  --theme-pentomino-u: #8e24aa;
+  --theme-pentomino-v: #00897b;
+  --theme-pentomino-w: #c2185b;
+  --theme-pentomino-x: #5d4037;
+  --theme-pentomino-y: #7cb342;
+  --theme-pentomino-z: #0288d1;
 }
 
 [data-theme='nordic-mute'] {
@@ -312,6 +343,20 @@
   --theme-tangram05: #8d8681;
   --theme-tangram06: #8b8c68;
   --theme-tangram07: #3e5c59;
+
+  /* 펜토미노 12조각 — 칠교 팔레트와 같은 결로 고른다 */
+  --theme-pentomino-f: #4a5a77;
+  --theme-pentomino-i: #a2b5bb;
+  --theme-pentomino-l: #c9a799;
+  --theme-pentomino-n: #d7c9b4;
+  --theme-pentomino-p: #8b8c68;
+  --theme-pentomino-t: #3e5c59;
+  --theme-pentomino-u: #8d8681;
+  --theme-pentomino-v: #9b7e6b;
+  --theme-pentomino-w: #7d8fa9;
+  --theme-pentomino-x: #b2a3bd;
+  --theme-pentomino-y: #a3bfa0;
+  --theme-pentomino-z: #c2a5a5;
 }
 
 body {

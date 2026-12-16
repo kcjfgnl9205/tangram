@@ -1,7 +1,9 @@
-// 나만의 칠교놀이 만들기 — 하루 생성 개수 제한 (localStorage 기반)
+// 나만의 도안 만들기 — 하루 생성 개수 제한 (localStorage 기반)
+// 게임마다 따로 센다. 칠교 5개를 만들어도 펜토미노 5개는 그대로 남는다
 export const DAILY_CREATE_LIMIT = 5
 
 const STORAGE_KEY = 'tangram_create_daily'
+const PENTOMINO_STORAGE_KEY = 'pentomino_create_daily'
 
 interface DailyCreateRecord {
   date: string // 'YYYY-MM-DD' (로컬 기준)
@@ -18,10 +20,10 @@ const getTodayKey = (): string => {
 }
 
 // 오늘 기록을 읽어옴. 날짜가 바뀌었으면 0 으로 리셋된 값 반환
-const readTodayRecord = (): DailyCreateRecord => {
+const readTodayRecord = (storageKey = STORAGE_KEY): DailyCreateRecord => {
   const today = getTodayKey()
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const raw = localStorage.getItem(storageKey)
     if (raw) {
       const parsed = JSON.parse(raw) as DailyCreateRecord
       if (parsed.date === today && Number.isFinite(parsed.count)) {
@@ -45,12 +47,20 @@ export const getRemainingCreateCount = (): number =>
 export const canCreateTangramToday = (): boolean => getTodayCreateCount() < DAILY_CREATE_LIMIT
 
 // 생성 성공 후 카운트 증가
-export const incrementTodayCreateCount = (): void => {
-  const record = readTodayRecord()
+const bumpCount = (storageKey: string): void => {
+  const record = readTodayRecord(storageKey)
   const next: DailyCreateRecord = { date: record.date, count: record.count + 1 }
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
+    localStorage.setItem(storageKey, JSON.stringify(next))
   } catch {
     // 저장 실패는 무시 (시크릿 모드 등)
   }
 }
+
+export const incrementTodayCreateCount = (): void => bumpCount(STORAGE_KEY)
+
+// ── 펜토미노 — 칠교와 같은 규칙, 다른 카운터 ────────────────────────────
+export const canCreatePentominoToday = (): boolean =>
+  readTodayRecord(PENTOMINO_STORAGE_KEY).count < DAILY_CREATE_LIMIT
+
+export const incrementPentominoCreateCount = (): void => bumpCount(PENTOMINO_STORAGE_KEY)

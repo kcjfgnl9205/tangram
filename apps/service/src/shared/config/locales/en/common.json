@@ -6,6 +6,7 @@
     "openMenu": "Open menu",
     "nav": {
       "puzzles": "Tangram",
+      "pentomino": "Pentominoes",
       "shop": "Where to buy",
       "memory": "Memory Game"
     }
@@ -15,6 +16,7 @@
     "games": {
       "title": "Games",
       "tangram": "Tangram",
+      "pentomino": "Pentominoes",
       "memory": "Memory Game"
     },
     "creator": {

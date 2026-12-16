@@ -1,5 +1,14 @@
 @import 'tailwindcss';
 
+/* 공용 패키지의 컴포넌트도 훑는다 — 자동 탐지는 node_modules 아래를 건너뛴다 */
+@source '../../../../../packages/shared/src';
+
+/* 공용 캔버스가 쓰는 색 — 칠교놀이의 기본 테마(모던 파스텔)와 같은 값.
+   어드민에는 테마 전환이 없으므로 한 벌만 둔다 */
+:root {
+  --theme-outline: #495057;
+}
+
 @theme {
   --font-sans:
     'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto,

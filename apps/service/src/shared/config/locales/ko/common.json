@@ -6,6 +6,7 @@
     "openMenu": "메뉴 열기",
     "nav": {
       "puzzles": "칠교놀이",
+      "pentomino": "펜토미노",
       "shop": "칠교 사러 가기",
       "memory": "카드 뒤집기"
     }
@@ -15,6 +16,7 @@
     "games": {
       "title": "게임",
       "tangram": "칠교놀이(Tangram)",
+      "pentomino": "펜토미노(Pentomino)",
       "memory": "카드 뒤집기"
     },
     "creator": {

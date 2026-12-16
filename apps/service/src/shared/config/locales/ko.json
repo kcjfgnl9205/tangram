@@ -31,7 +31,12 @@
       "desc": "같은 그림 카드를 찾아 짝을 맞춰요. 빠르고 적게 뒤집을수록 랭킹이 올라가요!",
       "cta": "카드 뒤집기 하기"
     },
-    "more": "새로운 게임이 계속 추가될 예정이에요."
+    "more": "새로운 게임이 계속 추가될 예정이에요.",
+    "pentomino": {
+      "title": "펜토미노",
+      "desc": "열두 가지 조각을 돌리고 뒤집어 도안 속 모양을 빈틈없이 채워요.",
+      "cta": "펜토미노 하기"
+    }
   },
   "login": {
     "title": "로그인",
@@ -152,6 +157,81 @@
       "step2": "조각을 누르면 위쪽 손잡이로 돌릴 수 있어요.",
       "step3": "뒤집어야 맞는 조각은 오른쪽 설정의 좌우·상하 반전을 쓰세요.",
       "step4": "일곱 조각으로 모양을 다 채우면 끝나요. 막히면 정답 미리보기를 켜 보세요."
+    }
+  },
+  "pentomino": {
+    "title": "펜토미노",
+    "untitled": "이름 없는 도안",
+    "list": {
+      "title": "펜토미노 도안",
+      "tabsLabel": "도안 구분",
+      "tab": {
+        "official": "추천 도안",
+        "community": "모두의 도안"
+      },
+      "levelLabel": "난이도",
+      "empty": "아직 도안이 없어요.",
+      "create": "만들기",
+      "modeLabel": "보기 모드",
+      "mode": {
+        "play": "풀기",
+        "print": "인쇄"
+      },
+      "selectedCount": "{count}장 선택됨",
+      "clearSelection": "선택 해제",
+      "printSelected": "PDF로 묶어 인쇄",
+      "printFilename": "펜토미노 모음.pdf",
+      "printOneFilename": "펜토미노({name}).pdf",
+      "printSuccess": "{count}장을 PDF로 저장했습니다.",
+      "printPartial": "{count}장을 저장했습니다. {failed}장은 실패했습니다.",
+      "printFail": "PDF 저장에 실패했습니다."
+    },
+    "detail": {
+      "pieces": "조각",
+      "piecesHint": "조각을 누르면 판에 하나씩 올라가요.",
+      "remainingAll": "남은 조각 {count}개",
+      "allUsed": "조각을 다 썼어요",
+      "take": "{name} 조각 꺼내기",
+      "putBack": "{name} 조각 하나 넣기",
+      "reset": "다시하기",
+      "answerPreview": "정답 미리보기",
+      "downloadPdf": "PDF 다운로드"
+    },
+    "info": {
+      "open": "게임 설명 보기",
+      "title": "펜토미노는 이런 게임이에요",
+      "summary": "정사각형 다섯 칸으로 만든 조각을 모두 써서 주어진 모양을 똑같이 채우는 퍼즐이에요.",
+      "step1": "오른쪽 조각 목록에서 조각을 눌러 판 위로 꺼내세요.",
+      "step2": "조각을 누르면 위쪽 손잡이로 돌릴 수 있어요.",
+      "step3": "뒤집어야 맞는 조각은 판 아래의 좌우·상하 반전 아이콘을 쓰세요.",
+      "step4": "받은 조각을 전부 써서 회색 모양을 다 채우면 끝나요."
+    },
+    "playground": {
+      "title": "펜토미노 도안 만들기",
+      "piecesHint": "조각을 눌러 판에 올리고, 끌어다 모양을 만드세요. 같은 조각을 여러 번 써도 됩니다.",
+      "placed": "올린 조각 {count}개 · {cells}칸",
+      "clear": "전부 빼기",
+      "empty": "조각을 한 개 이상 올려 주세요.",
+      "disclaimer": "올린 도안은 '모두의 도안' 에 공개됩니다. 하루 5개까지 만들 수 있어요.",
+      "save": {
+        "title": "도안 저장하기",
+        "description": "지금 판에 놓인 모양이 정답이 되고, 쓴 조각이 그대로 플레이어가 받는 조각이 됩니다.",
+        "titleLabel": "도안 이름",
+        "titlePlaceholder": "예: 강아지",
+        "titleRequired": "도안 이름을 입력해 주세요.",
+        "titleTooLong": "도안 이름은 {max}자까지 쓸 수 있어요.",
+        "difficulty": "난이도",
+        "level1": "1 - 매우 쉬움",
+        "level2": "2 - 쉬움",
+        "level3": "3 - 보통",
+        "level4": "4 - 어려움",
+        "level5": "5 - 매우 어려움",
+        "cancel": "취소",
+        "submit": "저장하기",
+        "success": "도안을 저장했어요!",
+        "fail": "저장에 실패했어요. 잠시 후 다시 시도해 주세요.",
+        "limitReached": "하루에 {limit}개까지 만들 수 있어요. 내일 다시 만들어 주세요."
+      }
     }
   },
   "notFound": {

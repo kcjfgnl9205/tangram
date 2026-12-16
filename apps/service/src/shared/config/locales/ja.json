@@ -31,7 +31,12 @@
       "desc": "同じ絵のカードを見つけよう。速く、少ない回数でめくるほどランキングが上がるよ!",
       "cta": "神経衰弱で遊ぶ"
     },
-    "more": "新しいゲームも続々追加予定です。"
+    "more": "新しいゲームも続々追加予定です。",
+    "pentomino": {
+      "title": "ペントミノ",
+      "desc": "12種類のピースを回して裏返し、図案の形をすき間なく埋めます。",
+      "cta": "ペントミノで遊ぶ"
+    }
   },
   "login": {
     "title": "ログイン",
@@ -152,6 +157,81 @@
       "step2": "ピースをタップすると、上のハンドルで回せます。",
       "step3": "裏返しが必要なピースは、設定パネルの左右・上下反転を使います。",
       "step4": "7つすべてで形を埋めれば完成です。行き詰まったらヒントを表示しましょう。"
+    }
+  },
+  "pentomino": {
+    "title": "ペントミノ",
+    "untitled": "名前のない図案",
+    "list": {
+      "title": "ペントミノの図案",
+      "tabsLabel": "図案の種類",
+      "tab": {
+        "official": "おすすめ",
+        "community": "みんなの図案"
+      },
+      "levelLabel": "難易度",
+      "empty": "まだ図案がありません。",
+      "create": "作る",
+      "modeLabel": "表示モード",
+      "mode": {
+        "play": "遊ぶ",
+        "print": "印刷"
+      },
+      "selectedCount": "{count}枚選択中",
+      "clearSelection": "選択解除",
+      "printSelected": "PDFにまとめて印刷",
+      "printFilename": "ペントミノまとめ.pdf",
+      "printOneFilename": "ペントミノ({name}).pdf",
+      "printSuccess": "{count}枚をPDFに保存しました。",
+      "printPartial": "{count}枚を保存しました。{failed}枚は失敗しました。",
+      "printFail": "PDFの保存に失敗しました。"
+    },
+    "detail": {
+      "pieces": "ピース",
+      "piecesHint": "ピースを押すと盤に1つずつ出ます。",
+      "remainingAll": "残り{count}個",
+      "allUsed": "ピースをすべて使いました",
+      "take": "{name}のピースを出す",
+      "putBack": "{name}のピースを1つ戻す",
+      "reset": "やり直す",
+      "answerPreview": "正解プレビュー",
+      "downloadPdf": "PDFダウンロード"
+    },
+    "info": {
+      "open": "遊び方を見る",
+      "title": "ペントミノってこんなゲーム",
+      "summary": "正方形5つでできたピースをすべて使って、与えられた形をぴったり埋めるパズルです。",
+      "step1": "右のリストからピースを押して盤に出します。",
+      "step2": "ピースを選ぶと上のハンドルで回せます。",
+      "step3": "裏返したいときは盤の下の反転アイコンを使います。",
+      "step4": "もらったピースを全部使って灰色の形を埋めれば完成です。"
+    },
+    "playground": {
+      "title": "ペントミノの図案を作る",
+      "piecesHint": "ピースを押して盤に出し、ドラッグして形を作ります。同じピースを何度使ってもかまいません。",
+      "placed": "置いたピース{count}個 · {cells}マス",
+      "clear": "すべて外す",
+      "empty": "ピースを1つ以上置いてください。",
+      "disclaimer": "作った図案は「みんなの図案」に公開されます。1日5個まで作れます。",
+      "save": {
+        "title": "図案を保存する",
+        "description": "いま盤にある形が正解になり、使ったピースがそのままプレイヤーの持ちピースになります。",
+        "titleLabel": "図案の名前",
+        "titlePlaceholder": "例: いぬ",
+        "titleRequired": "図案の名前を入力してください。",
+        "titleTooLong": "名前は{max}文字まで入力できます。",
+        "difficulty": "難易度",
+        "level1": "1 - とてもやさしい",
+        "level2": "2 - やさしい",
+        "level3": "3 - ふつう",
+        "level4": "4 - むずかしい",
+        "level5": "5 - とてもむずかしい",
+        "cancel": "キャンセル",
+        "submit": "保存する",
+        "success": "図案を保存しました！",
+        "fail": "保存に失敗しました。しばらくしてからもう一度お試しください。",
+        "limitReached": "1日に{limit}個まで作れます。明日またお試しください。"
+      }
     }
   },
   "notFound": {

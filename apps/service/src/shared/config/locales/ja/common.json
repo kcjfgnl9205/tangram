@@ -6,6 +6,7 @@
     "openMenu": "メニューを開く",
     "nav": {
       "puzzles": "タングラム",
+      "pentomino": "ペントミノ",
       "shop": "タングラムを買う",
       "memory": "神経衰弱"
     }
@@ -15,6 +16,7 @@
     "games": {
       "title": "ゲーム",
       "tangram": "タングラム(Tangram)",
+      "pentomino": "ペントミノ(Pentomino)",
       "memory": "神経衰弱"
     },
     "creator": {

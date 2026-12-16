@@ -9,6 +9,7 @@ import { metadataRoute } from '@/pages/metadata'
 import { contactRoutes } from '@/pages/contact'
 import { shopLinksRoute } from '@/pages/shop'
 import { memoryRoute } from '@/pages/memory'
+import { pentominoRoutes } from '@/pages/pentomino'
 import { uiComponentsRoute } from '@/pages/ui-components'
 
 declare module 'vue-router' {
@@ -26,6 +27,7 @@ const routes: RouteRecordRaw[] = [
   ...contactRoutes,
   shopLinksRoute,
   memoryRoute,
+  ...pentominoRoutes,
   uiComponentsRoute,
   {
     path: '/:pathMatch(.*)*',

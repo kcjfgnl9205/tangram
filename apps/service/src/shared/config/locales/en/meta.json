@@ -23,6 +23,24 @@
         "keywords": "solve tangram, tangram solution, tangram hints, tangram gameplay, shape matching, concentration, spatial reasoning"
       }
     },
+    "pentomino": {
+      "title": "Pentominoes",
+      "list": {
+        "title": "Pentomino puzzles",
+        "description": "A collection of pentomino puzzles sorted by difficulty, solved with the twelve shapes made of five squares. Pick one and start right away.",
+        "keywords": "pentomino, pentomino puzzles, shape puzzle, spatial reasoning, educational puzzle"
+      },
+      "create": {
+        "title": "Create a pentomino puzzle",
+        "description": "Design your own puzzle with the twelve pentomino pieces. A maker tool for building and sharing new shapes.",
+        "keywords": "create pentomino, pentomino maker, custom pentomino, shape design"
+      },
+      "detail": {
+        "title": "Solve a pentomino",
+        "description": "Move and rotate the pieces to complete the shape. An online pentomino puzzle with live accuracy feedback.",
+        "keywords": "solve pentomino, pentomino solution, shape fitting, focus, spatial reasoning"
+      }
+    },
     "contact": {
       "title": "Contact Us | We’ll Get Back to You Quickly",
       "description": "Have questions or feedback about our Tangram service? Leave us a message on the Contact page, and we’ll respond as soon as possible.",

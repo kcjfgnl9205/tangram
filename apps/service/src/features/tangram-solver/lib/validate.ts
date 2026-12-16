@@ -1,5 +1,5 @@
 import polygonClipping, { type Geom, type MultiPolygon } from 'polygon-clipping'
-import type { CommonObject } from '@/shared/lib'
+import type { CanvasObject } from '@tangram/shared/canvas'
 import { pieceToPolygon } from './pieceToPolygon'
 import { multiPolygonArea, polygonArea } from './area'
 
@@ -20,7 +20,7 @@ const EMPTY_RESULT: ValidationResult = {
 }
 
 export const validateTangram = (
-  pieces: CommonObject[],
+  pieces: CanvasObject[],
   target: Geom,
   epsilon = 0.01, // 1% 허용 (난이도에 따라 조정)
 ): ValidationResult => {

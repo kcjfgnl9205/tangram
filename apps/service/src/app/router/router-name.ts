@@ -7,6 +7,10 @@ export enum RouteNames {
   TANGRAM_LIST = 'tangramList',
   TANGRAM_DETAIL = 'tangramDetail',
   TANGRAM_CREATE = 'tangramCreate',
+
+  PENTOMINO_LIST = 'pentominoList',
+  PENTOMINO_DETAIL = 'pentominoDetail',
+  PENTOMINO_CREATE = 'pentominoCreate',
   FAQ = 'faq', // 자주 묻는 질문
 
   SHOP = 'shop', // 실물 칠교 구매처 모음

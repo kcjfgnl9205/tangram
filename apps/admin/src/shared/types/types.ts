@@ -70,6 +70,28 @@ export type TangramPayload = Pick<
 >
 
 // =====================================
+// 펜토미노 (Pentomino)
+// =====================================
+/**
+ * `pieces` 는 DB 의 CHECK(is_valid_pentomino_pieces) 가 `{조각이름: 개수}` 꼴을 보장한다.
+ * 생성 타입의 재귀적인 `Json` 을 그대로 쓰면 ref 안에서 타입 전개가 터진다(TS2589).
+ */
+export type PentominoPieceCounts = Partial<Record<string, number>>
+
+export type Pentomino = Omit<Database['public']['Tables']['pentominos']['Row'], 'pieces'> & {
+  pieces: PentominoPieceCounts
+}
+// 칠교와 달리 생성 타입은 DB 의 Insert 를 그대로 쓴다 — 기본값이 있는 열(view_count 등)을 빼고 넣을 수 있다
+export type PentominoInsert = Omit<
+  Database['public']['Tables']['pentominos']['Insert'],
+  'pieces'
+> & { pieces: PentominoPieceCounts }
+export type PentominoUpdate = Omit<
+  Database['public']['Tables']['pentominos']['Update'],
+  'pieces'
+> & { pieces?: PentominoPieceCounts }
+
+// =====================================
 // 구매처 (Shop Link)
 // =====================================
 export type ShopLink = Database['public']['Tables']['shop_links']['Row']

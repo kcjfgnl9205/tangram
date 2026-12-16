@@ -1,70 +1,21 @@
-import { ref } from 'vue'
 import { storeToRefs } from 'pinia'
+import { useShapeRotate } from '@tangram/shared/canvas'
 import { useCanvasStore } from '@/entities/canvas'
-import {
-  getCalculateRotation,
-  getCurrentCoordinates,
-  snapAngle,
-  type CommonObject,
-} from '@/shared/lib'
-import type { Point } from '@/shared/types'
+import { getCurrentCoordinates } from '@/shared/lib'
 
+/**
+ * 칠교놀이 조각 회전.
+ *
+ * 각도 계산과 45도 스냅은 공용 `useShapeRotate` 가 한다(펜토미노도 같은 걸 쓴다).
+ * 여기서는 스토어 연결과 조작 횟수 기록만 얹는다.
+ */
 export function useRotate() {
   const canvasStore = useCanvasStore()
   const { selectedObjects } = storeToRefs(canvasStore)
-  const isRotate = ref(false)
-  const selectedObject = ref<CommonObject | null>()
-  const currentPoint = ref<Point>({ x: 0, y: 0 })
 
-  const onPointerDown = (e: PointerEvent) => {
-    try {
-      const p = getCurrentCoordinates(e)
-      if (!p) return
-
-      selectedObject.value = selectedObjects.value[0]
-      currentPoint.value.x = p.x
-      currentPoint.value.y = p.y
-
-      isRotate.value = true
-    } catch (e) {
-      console.error('오브젝트 회전 pointerdown 에러: ', e)
-    } finally {
-      document.addEventListener('pointermove', onPointerMove)
-      document.addEventListener('pointerup', onPointerUp)
-    }
-  }
-
-  const onPointerMove = (e: PointerEvent) => {
-    try {
-      if (!isRotate.value || !selectedObject.value) return
-      const p = getCurrentCoordinates(e)
-      if (!p) return
-
-      const cx = selectedObject.value.x
-      const cy = selectedObject.value.y
-
-      const angle = snapAngle(getCalculateRotation({ x: cx, y: cy }, p))
-      selectedObject.value.rotate = angle
-      currentPoint.value.x = p.x
-      currentPoint.value.y = p.y
-    } catch (e) {
-      console.error('오브젝트 회전 pointermove 에러: ', e)
-      document.removeEventListener('pointermove', onPointerMove)
-      document.removeEventListener('pointerup', onPointerUp)
-    }
-  }
-
-  const onPointerUp = () => {
-    try {
-      isRotate.value = false
-      canvasStore.notifyActionEnd('rotate')
-    } catch (e) {
-      console.error('오브젝트 회전 pointerup 에러: ', e)
-    } finally {
-      document.removeEventListener('pointermove', onPointerMove)
-      document.removeEventListener('pointerup', onPointerUp)
-    }
-  }
-
-  return { onPointerDown, isRotate, currentPoint }
+  return useShapeRotate({
+    selected: selectedObjects,
+    toPoint: getCurrentCoordinates,
+    onEnd: () => canvasStore.notifyActionEnd('rotate'),
+  })
 }

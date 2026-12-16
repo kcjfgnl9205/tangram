@@ -10,6 +10,8 @@ export enum ROUTE_NAME {
   CONTACT_DETAIL = 'contacts-detail',
   SHOP_LINKS = 'shop-links',
   MEMORY = 'memory',
+  PENTOMINO = 'pentomino',
+  PENTOMINO_CREATE = 'pentomino-create',
 
   // Dev/UI routes
   UI_COMPONENTS = 'ui-components',

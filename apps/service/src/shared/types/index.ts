@@ -50,6 +50,14 @@ export type TangramPayload = Pick<
   title_lang: Locale
 }
 
+// 펜토미노
+// `pieces` 는 DB CHECK(is_valid_pentomino_pieces)가 `{조각이름: 개수}` 꼴을 보장한다.
+// 생성 타입의 재귀적인 Json 을 그대로 쓰면 ref 안에서 타입 전개가 터진다(TS2589).
+export type PentominoPieceCounts = Partial<Record<string, number>>
+export type Pentomino = Omit<Database['public']['Tables']['pentominos']['Row'], 'pieces'> & {
+  pieces: PentominoPieceCounts
+}
+
 // 구매처
 export type ShopLink = Database['public']['Tables']['shop_links']['Row']
 

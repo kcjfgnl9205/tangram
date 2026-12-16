@@ -78,6 +78,50 @@ const { t } = useI18n()
             </svg>
           </template>
         </GameCard>
+
+        <GameCard
+          :to="{ name: RouteNames.PENTOMINO_LIST }"
+          :title="t('home.pentomino.title')"
+          :description="t('home.pentomino.desc')"
+          :cta="t('home.pentomino.cta')"
+          art-class="bg-surface-sub"
+        >
+          <template #art>
+            <!-- 다섯 칸짜리 조각 몇 개 -->
+            <svg viewBox="0 0 240 150" class="block h-auto w-full max-w-[280px]">
+              <g stroke="#fff" stroke-width="1.5" stroke-linejoin="round">
+                <g fill="var(--color-tan-1)" transform="translate(18,22) rotate(-8)">
+                  <rect x="0" y="0" width="20" height="20" />
+                  <rect x="20" y="0" width="20" height="20" />
+                  <rect x="0" y="20" width="20" height="20" />
+                  <rect x="20" y="20" width="20" height="20" />
+                  <rect x="0" y="40" width="20" height="20" />
+                </g>
+                <g fill="var(--color-tan-3)" transform="translate(92,14) rotate(10)">
+                  <rect x="0" y="0" width="20" height="20" />
+                  <rect x="20" y="0" width="20" height="20" />
+                  <rect x="40" y="0" width="20" height="20" />
+                  <rect x="20" y="20" width="20" height="20" />
+                  <rect x="20" y="40" width="20" height="20" />
+                </g>
+                <g fill="var(--color-tan-5)" transform="translate(172,16) rotate(-6)">
+                  <rect x="0" y="0" width="20" height="20" />
+                  <rect x="0" y="20" width="20" height="20" />
+                  <rect x="0" y="40" width="20" height="20" />
+                  <rect x="0" y="60" width="20" height="20" />
+                  <rect x="20" y="60" width="20" height="20" />
+                </g>
+                <g fill="var(--color-tan-7)" transform="translate(62,86) rotate(6)">
+                  <rect x="0" y="0" width="20" height="20" />
+                  <rect x="20" y="0" width="20" height="20" />
+                  <rect x="20" y="20" width="20" height="20" />
+                  <rect x="20" y="40" width="20" height="20" />
+                  <rect x="40" y="40" width="20" height="20" />
+                </g>
+              </g>
+            </svg>
+          </template>
+        </GameCard>
       </div>
 
       <p class="mt-8 text-center text-body-md text-ink-3">{{ t('home.more') }}</p>

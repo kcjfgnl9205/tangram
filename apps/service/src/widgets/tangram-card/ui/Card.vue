@@ -7,13 +7,32 @@ import { Badge, Icon, Loading } from '@/shared/ui'
 import type { Tangram } from '@/shared/types'
 
 interface Props {
-  item: Tangram
+  /** 칠교와 펜토미노가 공통으로 가진 필드만 받는다 — 두 목록이 같은 카드를 쓴다 */
+  item: Pick<
+    Tangram,
+    | 'id'
+    | 'key'
+    | 'title'
+    | 'thumbnail_url'
+    | 'difficulty'
+    | 'view_count'
+    | 'download_count'
+    | 'created_at'
+  >
   selectable?: boolean
   selected?: boolean
   /** 이 카드의 PDF 를 만드는 중 */
   printing?: boolean
+  /** 인쇄 단추를 달지 — 펜토미노는 인쇄가 없다 */
+  printable?: boolean
 }
-const { item, selectable = false, selected = false, printing = false } = defineProps<Props>()
+const {
+  item,
+  selectable = false,
+  selected = false,
+  printing = false,
+  printable = true,
+} = defineProps<Props>()
 const emit = defineEmits<{ click: []; print: [] }>()
 
 const { t } = useI18n()
@@ -68,7 +87,7 @@ const downloadCount = computed(() => (item.download_count ?? 0).toLocaleString()
     <!-- 인쇄는 목록에서 바로 되어야 한다. 줄을 늘리지 않도록 썸네일 위에 얹는다.
          hover 로만 띄우면 모바일에서 영영 안 보이므로 항상 보이게 둔다. -->
     <button
-      v-if="!selectable"
+      v-if="printable && !selectable"
       type="button"
       :disabled="printing"
       :aria-busy="printing || undefined"

@@ -36,6 +36,12 @@ const openContact = () => {
             {{ t('footer.games.tangram') }}
           </router-link>
           <router-link
+            :to="{ name: RouteNames.PENTOMINO_LIST }"
+            class="hover:text-neutral-900 [&.router-link-active]:text-neutral-900"
+          >
+            {{ t('footer.games.pentomino') }}
+          </router-link>
+          <router-link
             :to="{ name: RouteNames.MEMORY }"
             class="hover:text-neutral-900 [&.router-link-active]:text-neutral-900"
           >

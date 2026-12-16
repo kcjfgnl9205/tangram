@@ -24,6 +24,11 @@ export const navigation: NavItem[] = [
   { name: ROUTE_NAME.CONTACTS, label: '문의사항 관리', activeNames: [ROUTE_NAME.CONTACT_DETAIL] },
   { name: ROUTE_NAME.SHOP_LINKS, label: '구매처 관리' },
   { name: ROUTE_NAME.MEMORY, label: '카드게임 관리' },
+  {
+    name: ROUTE_NAME.PENTOMINO,
+    label: '펜토미노 관리',
+    activeNames: [ROUTE_NAME.PENTOMINO_CREATE],
+  },
 ]
 
 export const bottomNavigation: NavLink[] = [

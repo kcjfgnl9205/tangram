@@ -63,9 +63,9 @@
       "keywords": "memory game, card matching, concentration game, pairs game"
     },
     "faq": {
-      "title": "FAQ | PUZMU",
-      "description": "Frequently asked questions about PUZMU, Tangram and the Memory Game, grouped by topic.",
-      "keywords": "FAQ, how to play tangram, memory game rules, leaderboard"
+      "title": "Frequently asked questions | PUZMU",
+      "description": "Common questions about using PUZMU — accounts, cost, suitable ages and classroom use.",
+      "keywords": "faq, frequently asked questions, sign up, free, age, classroom use"
     },
     "sequence": {
       "title": "Sequence Memory Game",
@@ -92,6 +92,11 @@
         "title": "What is the sequence game? From Simon to today | PUZMU",
         "description": "How the sequence memory game works, its history starting with the 1978 electronic toy Simon, and tips for remembering longer sequences.",
         "keywords": "sequence game, simon game, memory game, repeat the pattern, concentration game, brain game"
+      },
+      "index": {
+        "title": "Game guides | PUZMU",
+        "description": "Tangram, pentomino, the matching game and the sequence game — what each one is, where it came from and how to play it well.",
+        "keywords": "puzzle game guides, what is tangram, what is pentomino, matching game, sequence game, how to play, game history"
       }
     }
   }

@@ -68,6 +68,17 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <!-- Game Guides Index -->
+  <url>
+    <loc>https://www.puzmu.com/ko/guide</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.puzmu.com/ko/guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.puzmu.com/en/guide"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.puzmu.com/ja/guide"/>
+    <lastmod>2026-12-17T00:00:00+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <!-- Tangram Guide -->
   <url>
     <loc>https://www.puzmu.com/ko/guide/tangram</loc>

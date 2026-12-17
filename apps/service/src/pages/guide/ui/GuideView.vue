@@ -21,10 +21,20 @@ const PLAY_ROUTE: Record<GuideGame, RouteNames> = {
 }
 
 /**
- * 꼭지마다 문단이 몇 개인지. 네 게임이 같은 수를 쓰므로 한 곳에 둔다 —
- * 늘리려면 여기 숫자와 locales 의 키를 함께 올린다.
+ * 꼭지마다 문단이 몇 개인지. 늘리려면 여기 숫자와 locales 의 키를 함께 올린다.
  */
-const COUNTS = { intro: 2, steps: 5, history: 3, tips: 4, faq: 4 } as const
+const COUNTS = { intro: 2, steps: 5, history: 3, tips: 4 } as const
+
+/**
+ * 질문 수만 게임마다 다르다 — 자주 묻는 질문 페이지에 흩어져 있던 게임별 질문을
+ * 이쪽으로 옮기면서 칠교놀이·카드 뒤집기가 두 개씩 늘었다.
+ */
+const FAQ_COUNT: Record<GuideGame, number> = {
+  tangram: 6,
+  pentomino: 4,
+  memory: 6,
+  sequence: 4,
+}
 const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1)
 
 const base = computed(() => `guide.${props.game}`)
@@ -110,7 +120,7 @@ const playTo = computed(() => ({ name: PLAY_ROUTE[props.game] }))
         {{ t('guide.section.faq') }}
       </h2>
       <dl class="mt-4 flex flex-col gap-5">
-        <div v-for="i in range(COUNTS.faq)" :key="i">
+        <div v-for="i in range(FAQ_COUNT[game])" :key="i">
           <dt class="text-body-md font-semibold text-ink">{{ t(`${base}.faq.${i}.q`) }}</dt>
           <dd class="mt-1.5 text-body-md leading-relaxed text-ink-2">
             {{ t(`${base}.faq.${i}.a`) }}

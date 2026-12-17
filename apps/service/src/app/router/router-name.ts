@@ -18,6 +18,7 @@ export enum RouteNames {
   SEQUENCE = 'sequence', // 순서 기억 게임
 
   // 게임 소개 — 규칙·역사·요령을 한 쪽에 모은 위키 성격의 페이지
+  GUIDE = 'guide', // 소개 페이지 목록
   GUIDE_TANGRAM = 'guideTangram',
   GUIDE_PENTOMINO = 'guidePentomino',
   GUIDE_MEMORY = 'guideMemory',

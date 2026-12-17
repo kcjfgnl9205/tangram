@@ -14,19 +14,13 @@
   },
   "footer": {
     "description": "Puzzles and brain games in one place. Play, learn, and create.",
-    "games": {
-      "title": "Games",
-      "tangram": "Tangram",
-      "pentomino": "Pentominoes",
-      "memory": "Memory Game",
-      "sequence": "Sequence Memory"
-    },
     "creator": {
       "title": "Creator",
       "about": "About",
-      "contact": "Contact"
+      "contact": "Contact us"
     },
     "faq": "FAQ",
-    "shop": "Where to buy"
+    "shop": "Where to buy",
+    "guide": "Game guides"
   }
 }

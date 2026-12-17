@@ -317,14 +317,7 @@
   },
   "faq": {
     "title": "Frequently Asked Questions",
-    "lead": "Questions grouped by topic.",
-    "categoryLabel": "Topic",
-    "category": {
-      "all": "All",
-      "common": "General",
-      "tangram": "Tangram",
-      "memory": "Memory Game"
-    },
+    "lead": "Common questions about using the site.",
     "common": {
       "signup": {
         "q": "Do I need to sign up?",
@@ -343,41 +336,9 @@
         "a": "Yes. You are free to use the Tangram printouts as class material."
       }
     },
-    "tangram": {
-      "print": {
-        "q": "What do the printouts look like?",
-        "a": "On A4, you get a question side and an answer side. You can pick several puzzles and bundle them into one file."
-      },
-      "create": {
-        "q": "Can I make my own puzzle?",
-        "a": "Yes. Arrange the pieces freely and save — it appears in the community puzzles. Great ones get featured."
-      },
-      "hint": {
-        "q": "What if I get stuck?",
-        "a": "You can use a hint. Your progress is shown as an accuracy score."
-      }
-    },
-    "memory": {
-      "rank": {
-        "q": "How do I get on the leaderboard?",
-        "a": "Match every card and you can make the top 10 for that level. Faster times rank higher; ties are broken by fewer flips."
-      },
-      "nickname": {
-        "q": "How do I choose a nickname?",
-        "a": "When you make the leaderboard, enter a nickname of 2–10 characters. No sign-up needed. Please use a nickname, not your real name."
-      },
-      "time": {
-        "q": "When does the timer start?",
-        "a": "After the preview ends, the timer starts the moment you flip your first card."
-      },
-      "category": {
-        "q": "What are categories?",
-        "a": "The kind of pictures on the cards, like animals or objects. Choose Random to mix them. Leaderboards are per level, regardless of category."
-      },
-      "difficulty": {
-        "q": "How do the levels differ?",
-        "a": "More cards means harder, like 4×4 versus 6×6. More dots on a level button means a harder level."
-      }
+    "games": {
+      "title": "Looking for questions about a game?",
+      "lead": "Questions about each game live on that game’s guide page."
     }
   },
   "sequence": {
@@ -490,8 +451,17 @@
         "4": {
           "q": "What age is it for?",
           "a": "The easy level suits children from about five or six. Start with shapes that have a clear outline and large, obvious pieces."
+        },
+        "5": {
+          "q": "Can I design my own puzzle?",
+          "a": "Yes. Arrange the pieces however you like and save, and it joins the community puzzles. Good ones may be promoted to the featured list."
+        },
+        "6": {
+          "q": "What if I get stuck?",
+          "a": "Turn on the answer preview in the settings to see the lines where the pieces divide. The accuracy figure above the board shows how much you have right."
         }
-      }
+      },
+      "name": "Tangram"
     },
     "pentomino": {
       "title": "What is Pentomino?",
@@ -537,7 +507,8 @@
           "q": "Is it related to Tetris?",
           "a": "Yes. Tetris pieces are tetrominoes, made of four squares; pentominoes have one square more."
         }
-      }
+      },
+      "name": "Pentomino"
     },
     "memory": {
       "title": "What is the matching game?",
@@ -569,7 +540,7 @@
       "faq": {
         "1": {
           "q": "Why are all the cards shown at the start?",
-          "a": "So the game does not start as pure guesswork. You get a moment to memorise the layout, and that moment counts towards your time."
+          "a": "So the game does not start as pure guesswork, you get a moment to memorise the layout. The clock starts when that moment ends and you turn your first card."
         },
         "2": {
           "q": "How is the ranking decided?",
@@ -582,8 +553,17 @@
         "4": {
           "q": "Does it really help my memory?",
           "a": "It exercises the working memory you use to hold positions for a short time, which is why it is a common concentration drill. A little every day beats one long session."
+        },
+        "5": {
+          "q": "How do I choose a nickname?",
+          "a": "If you place in the ranking you enter 2 to 10 characters. No account is needed — please use a nickname rather than your real name."
+        },
+        "6": {
+          "q": "Can I choose the pictures on the cards?",
+          "a": "You can pick a category such as animals or objects, or choose random for a mix. Rankings are kept by board size regardless of category."
         }
-      }
+      },
+      "name": "Matching game"
     },
     "sequence": {
       "title": "What is the sequence game?",
@@ -629,7 +609,13 @@
           "q": "Is this the same as Simon?",
           "a": "It works the same way. The 1978 toy Simon is the original; here you can also choose the number of buttons and the speed."
         }
-      }
+      },
+      "name": "Sequence game"
+    },
+    "index": {
+      "title": "Game guides",
+      "lead": "What each game is, where it came from, and how to get good at it.",
+      "readMore": "Read more"
     }
   }
 }

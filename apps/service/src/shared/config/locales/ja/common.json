@@ -14,19 +14,13 @@
   },
   "footer": {
     "description": "パズルと脳トレゲームをひとつの場所で。遊んで、学んで、創りましょう。",
-    "games": {
-      "title": "ゲーム",
-      "tangram": "タングラム(Tangram)",
-      "pentomino": "ペントミノ(Pentomino)",
-      "memory": "神経衰弱",
-      "sequence": "順番記憶"
-    },
     "creator": {
       "title": "クリエイター",
       "about": "紹介",
-      "contact": "お問い合わせ"
+      "contact": "1:1 お問い合わせ"
     },
     "faq": "よくある質問",
-    "shop": "タングラムを買う"
+    "shop": "タングラムを買う",
+    "guide": "ゲーム紹介"
   }
 }

@@ -9,6 +9,7 @@ import { metadataRoute } from '@/pages/metadata'
 import { contactRoutes } from '@/pages/contact'
 import { shopLinksRoute } from '@/pages/shop'
 import { memoryRoute } from '@/pages/memory'
+import { slidingRoute } from '@/pages/sliding'
 import { pentominoRoutes } from '@/pages/pentomino'
 import { uiComponentsRoute } from '@/pages/ui-components'
 
@@ -27,6 +28,7 @@ const routes: RouteRecordRaw[] = [
   ...contactRoutes,
   shopLinksRoute,
   memoryRoute,
+  slidingRoute,
   ...pentominoRoutes,
   uiComponentsRoute,
   {

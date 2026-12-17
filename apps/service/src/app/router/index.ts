@@ -8,6 +8,7 @@ import { signupRoute } from '@/pages/signup'
 import { shopRoute } from '@/pages/shop'
 import { memoryRoute } from '@/pages/memory'
 import { sequenceRoute } from '@/pages/sequence'
+import { slidingRoute } from '@/pages/sliding'
 import { faqRoute } from '@/pages/faq'
 import { guideRoutes } from '@/pages/guide'
 import { SHOP_ENABLED } from '@/shared/config/features'
@@ -30,6 +31,7 @@ const routes = [
       signupRoute,
       memoryRoute,
       sequenceRoute,
+      slidingRoute,
       faqRoute,
       ...guideRoutes,
       // 공개 전까지 등록하지 않는다 — 주소를 직접 쳐도 catch-all 이 404 로 보낸다

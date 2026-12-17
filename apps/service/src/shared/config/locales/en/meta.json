@@ -97,7 +97,17 @@
         "title": "Game guides | PUZMU",
         "description": "Tangram, pentomino, the matching game and the sequence game — what each one is, where it came from and how to play it well.",
         "keywords": "puzzle game guides, what is tangram, what is pentomino, matching game, sequence game, how to play, game history"
+      },
+      "sliding": {
+        "title": "What is Picture Slide? Rules, history and tips | PUZMU",
+        "description": "What a sliding picture puzzle is, how the 1880 craze for the 15 puzzle began, and how to solve one row at a time — all on one page.",
+        "keywords": "sliding puzzle rules, 15 puzzle history, how to solve a sliding puzzle, PUZMU"
       }
+    },
+    "sliding": {
+      "title": "Picture Slide — Slide the pieces back into place | PUZMU",
+      "description": "Play 4×4, 5×5 and 6×6 sliding picture puzzles for free. Slide the pieces to restore the picture and climb the leaderboard on time and moves.",
+      "keywords": "sliding puzzle, picture puzzle, 15 puzzle, free online game, brain game, PUZMU"
     }
   }
 }

@@ -41,6 +41,11 @@
       "title": "Sequence Memory",
       "desc": "Remember the order the tiles light up and tap them back. The sequence grows each round!",
       "cta": "Play Sequence Memory"
+    },
+    "sliding": {
+      "title": "Picture Slide",
+      "desc": "Slide the pieces to put the scrambled picture back together.",
+      "cta": "Play Picture Slide"
     }
   },
   "login": {
@@ -616,6 +621,123 @@
       "title": "Game guides",
       "lead": "What each game is, where it came from, and how to get good at it.",
       "readMore": "Read more"
+    },
+    "sliding": {
+      "title": "What is Picture Slide?",
+      "lead": "One square stays empty. Slide the pieces into it until the scrambled picture is whole again.",
+      "more": "Learn more about Picture Slide",
+      "cta": "How few moves can you finish it in?",
+      "intro": {
+        "1": "The board is packed with pieces except for a single empty square. You can't lift a piece out — you can only slide one into the gap.",
+        "2": "Push them one at a time and the picture slowly finds its place. Not being able to lift pieces out is exactly what makes this puzzle hard and fun."
+      },
+      "steps": {
+        "1": "Pick a board size (4×4, 5×5, 6×6) and a picture on the right.",
+        "2": "Press Start game and the pieces scramble. The clock starts here.",
+        "3": "Tap a piece next to the gap and it slides in. Arrow keys work too.",
+        "4": "Lost track of what goes where? Turn on “Show finished picture”.",
+        "5": "Finish the picture and your time and move count go on the leaderboard."
+      },
+      "history": {
+        "1": "Around 1880 the “15 puzzle” swept the United States and Europe. It is said that offices and schools could barely get any work done.",
+        "2": "Noyes Palmer Chapman, a postmaster in New York State, is credited with inventing it around 1874. The famous puzzle maker Sam Loyd later claimed it as his own, but researchers do not accept that.",
+        "3": "Loyd offered $1,000 to anyone who could solve a board with only the 14 and 15 swapped. Nobody ever collected: in 1879 the mathematicians Johnson and Story proved such an arrangement can never be solved."
+      },
+      "tips": {
+        "1": "Finish the top row first and then leave it alone. The board you still have to work on keeps shrinking.",
+        "2": "The last two pieces of a row sometimes refuse to go in directly. Stack them vertically first, then slide them in together.",
+        "3": "For the final two rows, work in vertical pairs instead of row by row.",
+        "4": "If you get stuck, look at the original picture on the right to see where each piece belongs."
+      },
+      "faq": {
+        "1": {
+          "q": "Can I get a board that is impossible to solve?",
+          "a": "No. Every board here can be solved. We scramble by sliding backwards from the finished picture, so a way back always exists."
+        },
+        "2": {
+          "q": "How many moves is a good score?",
+          "a": "On 4×4 most people take around 80–150 moves. For reference, it is known that no 4×4 arrangement ever needs more than 80 moves."
+        },
+        "3": {
+          "q": "Can I upload my own picture?",
+          "a": "No — the pictures are added by us. You are free to choose any board size and any picture, though."
+        },
+        "4": {
+          "q": "Is there a separate leaderboard per picture?",
+          "a": "No, only per board size. Any picture of the same size is equally hard."
+        }
+      },
+      "name": "Picture Slide"
+    }
+  },
+  "sliding": {
+    "title": "Picture Slide",
+    "lead": "Slide the pieces to put the picture back together! The faster and fewer the moves, the higher you rank.",
+    "start": "Start game",
+    "empty": "No pictures are ready yet.",
+    "loadFail": "Couldn't load the game. Please try again in a moment.",
+    "seconds": "{value}s",
+    "level": {
+      "title": "Board size"
+    },
+    "image": {
+      "title": "Picture",
+      "pick": "Choose a picture",
+      "option": "Picture {number}",
+      "preview": "The picture to solve"
+    },
+    "stat": {
+      "time": "Time",
+      "moves": "Moves"
+    },
+    "board": {
+      "label": "{size}×{size} puzzle board",
+      "tile": "Piece {number}",
+      "help": "Use the arrow keys to slide pieces. You can also click a piece directly."
+    },
+    "sound": {
+      "label": "Sound"
+    },
+    "result": {
+      "title": "You finished the picture!",
+      "ranked": "You're #{rank}! Leave your name on the leaderboard",
+      "nickname": "Nickname (2-10 characters)",
+      "nicknameRule": "Please enter a nickname of {min}-{max} characters.",
+      "register": "Submit score",
+      "registered": "Registered at #{rank}!",
+      "notRanked": "Not quite the top 10 this time. Give it another go!",
+      "submitFail": "Couldn't submit. Please try again in a moment.",
+      "retry": "Play again",
+      "levels": "Choose a board",
+      "close": "Close",
+      "view": "View result",
+      "voided": "You watched the solution, so this run isn't ranked. Give it another go!"
+    },
+    "ranking": {
+      "title": "Leaderboard",
+      "empty": "No records yet. Be the first!",
+      "rank": "Rank",
+      "nickname": "Nickname",
+      "time": "Time",
+      "moves": "Moves",
+      "open": "View leaderboard"
+    },
+    "info": {
+      "open": "How to play",
+      "title": "About Picture Slide",
+      "summary": "One square stays empty. Slide the pieces into it until the scrambled picture is whole again.",
+      "step1": "Pick a board size and a picture on the right, then press Start game.",
+      "step2": "Tap any piece next to the empty square and it slides into place.",
+      "step3": "Arrow keys work too. If you get stuck, check the original picture on the right.",
+      "step4": "Finish the picture and your time and move count go on the leaderboard."
+    },
+    "replay": {
+      "title": "Solution",
+      "start": "Show the solution",
+      "confirm": "This run won't be ranked · continue",
+      "stop": "Stop",
+      "speed": "Speed",
+      "speedValue": "{value}×"
     }
   }
 }

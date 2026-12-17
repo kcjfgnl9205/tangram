@@ -1,0 +1,59 @@
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { fetchSlidingRankings } from '../api/sliding'
+import SlidingRankingList from './SlidingRankingList.vue'
+import { Button, Loading, ModalHeader } from '@/shared/ui'
+import type { SlidingRanking } from '@/shared/types'
+
+interface Props {
+  levelId: number
+  size: number
+}
+const props = defineProps<Props>()
+const emit = defineEmits<{ close: [] }>()
+
+const { t } = useI18n()
+
+const rankings = ref<SlidingRanking[]>([])
+const loading = ref(true)
+
+onMounted(async () => {
+  try {
+    rankings.value = await fetchSlidingRankings(props.levelId)
+  } catch (e) {
+    console.error(e)
+    rankings.value = []
+  } finally {
+    loading.value = false
+  }
+})
+</script>
+
+<template>
+  <div
+    class="flex max-h-[85dvh] w-[min(92vw,440px)] flex-col overflow-hidden rounded-2xl bg-white shadow-xl"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sliding-ranking-modal-title"
+  >
+    <ModalHeader
+      :title="t('sliding.ranking.title')"
+      title-id="sliding-ranking-modal-title"
+      @close="emit('close')"
+    >
+      <span class="text-body-sm text-ink-3 tabular-nums">{{ size }} × {{ size }}</span>
+    </ModalHeader>
+
+    <div class="min-h-0 flex-1 overflow-y-auto px-5 py-3">
+      <div v-if="loading" class="py-10"><Loading /></div>
+      <SlidingRankingList v-else :rankings="rankings" />
+    </div>
+
+    <div class="border-t border-line px-5 py-4">
+      <Button variant="btn-default" block class="h-10" @click="emit('close')">
+        {{ t('sliding.result.close') }}
+      </Button>
+    </div>
+  </div>
+</template>

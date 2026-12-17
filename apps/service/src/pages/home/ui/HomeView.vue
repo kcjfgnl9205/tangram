@@ -147,6 +147,41 @@ const { t } = useI18n()
             </svg>
           </template>
         </GameCard>
+
+        <GameCard
+          :to="{ name: RouteNames.SLIDING }"
+          :title="t('home.sliding.title')"
+          :description="t('home.sliding.desc')"
+          :cta="t('home.sliding.cta')"
+          art-class="bg-surface-sub"
+        >
+          <template #art>
+            <!-- 한 칸이 비어 있는 3×3 판 — 비어 있는 자리가 곧 이 퍼즐이다 -->
+            <svg viewBox="0 0 240 150" class="block h-auto w-full max-w-[280px]">
+              <g>
+                <rect x="60" y="8" width="38" height="38" rx="6" fill="var(--color-tan-1)" />
+                <rect x="102" y="8" width="38" height="38" rx="6" fill="var(--color-tan-2)" />
+                <rect x="144" y="8" width="38" height="38" rx="6" fill="var(--color-tan-3)" />
+                <rect x="60" y="50" width="38" height="38" rx="6" fill="var(--color-tan-4)" />
+                <rect x="102" y="50" width="38" height="38" rx="6" fill="var(--color-tan-5)" />
+                <rect x="144" y="50" width="38" height="38" rx="6" fill="var(--color-tan-6)" />
+                <rect x="60" y="92" width="38" height="38" rx="6" fill="var(--color-tan-7)" />
+                <rect x="102" y="92" width="38" height="38" rx="6" fill="var(--color-tan-1)" />
+                <!-- 오른쪽 아래 한 칸은 비워 둔다 -->
+                <rect
+                  x="144"
+                  y="92"
+                  width="38"
+                  height="38"
+                  rx="6"
+                  fill="none"
+                  stroke="var(--color-line-strong)"
+                  stroke-dasharray="4 4"
+                />
+              </g>
+            </svg>
+          </template>
+        </GameCard>
       </div>
 
       <p class="mt-8 text-center text-body-md text-ink-3">{{ t('home.more') }}</p>

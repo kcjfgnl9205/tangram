@@ -18,6 +18,7 @@ const PLAY_ROUTE: Record<GuideGame, RouteNames> = {
   pentomino: RouteNames.PENTOMINO_LIST,
   memory: RouteNames.MEMORY,
   sequence: RouteNames.SEQUENCE,
+  sliding: RouteNames.SLIDING,
 }
 
 /**
@@ -34,6 +35,7 @@ const FAQ_COUNT: Record<GuideGame, number> = {
   pentomino: 4,
   memory: 6,
   sequence: 4,
+  sliding: 4,
 }
 const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1)
 

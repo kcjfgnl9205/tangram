@@ -10,6 +10,7 @@ export enum ROUTE_NAME {
   CONTACT_DETAIL = 'contacts-detail',
   SHOP_LINKS = 'shop-links',
   MEMORY = 'memory',
+  SLIDING = 'sliding',
   PENTOMINO = 'pentomino',
   PENTOMINO_CREATE = 'pentomino-create',
 

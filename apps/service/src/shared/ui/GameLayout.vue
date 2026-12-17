@@ -11,7 +11,9 @@ import { provideGameStatus } from './gameStatus'
  *             속성 패널만 고정 폭으로 오른쪽에 붙는다. 접으면 세로 막대만 남는다.
  *   lg 미만 : 게임 아래로 속성 패널이 쌓인다. 접으면 헤더 줄만 남는다.
  *
- * 높이에서 헤더(h-16 = 4rem)를 뺀다. 헤더를 숨긴 화면은 headerHeight 로 0 을 넘긴다.
+ * 높이에서 헤더를 뺀다. 헤더는 h-16(4rem) 에 border-b 1px 이 더 붙어 실제로는 1px 더
+ * 크다 — 4rem 만 빼면 화면이 1px 넘쳐 모든 게임에 세로 스크롤바가 생긴다.
+ * 헤더를 숨긴 화면은 headerHeight 로 0 을 넘긴다.
  * 무대 맨 위에는 상태 줄이 늘 한 자리를 차지한다 — 시간이 생겼다 사라져도 판이 튀지 않게.
  * 값은 게임이 useGameStatus() 로 올린다(shared/ui/gameStatus).
  *
@@ -29,7 +31,7 @@ interface Props {
 }
 const props = withDefaults(defineProps<Props>(), {
   panelWidth: '304px',
-  headerHeight: '4rem',
+  headerHeight: 'calc(4rem + 1px)',
   shareContent: undefined,
 })
 

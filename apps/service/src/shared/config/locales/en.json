@@ -437,5 +437,199 @@
       "open": "View ranking",
       "onlyNormal": "Only Normal speed counts for the ranking."
     }
+  },
+  "guide": {
+    "section": {
+      "about": "What is it?",
+      "howTo": "How to play",
+      "history": "Where it came from",
+      "tips": "Tips",
+      "faq": "Frequently asked questions"
+    },
+    "play": "Play now",
+    "tangram": {
+      "title": "What is Tangram?",
+      "lead": "A very old dissection puzzle: a square is cut into seven pieces, and you use all seven to build a given shape.",
+      "more": "Learn more about Tangram",
+      "cta": "Now it's your turn to solve one.",
+      "intro": {
+        "1": "Tangram is a square cut into seven pieces: two large triangles, one medium triangle, two small triangles, one square and one parallelogram.",
+        "2": "There are only two rules. Use all seven pieces, and never overlap them. You may rotate or flip a piece as much as you like. From those simple rules come thousands of possible shapes."
+      },
+      "steps": {
+        "1": "Pick a difficulty in the puzzle list and choose a shape you like.",
+        "2": "Drag the pieces around. The faint shadow behind them is the shape you are building.",
+        "3": "Tap a piece once to bring up rotate and flip buttons. The parallelogram sometimes only fits once flipped.",
+        "4": "When two edges come close they snap together, so a slightly shaky hand is fine.",
+        "5": "When the seven pieces fill the shape with no gaps, accuracy reaches 100% and the puzzle is solved."
+      },
+      "history": {
+        "1": "Tangram began in China, where it is written 七巧板 — \"seven boards of cunning.\" It is widely said to descend from old Chinese banquet tables that were rearranged to fit the number of guests.",
+        "2": "The seven-piece form we know today settled during the Qing dynasty. In the early 19th century it travelled to Europe and America aboard trading ships under the name \"Tangram,\" and around 1817 puzzle books about it appeared everywhere.",
+        "3": "Napoleon is said to have played it in exile, as were Edgar Allan Poe and Lewis Carroll, the author of Alice in Wonderland. In Korea it was also called yugaekpan (留客板), \"the board that keeps a guest,\" because visitors played it while waiting."
+      },
+      "tips": {
+        "1": "Place the two large triangles first. They take up the most room, so everything else falls into place faster.",
+        "2": "The parallelogram is the only piece that sometimes has to be flipped. If no amount of rotating works, try flipping it.",
+        "3": "Fill the pointed parts first — heads, tails and legs. Very few pieces fit there, so your options narrow quickly.",
+        "4": "If you are truly stuck, turn on the answer preview in the settings to see just the lines where the pieces divide."
+      },
+      "faq": {
+        "1": {
+          "q": "Am I allowed to flip a piece?",
+          "a": "Yes. Some puzzles simply cannot be solved unless the parallelogram is flipped."
+        },
+        "2": {
+          "q": "Do I have to use all seven pieces?",
+          "a": "Yes. Using all seven without overlap is the traditional rule, and PUZMU scores accuracy the same way."
+        },
+        "3": {
+          "q": "Can I print it and play on paper?",
+          "a": "The print button in the puzzle list gives you a PDF with the puzzle page and a tangram set to cut out. You can also select several puzzles and get them as one file."
+        },
+        "4": {
+          "q": "What age is it for?",
+          "a": "The easy level suits children from about five or six. Start with shapes that have a clear outline and large, obvious pieces."
+        }
+      }
+    },
+    "pentomino": {
+      "title": "What is Pentomino?",
+      "lead": "Twelve pieces, each made of five squares joined edge to edge, that you fit together to fill a given shape exactly.",
+      "more": "Learn more about Pentomino",
+      "cta": "Twelve pieces are waiting for you.",
+      "intro": {
+        "1": "If you join five squares edge to edge, and count rotations and reflections of the same shape as one, there are exactly twelve possible shapes. Those twelve are the pentominoes.",
+        "2": "Each is named after the letter it resembles: F, I, L, N, P, T, U, V, W, X, Y and Z. Unlike tangram, every puzzle uses a different set, and the same piece may appear more than once."
+      },
+      "steps": {
+        "1": "Pick a difficulty in the puzzle list and choose a shape.",
+        "2": "Tap a piece in the list on the right and it appears in the middle of the board. The remaining count drops each time.",
+        "3": "Drag the piece into place, and tap it once to rotate or flip it.",
+        "4": "Bring it near the answer outline behind the board and it snaps into place.",
+        "5": "Use every piece you were given to fill the outline with no gaps, and the puzzle is solved."
+      },
+      "history": {
+        "1": "In 1953 the American mathematician Solomon W. Golomb coined the word \"polyomino\" in a talk to the Harvard Mathematics Club. The five-square ones are the pentominoes.",
+        "2": "Martin Gardner wrote about them in his Mathematical Games column in Scientific American in 1957, and they spread from there. The best-known challenge is filling a 6×10 rectangle with all twelve pieces — it has 2,339 distinct solutions.",
+        "3": "Four-square pieces are called tetrominoes, and Alexey Pajitnov has said that these puzzles gave him the idea for Tetris. Schools still use pentominoes to teach area and symmetry."
+      },
+      "tips": {
+        "1": "Start with the awkward pieces such as the X (the cross). They have the fewest places they can go.",
+        "2": "Fill the corners and edges first. Far fewer pieces fit there than in the middle, so your choices narrow quickly.",
+        "3": "If the empty space left is not a multiple of five, or a gap of four squares gets cut off, the arrangement is already wrong.",
+        "4": "Puzzles that hand you several copies of a piece are often symmetric. Solve one half and mirror it."
+      },
+      "faq": {
+        "1": {
+          "q": "Why exactly twelve?",
+          "a": "Because joining five squares edge to edge yields exactly twelve distinct shapes, once you treat rotations and reflections of the same shape as one."
+        },
+        "2": {
+          "q": "What do the piece names mean?",
+          "a": "They come from the letters the shapes resemble — I is a straight line, X is a cross, and so on."
+        },
+        "3": {
+          "q": "Can I use the same piece more than once?",
+          "a": "You get as many as the puzzle specifies. The list on the right shows how many of each you have left."
+        },
+        "4": {
+          "q": "Is it related to Tetris?",
+          "a": "Yes. Tetris pieces are tetrominoes, made of four squares; pentominoes have one square more."
+        }
+      }
+    },
+    "memory": {
+      "title": "What is the matching game?",
+      "lead": "A memory game: turn over face-down cards two at a time and pair up every matching picture.",
+      "more": "Learn more about the matching game",
+      "cta": "Ready to test your memory?",
+      "intro": {
+        "1": "Every card starts face down. Turn two over: if the pictures match they stay up, and if they don't they flip back. Keep going until every pair is found.",
+        "2": "The rules are simple enough for a small child, but as the board grows you have to hold more and more positions in your head. That is why it is so often used as a memory exercise."
+      },
+      "steps": {
+        "1": "Choose a board size on the right and press start.",
+        "2": "All the cards are briefly revealed at the start. Use that moment to take in where things are.",
+        "3": "Turn cards over two at a time. A matching pair stays face up.",
+        "4": "A mismatched pair flips back. Try to remember where you just saw each picture.",
+        "5": "Once every pair is found, your time and number of flips are recorded. Finish in the top ten and you can add your name to the ranking."
+      },
+      "history": {
+        "1": "In English it goes by several names — Concentration, Memory and Pelmanism. Pelmanism is named after the Pelman Institute, an early 20th-century British memory-training course.",
+        "2": "NBC's quiz show Concentration put the name into American homes from 1958, and in 1959 the German publisher Ravensburger released it as the card game memory, which carried it around the world.",
+        "3": "Psychologists and teachers still use it to measure attention and working memory. It needs nothing but cards and works at any age."
+      },
+      "tips": {
+        "1": "Rather than guessing at random, sweep from the top left in order so you never lose track of what you have seen.",
+        "2": "Say mismatched cards to yourself — \"rabbit, bottom right\" — and they stay with you far longer.",
+        "3": "Clear the outer rows and the four corners first. Fewer cards left means less to remember.",
+        "4": "Leaving the sound on gives you one more cue: the tone that plays when a pair matches."
+      },
+      "faq": {
+        "1": {
+          "q": "Why are all the cards shown at the start?",
+          "a": "So the game does not start as pure guesswork. You get a moment to memorise the layout, and that moment counts towards your time."
+        },
+        "2": {
+          "q": "How is the ranking decided?",
+          "a": "By time and number of flips together. The faster you finish and the fewer cards you turn, the higher you place."
+        },
+        "3": {
+          "q": "Does each board size have its own ranking?",
+          "a": "Yes. Rankings are kept per board size, so small and large boards never share a leaderboard."
+        },
+        "4": {
+          "q": "Does it really help my memory?",
+          "a": "It exercises the working memory you use to hold positions for a short time, which is why it is a common concentration drill. A little every day beats one long session."
+        }
+      }
+    },
+    "sequence": {
+      "title": "What is the sequence game?",
+      "lead": "Watch the buttons light up in order, then press them back in the same order. Every correct round adds one more step.",
+      "more": "Learn more about the sequence game",
+      "cta": "How many steps can you remember?",
+      "intro": {
+        "1": "The buttons around the rim light up one at a time, each with its own tone. When the sequence ends, you press them back in exactly that order.",
+        "2": "Each time you get it right the sequence grows by one, and a single mistake ends the round. How far you got is your score."
+      },
+      "steps": {
+        "1": "Choose how many buttons and how fast the sequence plays. More buttons make it harder.",
+        "2": "Press start in the middle of the console. The button in the panel on the right does the same thing.",
+        "3": "While the buttons are flashing you cannot press anything. Just watch the order.",
+        "4": "When it says it is your turn, press the buttons in the order you saw.",
+        "5": "One mistake ends the round. Finish in the top ten and you can add your name to the ranking."
+      },
+      "history": {
+        "1": "The game comes from Simon, an electronic toy released in the United States in 1978 — a round console with four coloured buttons, each with its own tone.",
+        "2": "It was created by Ralph Baer, often called the father of the home console, together with Howard Morrison. They saw Atari's Touch Me, and built Simon with sounds that were much easier on the ear.",
+        "3": "It was unveiled at Studio 54 in New York at midnight in 1978 and became a sensation. Ever since, \"show a sequence, then repeat it\" has been the template for memory games."
+      },
+      "tips": {
+        "1": "Remember the rhythm rather than the individual colours — \"red, blue, blue, yellow\" sticks far better as a phrase.",
+        "2": "Group the steps in threes or fours, the same way you break up a long phone number.",
+        "3": "Leave the sound on and you remember by colour and tone together, which lasts longer.",
+        "4": "Learn the feel of it at the slow speed, then speed up — but note that only the normal speed counts for the ranking."
+      },
+      "faq": {
+        "1": {
+          "q": "How many steps are there?",
+          "a": "There is no end. The sequence keeps growing until you make a mistake."
+        },
+        "2": {
+          "q": "Does changing the number of buttons change the ranking?",
+          "a": "Yes, each button count has its own ranking. Any speed other than normal, however, is not ranked."
+        },
+        "3": {
+          "q": "Can I turn the sound off?",
+          "a": "You can, but it gets a little harder — the tones are a real cue for remembering the order."
+        },
+        "4": {
+          "q": "Is this the same as Simon?",
+          "a": "It works the same way. The 1978 toy Simon is the original; here you can also choose the number of buttons and the speed."
+        }
+      }
+    }
   }
 }

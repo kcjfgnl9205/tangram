@@ -68,4 +68,47 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <!-- Tangram Guide -->
+  <url>
+    <loc>https://www.puzmu.com/ko/guide/tangram</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.puzmu.com/ko/guide/tangram"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.puzmu.com/en/guide/tangram"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.puzmu.com/ja/guide/tangram"/>
+    <lastmod>2026-12-17T00:00:00+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Pentomino Guide -->
+  <url>
+    <loc>https://www.puzmu.com/ko/guide/pentomino</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.puzmu.com/ko/guide/pentomino"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.puzmu.com/en/guide/pentomino"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.puzmu.com/ja/guide/pentomino"/>
+    <lastmod>2026-12-17T00:00:00+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Memory Game Guide -->
+  <url>
+    <loc>https://www.puzmu.com/ko/guide/memory</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.puzmu.com/ko/guide/memory"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.puzmu.com/en/guide/memory"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.puzmu.com/ja/guide/memory"/>
+    <lastmod>2026-12-17T00:00:00+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Sequence Memory Guide -->
+  <url>
+    <loc>https://www.puzmu.com/ko/guide/sequence</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.puzmu.com/ko/guide/sequence"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.puzmu.com/en/guide/sequence"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.puzmu.com/ja/guide/sequence"/>
+    <lastmod>2026-12-17T00:00:00+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

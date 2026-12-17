@@ -71,6 +71,28 @@
       "title": "Sequence Memory Game",
       "description": "A memory game where you repeat the order of lighting tiles. Each correct round adds one more step — how far can you go?",
       "keywords": "sequence memory, memory game, repeat the pattern, concentration game, brain game, kids game"
+    },
+    "guide": {
+      "tangram": {
+        "title": "What is Tangram? Rules, history and tips | PUZMU",
+        "description": "What tangram is, the rule of the seven pieces, its history from China to the West, and tips for solving it — all on one page, with a puzzle to try at the end.",
+        "keywords": "tangram, what is tangram, tangram rules, tangram history, seven pieces, dissection puzzle, tangram tips"
+      },
+      "pentomino": {
+        "title": "What is Pentomino? The twelve pieces explained | PUZMU",
+        "description": "The rules of pentominoes, where the piece names come from, the history from Golomb to Gardner, and tips for filling a shape without gaps.",
+        "keywords": "pentomino, what is pentomino, pentomino pieces, polyomino, pentomino history, Golomb, tetromino"
+      },
+      "memory": {
+        "title": "What is the matching game? Rules and memory tips | PUZMU",
+        "description": "How the card matching game works, its history as Concentration, Memory and Pelmanism, and tips for remembering where every picture is.",
+        "keywords": "matching game, memory game, concentration, pelmanism, card pairs, memory training"
+      },
+      "sequence": {
+        "title": "What is the sequence game? From Simon to today | PUZMU",
+        "description": "How the sequence memory game works, its history starting with the 1978 electronic toy Simon, and tips for remembering longer sequences.",
+        "keywords": "sequence game, simon game, memory game, repeat the pattern, concentration game, brain game"
+      }
     }
   }
 }

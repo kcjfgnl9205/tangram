@@ -109,6 +109,19 @@ watchEffect(() =>
   ]),
 )
 
+/**
+ * 가운데 화면을 눌러 시작·다시하기 한다 — 순서를 보여 주는 중이나 누를 차례에는
+ * 버튼이 아니라 점수판이다. 멀리 있는 패널까지 가지 않고 게임기 안에서 끝낸다.
+ */
+const canStart = computed(() => game.status.value === 'idle' || game.status.value === 'over')
+const startLabel = computed(() =>
+  game.status.value === 'over' ? t('sequence.result.retry') : t('sequence.start'),
+)
+
+/** 화면(짙은 원) 공통 모양 — 버튼일 때와 점수판일 때가 같아야 한다 */
+const SCREEN_CLASS =
+  'flex h-full w-full items-center justify-center rounded-full bg-[radial-gradient(circle_at_50%_30%,#2d3556,#161a2c_75%)] px-3 text-center font-mono text-emerald-200 shadow-[inset_0_4px_10px_rgba(0,0,0,0.5)]'
+
 const screenText = computed(() => {
   switch (game.status.value) {
     case 'showing':
@@ -197,17 +210,29 @@ const shade = (index: number) => {
     <div
       class="absolute top-1/2 left-1/2 grid aspect-square w-[40%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[linear-gradient(150deg,#ffffff,#e3e7ee)] p-[5%] shadow-[0_8px_20px_rgba(30,40,70,0.25),inset_0_-2px_4px_rgba(30,40,70,0.08)]"
     >
-      <div
-        class="flex h-full w-full items-center justify-center rounded-full bg-[radial-gradient(circle_at_50%_30%,#2d3556,#161a2c_75%)] px-3 text-center font-mono text-emerald-200 shadow-[inset_0_4px_10px_rgba(0,0,0,0.5)]"
+      <!-- 시작 전·끝난 뒤에는 화면 자체가 버튼이 된다 -->
+      <button
+        v-if="canStart"
+        type="button"
+        :class="SCREEN_CLASS"
+        class="cursor-pointer transition-transform duration-150 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:scale-95"
+        @click="emit('retry')"
       >
+        <span
+          class="text-body-lg leading-none font-bold drop-shadow-[0_0_8px_rgba(167,243,208,0.6)]"
+        >
+          {{ startLabel }}
+        </span>
+      </button>
+      <div v-else :class="SCREEN_CLASS">
         <span
           class="text-display-xl leading-none font-bold tabular-nums drop-shadow-[0_0_8px_rgba(167,243,208,0.6)]"
         >
           {{ String(game.score.value).padStart(2, '0') }}
         </span>
-        <!-- 화면에는 점수만 둔다. 차례는 버튼 밝기로 보이고, 스크린리더에는 여기서 알린다 -->
-        <span class="sr-only" role="status">{{ screenText }}</span>
       </div>
+      <!-- 화면에는 점수·시작만 둔다. 차례는 버튼 밝기로 보이고, 스크린리더에는 여기서 알린다 -->
+      <span class="sr-only" role="status">{{ screenText }}</span>
     </div>
   </div>
 </template>

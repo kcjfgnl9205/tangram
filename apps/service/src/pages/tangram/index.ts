@@ -20,9 +20,9 @@ export const tangramRoute: RouteRecordRaw = {
       name: RouteNames.TANGRAM_CREATE,
       component: () => import('./ui/TangramPlaygroundView.vue'),
       meta: {
-        titleKey: 'meta.tangram.detail.title',
-        descriptionKey: 'meta.tangram.detail.description',
-        keywordsKey: 'meta.tangram.list.keywords',
+        titleKey: 'meta.tangram.create.title',
+        descriptionKey: 'meta.tangram.create.description',
+        keywordsKey: 'meta.tangram.create.keywords',
         header: false,
         footer: false,
       },

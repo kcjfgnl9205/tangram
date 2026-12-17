@@ -39,6 +39,7 @@ const panelTitle = computed(() =>
 // 도안마다 다른 제목으로 검색되도록 "도안 이름 - 칠교놀이 풀기" 로 바꾼다
 useDocumentTitle(
   computed(() => (title.value ? `${title.value} - ${t('meta.tangram.detail.title')}` : '')),
+  computed(() => (title.value ? `${title.value} - ${t('meta.tangram.detail.description')}` : '')),
 )
 
 const openInfo = () => modalStore.onOpen(TangramInfoModal)

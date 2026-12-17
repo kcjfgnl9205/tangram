@@ -1,8 +1,16 @@
 import { renderSilhouettePng } from '@tangram/shared/canvas'
-import jsPDF from 'jspdf'
+import type jsPDF from 'jspdf'
 import { useCanvasStore } from '@/entities/canvas'
 import { getPath } from './utils'
 import { getResourceUrl } from './storage'
+
+/**
+ * jspdf 는 pako·fflate 까지 끌고 와서 650kB 가 넘는다. 정적으로 import 하면
+ * shared/lib 배럴을 거쳐 라우터까지 딸려 들어가 첫 화면에 실린다 — PDF 를
+ * 한 번도 안 받는 사람까지 내려받게 된다. 쓰는 자리에서 불러온다.
+ * (같은 이유로 html2canvas 도 아래에서 동적으로 부른다.)
+ */
+const loadJsPdf = async () => (await import('jspdf')).default
 
 // 템플릿 타입 정의
 export interface PdfTemplate {
@@ -552,7 +560,8 @@ export const downloadCanvasPdf = async (
     const pieces = buildTangramPiecesPageSvg(PIECES_VIEWBOX, PIECES_VIEWBOX, inferredSize, theme)
     const piecesPng = await svgStringToPngDataUrl(pieces.svgString, pieces.w, pieces.h)
 
-    const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' })
+    const JsPDF = await loadJsPdf()
+    const pdf = new JsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' })
     const pageW = pdf.internal.pageSize.getWidth()
     const pageH = pdf.internal.pageSize.getHeight()
     const margin = 10
@@ -604,7 +613,8 @@ export const downloadTangramsPdf = async (
   if (entries.length === 0) throw new Error('인쇄할 도안이 없습니다')
 
   const theme = readThemeColors()
-  const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' })
+  const JsPDF = await loadJsPdf()
+  const pdf = new JsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' })
   const pageW = pdf.internal.pageSize.getWidth()
   const pageH = pdf.internal.pageSize.getHeight()
   const margin = 10

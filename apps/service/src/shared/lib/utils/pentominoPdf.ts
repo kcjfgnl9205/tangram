@@ -6,7 +6,7 @@ import {
   type PentominoDesign,
   type PieceName,
 } from '@tangram/shared/pentomino'
-import jsPDF from 'jspdf'
+import type jsPDF from 'jspdf'
 import {
   addImageContain,
   buildWorksheetEl,
@@ -19,6 +19,14 @@ import {
   type ThemeColors,
 } from './export'
 import { getResourceUrl } from './storage'
+
+/**
+ * jspdf 는 pako·fflate 까지 끌고 와서 650kB 가 넘는다. 정적으로 import 하면
+ * shared/lib 배럴을 거쳐 라우터까지 딸려 들어가 첫 화면에 실린다 — PDF 를
+ * 한 번도 안 받는 사람까지 내려받게 된다. 쓰는 자리에서 불러온다.
+ * (같은 이유로 html2canvas 도 아래에서 동적으로 부른다.)
+ */
+const loadJsPdf = async () => (await import('jspdf')).default
 
 /**
  * 펜토미노 도안 인쇄 — 문제 1쪽 + 잘라 쓰는 조각 쪽.
@@ -183,7 +191,8 @@ export const downloadPentominoPdf = async (
   title: string,
 ): Promise<void> => {
   const theme = readThemeColors()
-  const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' })
+  const JsPDF = await loadJsPdf()
+  const pdf = new JsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' })
 
   await addWorksheetPage(pdf, design, title, theme)
   await appendPiecesPages(pdf, design, theme, readPieceColors())
@@ -219,7 +228,8 @@ export const downloadPentominosPdf = async (
 
   const theme = readThemeColors()
   const colors = readPieceColors()
-  const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' })
+  const JsPDF = await loadJsPdf()
+  const pdf = new JsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' })
   const failed: string[] = []
   let printed = 0
 

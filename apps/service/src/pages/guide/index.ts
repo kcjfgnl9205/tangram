@@ -2,7 +2,14 @@ import type { RouteRecordRaw } from 'vue-router'
 import { RouteNames } from '@/app/router/router-name'
 
 /** 소개 페이지가 있는 게임과 그 라우트 이름 */
-export const GUIDE_GAMES = ['tangram', 'pentomino', 'memory', 'sequence', 'sliding'] as const
+export const GUIDE_GAMES = [
+  'tangram',
+  'pentomino',
+  'memory',
+  'sequence',
+  'sliding',
+  'sudoku',
+] as const
 export type GuideGame = (typeof GUIDE_GAMES)[number]
 
 const ROUTE_NAME: Record<GuideGame, RouteNames> = {
@@ -11,6 +18,7 @@ const ROUTE_NAME: Record<GuideGame, RouteNames> = {
   memory: RouteNames.GUIDE_MEMORY,
   sequence: RouteNames.GUIDE_SEQUENCE,
   sliding: RouteNames.GUIDE_SLIDING,
+  sudoku: RouteNames.GUIDE_SUDOKU,
 }
 
 /** 소개 목록 — 푸터에서 들어오는 입구 */

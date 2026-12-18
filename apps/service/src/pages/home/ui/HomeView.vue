@@ -182,6 +182,31 @@ const { t } = useI18n()
             </svg>
           </template>
         </GameCard>
+
+        <GameCard
+          :to="{ name: RouteNames.SUDOKU }"
+          :title="t('home.sudoku.title')"
+          :description="t('home.sudoku.desc')"
+          :cta="t('home.sudoku.cta')"
+          art-class="bg-surface-sub"
+        >
+          <template #art>
+            <!-- 4×4 판에 모양 넷 — 숫자를 모르는 아이도 푼다는 걸 그림으로 말한다 -->
+            <svg viewBox="0 0 240 150" class="block h-auto w-full max-w-[280px]">
+              <rect x="56" y="11" width="128" height="128" rx="8" fill="#fff" stroke="var(--color-ink-2)" stroke-width="3" />
+              <g stroke="var(--color-line)" stroke-width="1">
+                <path d="M88 11V139M152 11V139M56 43H184M56 107H184" />
+              </g>
+              <g stroke="var(--color-ink-3)" stroke-width="2">
+                <path d="M120 11V139M56 75H184" />
+              </g>
+              <circle cx="72" cy="27" r="9" fill="#E5484D" />
+              <path d="M168 51 176 67 160 67Z" fill="#F5A524" />
+              <rect x="95" y="82" width="18" height="18" rx="2" fill="#30A46C" />
+              <path d="M136 114 145 123 136 132 127 123Z" fill="#00A2C7" />
+            </svg>
+          </template>
+        </GameCard>
       </div>
 
       <p class="mt-8 text-center text-body-md text-ink-3">{{ t('home.more') }}</p>

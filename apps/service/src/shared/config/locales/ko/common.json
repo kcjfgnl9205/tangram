@@ -10,7 +10,8 @@
       "shop": "칠교 사러 가기",
       "memory": "카드 뒤집기",
       "sequence": "순서 기억",
-      "sliding": "그림 맞추기"
+      "sliding": "그림 맞추기",
+      "sudoku": "스도쿠"
     }
   },
   "footer": {

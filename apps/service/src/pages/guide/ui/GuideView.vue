@@ -19,6 +19,7 @@ const PLAY_ROUTE: Record<GuideGame, RouteNames> = {
   memory: RouteNames.MEMORY,
   sequence: RouteNames.SEQUENCE,
   sliding: RouteNames.SLIDING,
+  sudoku: RouteNames.SUDOKU,
 }
 
 /**
@@ -36,6 +37,7 @@ const FAQ_COUNT: Record<GuideGame, number> = {
   memory: 6,
   sequence: 4,
   sliding: 4,
+  sudoku: 4,
 }
 const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1)
 

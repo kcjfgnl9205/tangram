@@ -102,12 +102,22 @@
         "title": "What is Picture Slide? Rules, history and tips | PUZMU",
         "description": "What a sliding picture puzzle is, how the 1880 craze for the 15 puzzle began, and how to solve one row at a time — all on one page.",
         "keywords": "sliding puzzle rules, 15 puzzle history, how to solve a sliding puzzle, PUZMU"
+      },
+      "sudoku": {
+        "title": "What is sudoku? Rules, history and solving tips | PUZMU",
+        "description": "What kind of puzzle sudoku is, how it travelled from the Latin square to a Japanese name, and how to solve one without ever guessing.",
+        "keywords": "sudoku rules, how to solve sudoku, sudoku history, sudoku for kids, PUZMU"
       }
     },
     "sliding": {
       "title": "Picture Slide — Slide the pieces back into place | PUZMU",
       "description": "Play 4×4, 5×5 and 6×6 sliding picture puzzles for free. Slide the pieces to restore the picture and climb the leaderboard on time and moves.",
       "keywords": "sliding puzzle, picture puzzle, 15 puzzle, free online game, brain game, PUZMU"
+    },
+    "sudoku": {
+      "title": "Sudoku — from shape sudoku for kids to classic 9x9 | PUZMU",
+      "description": "Play 4x4, 6x6, and 9x9 sudoku for free. The 4x4 and 6x6 boards use shapes instead of numbers so younger children can play, and a new daily puzzle keeps the leaderboard fair.",
+      "keywords": "sudoku, sudoku for kids, shape sudoku, 4x4 sudoku, 9x9 sudoku, free online game, brain game, PUZMU"
     }
   }
 }

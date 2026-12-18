@@ -10,7 +10,8 @@
       "shop": "Where to buy",
       "memory": "Memory Game",
       "sequence": "Sequence",
-      "sliding": "Picture Slide"
+      "sliding": "Picture Slide",
+      "sudoku": "Sudoku"
     }
   },
   "footer": {

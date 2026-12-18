@@ -10,7 +10,8 @@
       "shop": "タングラムを買う",
       "memory": "神経衰弱",
       "sequence": "順番記憶",
-      "sliding": "スライドパズル"
+      "sliding": "スライドパズル",
+      "sudoku": "数独"
     }
   },
   "footer": {

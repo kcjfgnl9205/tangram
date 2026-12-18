@@ -25,6 +25,7 @@ export const navigation: NavItem[] = [
   { name: ROUTE_NAME.SHOP_LINKS, label: '구매처 관리' },
   { name: ROUTE_NAME.MEMORY, label: '카드게임 관리' },
   { name: ROUTE_NAME.SLIDING, label: '그림 맞추기 관리' },
+  { name: ROUTE_NAME.SUDOKU, label: '스도쿠 관리' },
   {
     name: ROUTE_NAME.PENTOMINO,
     label: '펜토미노 관리',

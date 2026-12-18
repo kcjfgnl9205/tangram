@@ -160,59 +160,73 @@ defineExpose(game)
 <template>
   <div class="flex w-full flex-col items-center gap-4">
     <!--
-      판은 늘 정사각이고 폭에 맞춘다. 선은 바깥 3px · 박스 경계 2px · 그 안 1px 로
-      세 단계다 — 바깥이 가장 세야 판의 끝이 먼저 읽힌다(boxBorderClass).
-    -->
-    <div
-      class="grid w-full overflow-hidden rounded-xl border-[3px] border-ink-2 bg-white"
-      :style="{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }"
-      role="grid"
-      :aria-label="t('sudoku.board.label', { size })"
-      @keydown="onKeydown"
-    >
-      <SudokuCell
-        v-for="(value, index) in game.values.value"
-        :key="index"
-        :ref="(el) => setCell((el as { $el?: HTMLButtonElement } | null)?.$el, index)"
-        :class="boxBorderClass(index, geometry)"
-        :value="value"
-        :notes="game.notes.value[index] ?? []"
-        :symbol-set="symbolSet"
-        :given="game.given.value[index] ?? false"
-        :selected="game.selected.value === index"
-        :in-box="boxSet.has(index) && game.selected.value !== index"
-        :twin="selectedValue !== 0 && value === selectedValue && game.selected.value !== index"
-        :hinted="game.hinted.value.has(index)"
-        :note-cols="boxCols"
-        :note-rows="size / boxCols"
-        :focusable="game.selected.value === null ? index === 0 : game.selected.value === index"
-        :label="labelOf(index)"
-        @select="focusCell(index)"
-      />
-    </div>
-
-    <!--
-      다 채웠는데 틀렸을 때 — 끝났는지 아닌지는 알려 주되 어느 칸인지는 말하지 않는다.
-      역할이 status 라 스크린리더도 판을 떠나지 않고 듣는다(rules/35).
+      판을 못 받았을 때 — 빈 판을 그대로 두면 눌러도 아무 일이 없는 판 앞에서
+      이유를 모른 채 앉아 있게 된다. 연습 풀이 바닥나도 여기로 온다.
     -->
     <p
-      v-if="game.notYet.value"
-      class="w-full rounded-lg bg-surface-sub px-3 py-2 text-center text-body-sm text-ink-2"
+      v-if="game.status.value === 'failed'"
+      class="w-full py-20 text-center text-body-md text-ink-3"
       role="status"
     >
-      {{ t('sudoku.notYet') }}
+      {{ t('sudoku.loadFail') }}
     </p>
 
-    <SudokuPad
-      :size="size"
-      :symbol-set="symbolSet"
-      :remaining="game.remaining.value"
-      :note-mode="game.noteMode.value"
-      :disabled="game.status.value !== 'playing'"
-      @input="game.input"
-      @erase="game.erase"
-      @hint="game.hint"
-      @toggle-note="game.noteMode.value = !game.noteMode.value"
-    />
+    <template v-else>
+      <!--
+        판은 늘 정사각이고 폭에 맞춘다. 선은 바깥 3px · 박스 경계 2px · 그 안 1px 로
+        세 단계다 — 바깥이 가장 세야 판의 끝이 먼저 읽힌다(boxBorderClass).
+      -->
+      <div
+        class="grid w-full overflow-hidden rounded-xl border-[3px] border-ink-2 bg-white"
+        :style="{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }"
+        role="grid"
+        :aria-label="t('sudoku.board.label', { size })"
+        @keydown="onKeydown"
+      >
+        <SudokuCell
+          v-for="(value, index) in game.values.value"
+          :key="index"
+          :ref="(el) => setCell((el as { $el?: HTMLButtonElement } | null)?.$el, index)"
+          :class="boxBorderClass(index, geometry)"
+          :value="value"
+          :notes="game.notes.value[index] ?? []"
+          :symbol-set="symbolSet"
+          :given="game.given.value[index] ?? false"
+          :selected="game.selected.value === index"
+          :in-box="boxSet.has(index) && game.selected.value !== index"
+          :twin="selectedValue !== 0 && value === selectedValue && game.selected.value !== index"
+          :hinted="game.hinted.value.has(index)"
+          :note-cols="boxCols"
+          :note-rows="size / boxCols"
+          :focusable="game.selected.value === null ? index === 0 : game.selected.value === index"
+          :label="labelOf(index)"
+          @select="focusCell(index)"
+        />
+      </div>
+
+      <!--
+        다 채웠는데 틀렸을 때 — 끝났는지 아닌지는 알려 주되 어느 칸인지는 말하지 않는다.
+        역할이 status 라 스크린리더도 판을 떠나지 않고 듣는다(rules/35).
+      -->
+      <p
+        v-if="game.notYet.value"
+        class="w-full rounded-lg bg-surface-sub px-3 py-2 text-center text-body-sm text-ink-2"
+        role="status"
+      >
+        {{ t('sudoku.notYet') }}
+      </p>
+
+      <SudokuPad
+        :size="size"
+        :symbol-set="symbolSet"
+        :remaining="game.remaining.value"
+        :note-mode="game.noteMode.value"
+        :disabled="game.status.value !== 'playing'"
+        @input="game.input"
+        @erase="game.erase"
+        @hint="game.hint"
+        @toggle-note="game.noteMode.value = !game.noteMode.value"
+      />
+    </template>
   </div>
 </template>

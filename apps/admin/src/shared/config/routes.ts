@@ -11,6 +11,7 @@ export enum ROUTE_NAME {
   SHOP_LINKS = 'shop-links',
   MEMORY = 'memory',
   SLIDING = 'sliding',
+  SUDOKU = 'sudoku',
   PENTOMINO = 'pentomino',
   PENTOMINO_CREATE = 'pentomino-create',
 

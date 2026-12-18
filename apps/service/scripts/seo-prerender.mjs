@@ -118,6 +118,16 @@ const PAGES = [
     lastmod: '2026-12-17',
   },
   {
+    path: 'sudoku',
+    key: 'meta.sudoku',
+    crumb: 'meta.sudoku.title',
+    kind: 'game',
+    game: 'sudoku',
+    priority: '0.8',
+    freq: 'weekly',
+    lastmod: '2026-12-18',
+  },
+  {
     path: 'guide',
     key: 'meta.guide.index',
     crumb: 'footer.guide',
@@ -175,6 +185,16 @@ const PAGES = [
     priority: '0.7',
     freq: 'monthly',
     lastmod: '2026-12-17',
+  },
+  {
+    path: 'guide/sudoku',
+    key: 'meta.guide.sudoku',
+    crumb: 'guide.sudoku.name',
+    kind: 'guide',
+    game: 'sudoku',
+    priority: '0.7',
+    freq: 'monthly',
+    lastmod: '2026-12-18',
   },
   {
     path: 'faq',

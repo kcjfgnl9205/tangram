@@ -46,6 +46,11 @@
       "title": "Picture Slide",
       "desc": "Slide the pieces to put the scrambled picture back together.",
       "cta": "Play Picture Slide"
+    },
+    "sudoku": {
+      "title": "Sudoku",
+      "desc": "Fill the blanks without repeating a symbol.",
+      "cta": "Play sudoku"
     }
   },
   "login": {
@@ -668,6 +673,53 @@
         }
       },
       "name": "Picture Slide"
+    },
+    "sudoku": {
+      "name": "Sudoku",
+      "title": "What is sudoku?",
+      "lead": "A puzzle where you fill the empty squares so that no symbol repeats in a row, a column, or an outlined box.",
+      "more": "Learn more about sudoku",
+      "cta": "Shall we try today's puzzle?",
+      "intro": {
+        "1": "The board has rows, columns, and small boxes marked off by thicker lines. A symbol may appear only once inside each of them. That single rule is the whole game.",
+        "2": "Luck plays no part. Working only from what is already on the board, every empty square has exactly one possible answer. You never have to guess — that is what makes sudoku satisfying."
+      },
+      "steps": {
+        "1": "Pick a board size (4x4, 6x6, or 9x9) and a mode on the right. The 4x4 and 6x6 boards use shapes; the 9x9 board uses numbers.",
+        "2": "Press Start game and the puzzle appears. The clock starts at that moment.",
+        "3": "Tap an empty square, then pick a symbol from the pad below the board. Arrow keys move between squares, and on the 9x9 board you can type numbers.",
+        "4": "Tap a symbol and every square already holding it lights up, so you can check for repeats yourself. When you aren't sure, switch on Notes and jot down the candidates.",
+        "5": "Filling the last square checks the board. It tells you whether the whole board is right, but never which squares are wrong — that would let you solve it by guessing."
+      },
+      "history": {
+        "1": "The roots go back to the Latin square studied by the Swiss mathematician Leonhard Euler in the 18th century — an arrangement where each symbol appears once per row and column.",
+        "2": "The puzzle in its modern form began in 1979, when an American architect named Howard Garns published it in a magazine under the name Number Place.",
+        "3": "The Japanese puzzle company Nikoli picked it up in 1984 and named it sudoku, short for a phrase meaning 'the digits must be single'. It went worldwide after The Times of London began printing one every day in 2004."
+      },
+      "tips": {
+        "1": "Look first for squares with only one possible answer. Checking the row, the column, and the box together usually reveals one.",
+        "2": "Start from the fullest box or line. The fewer blanks left, the faster the answer shows itself.",
+        "3": "When you aren't certain, don't commit — use Notes to record the candidates. As other squares get settled, the list shrinks to one.",
+        "4": "If you get stuck, move your eyes elsewhere rather than guessing. Every puzzle here is built to be solvable without guessing."
+      },
+      "faq": {
+        "1": {
+          "q": "Can a child who doesn't know numbers play?",
+          "a": "Yes. The 4x4 and 6x6 boards use shapes — circle, triangle, square, star, heart, diamond — instead of numbers, so no reading is needed. Numbers appear only on the 9x9 board."
+        },
+        "2": {
+          "q": "Can a puzzle have more than one answer?",
+          "a": "No. Every puzzle is checked for a single answer as it is created, and any puzzle with more than one is discarded. That's why you can always finish without guessing."
+        },
+        "3": {
+          "q": "What happens if I use a hint?",
+          "a": "It fills in the answer for the square you picked. Using even one keeps that round off the leaderboard. In free practice, use as many as you like."
+        },
+        "4": {
+          "q": "Does today's puzzle change every day?",
+          "a": "Yes — one new puzzle per board size each day. Because everyone solves the same one, the leaderboard is fair. Past puzzles aren't lost; they come back in free practice."
+        }
+      }
     }
   },
   "sliding": {
@@ -738,6 +790,84 @@
       "stop": "Stop",
       "speed": "Speed",
       "speedValue": "{value}×"
+    }
+  },
+  "sudoku": {
+    "title": "Sudoku",
+    "lead": "Fill the empty squares without repeating a symbol.",
+    "start": "Start game",
+    "empty": "No puzzles are ready yet.",
+    "loadFail": "We couldn't load the puzzle. Please try again shortly.",
+    "notYet": "Not quite yet. Take another look.",
+    "seconds": "{value}s",
+    "level": {
+      "title": "Board size"
+    },
+    "mode": {
+      "title": "Mode",
+      "daily": "Today's puzzle",
+      "practice": "Free practice",
+      "dailyHint": "Everyone solves the same puzzle. Times go on the leaderboard.",
+      "practiceHint": "A random puzzle from past days. No leaderboard.",
+      "dailyDate": "Puzzle for {date}"
+    },
+    "stat": {
+      "time": "Time",
+      "hint": "Hints"
+    },
+    "board": {
+      "label": "{size} by {size} sudoku board"
+    },
+    "cell": {
+      "label": "Row {row}, column {col}, {symbol}",
+      "empty": "empty"
+    },
+    "shape": {
+      "circle": "circle",
+      "triangle": "triangle",
+      "square": "square",
+      "star": "star",
+      "heart": "heart",
+      "diamond": "diamond"
+    },
+    "pad": {
+      "label": "Choose a symbol to place",
+      "note": "Notes",
+      "erase": "Erase",
+      "hint": "Hint",
+      "hintNotice": "Using a hint keeps this round off the leaderboard."
+    },
+    "ranking": {
+      "open": "Leaderboard",
+      "title": "Leaderboard",
+      "empty": "No times yet. Be the first!",
+      "rank": "Rank",
+      "nickname": "Name",
+      "time": "Time"
+    },
+    "result": {
+      "title": "Solved!",
+      "retry": "Play again",
+      "close": "Close",
+      "levels": "Change board",
+      "register": "Add to leaderboard",
+      "nickname": "Name",
+      "nicknameRule": "Please use {min} to {max} characters.",
+      "submitFail": "We couldn't save your time. Please try again shortly.",
+      "ranked": "You're #{rank}! Leave your name.",
+      "registered": "You made #{rank}!",
+      "notRanked": "Not quite in the top 10 this time.",
+      "hintUsed": "You used a hint, so this time doesn't go on the leaderboard.",
+      "practiceOnly": "Free practice doesn't go on the leaderboard. Try today's puzzle!"
+    },
+    "info": {
+      "open": "How to play sudoku",
+      "title": "How to play sudoku",
+      "summary": "No symbol may appear twice in the same row, column, or outlined box.",
+      "step1": "Pick a board size and a mode on the right, then press Start game.",
+      "step2": "Tap an empty square and choose a symbol from the pad below.",
+      "step3": "Tap a symbol to light up every cell that already holds it.",
+      "step4": "Filling the last cell checks the board. Keep looking until it fits."
     }
   }
 }

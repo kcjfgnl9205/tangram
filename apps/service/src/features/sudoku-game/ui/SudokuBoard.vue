@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
   boxBorderClass,
-  boxCellsOf,
   colOf,
   rowOf,
   symbolLabelKey,
@@ -24,9 +23,11 @@ interface Props {
   boxCols: number
   symbolSet: SudokuSymbolSet
   mode: SudokuMode
+  /** 연습에서 같은 문제를 다시 풀 때 */
+  puzzleId?: number | null
 }
 const props = defineProps<Props>()
-const emit = defineEmits<{ retry: []; exit: [] }>()
+const emit = defineEmits<{ retry: []; next: []; loaded: [puzzleId: number]; exit: [] }>()
 
 const { t } = useI18n()
 const modalStore = useModalStore()
@@ -38,9 +39,13 @@ const game = useSudokuGame({
   boxRows: props.boxRows,
   boxCols: props.boxCols,
   mode: props.mode,
+  puzzleId: props.puzzleId,
 })
 
-onMounted(() => void game.start())
+onMounted(async () => {
+  await game.start()
+  if (game.status.value === 'playing') emit('loaded', game.puzzleId.value)
+})
 
 // ───────── 상태 줄 ─────────
 watch(
@@ -74,23 +79,13 @@ function openResult() {
     registeredRank: game.registeredRank.value,
     submit: game.submit,
     onRetry: () => emit('retry'),
+    onNext: () => emit('next'),
     onExit: () => emit('exit'),
   })
 }
 
 // ───────── 칸 꾸미기 ─────────
 const geometry = game.geometry
-
-const selectedValue = computed(() =>
-  game.selected.value === null ? 0 : (game.values.value[game.selected.value] ?? 0),
-)
-
-/** 고른 칸이 든 박스 — 지금 보는 묶음만 옅게 깔아 준다 */
-const boxSet = computed(() => {
-  const index = game.selected.value
-  if (index === null) return new Set<number>()
-  return new Set(boxCellsOf(index, geometry))
-})
 
 /** 스크린리더에 "3행 5열, 별" 처럼 읽힌다 */
 const labelOf = (index: number) => {
@@ -193,8 +188,6 @@ defineExpose(game)
           :symbol-set="symbolSet"
           :given="game.given.value[index] ?? false"
           :selected="game.selected.value === index"
-          :in-box="boxSet.has(index) && game.selected.value !== index"
-          :twin="selectedValue !== 0 && value === selectedValue && game.selected.value !== index"
           :hinted="game.hinted.value.has(index)"
           :note-cols="boxCols"
           :note-rows="size / boxCols"

@@ -14,9 +14,18 @@ const fail = (label: string, error: { message: string }): Result => {
   return { success: false, error: error.message }
 }
 
+export type SudokuDifficulty = 'easy' | 'normal' | 'hard'
+
+export const DIFFICULTY_LABEL: Record<SudokuDifficulty, string> = {
+  easy: '쉬움',
+  normal: '보통',
+  hard: '어려움',
+}
+
 export interface SudokuLevel {
   id: number
   size: number
+  difficulty: SudokuDifficulty
   box_rows: number
   box_cols: number
   givens_min: number
@@ -37,6 +46,7 @@ export interface SudokuRankingRow {
 export interface SudokuRecentRow {
   level_id: number
   size: number
+  difficulty: SudokuDifficulty
   puzzle_date: string
   puzzle_id: number
 }
@@ -44,13 +54,18 @@ export interface SudokuRecentRow {
 export interface SudokuPoolRow {
   level_id: number
   size: number
+  difficulty: SudokuDifficulty
   total: number
 }
 
 // ───────────── 단계 ─────────────
 
 export async function fetchLevels(): Promise<{ levels: SudokuLevel[]; error?: string }> {
-  const { data, error } = await db.from('sudoku_levels').select('*').order('size')
+  const { data, error } = await db
+    .from('sudoku_levels')
+    .select('*')
+    .order('size')
+    .order('givens_max', { ascending: false })
   if (error) return { levels: [], error: error.message }
   return { levels: (data ?? []) as SudokuLevel[] }
 }

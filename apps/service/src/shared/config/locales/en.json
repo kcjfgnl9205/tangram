@@ -796,10 +796,18 @@
     "title": "Sudoku",
     "lead": "Fill the empty squares without repeating a symbol.",
     "start": "Start game",
+    "replay": "Same puzzle again",
+    "newPuzzle": "New puzzle",
     "empty": "No puzzles are ready yet.",
     "loadFail": "We couldn't load the puzzle. Please try again shortly.",
     "notYet": "Not quite yet. Take another look.",
     "seconds": "{value}s",
+    "difficulty": {
+      "title": "Difficulty",
+      "easy": "Easy",
+      "normal": "Normal",
+      "hard": "Hard"
+    },
     "level": {
       "title": "Board size"
     },

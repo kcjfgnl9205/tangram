@@ -1,5 +1,6 @@
 import { computed, onScopeDispose, ref } from 'vue'
 import {
+  beginSudokuSession,
   finishSudokuSession,
   isFilled,
   parseGrid,
@@ -16,6 +17,8 @@ import {
 interface Options extends SudokuGeometry {
   levelId: number
   mode: SudokuMode
+  /** 연습에서 같은 문제를 다시 받을 때 */
+  puzzleId?: number | null
 }
 
 export type SudokuStatus = 'loading' | 'playing' | 'done' | 'failed'
@@ -46,6 +49,9 @@ export function useSudokuGame(options: Options) {
   const result = ref<SudokuFinishResult | null>(null)
   const registeredRank = ref<number | null>(null)
 
+  /** 첫 입력이 있었는지 — 그때부터 시계가 돈다 */
+  let began = false
+
   const sessionId = ref('')
   const puzzleId = ref(0)
   const puzzleDate = ref<string | null>(null)
@@ -69,10 +75,25 @@ export function useSudokuGame(options: Options) {
     }, TICK_MS)
   }
 
+  /** 판만 먼저 보여 주고, 처음 만지는 순간 서버·화면 시계를 함께 켠다 */
+  function begin() {
+    if (began || status.value !== 'playing') return
+    began = true
+    startTimer()
+    beginSudokuSession(sessionId.value).catch((e) => console.error(e))
+  }
+
   async function start() {
     status.value = 'loading'
+    began = false
+    stopTimer()
+    elapsedMs.value = 0
     try {
-      const session = await startSudokuSession(options.levelId, options.mode)
+      const session = await startSudokuSession(
+        options.levelId,
+        options.mode,
+        options.puzzleId ?? null,
+      )
       const parsed = parseGrid(session.givens)
 
       values.value = [...parsed]
@@ -89,7 +110,6 @@ export function useSudokuGame(options: Options) {
       puzzleDate.value = session.puzzleDate
 
       status.value = 'playing'
-      startTimer()
     } catch (e) {
       console.error(e)
       status.value = 'failed'
@@ -101,6 +121,7 @@ export function useSudokuGame(options: Options) {
 
   function select(index: number) {
     if (status.value !== 'playing') return
+    begin()
     selected.value = index
   }
 
@@ -123,6 +144,7 @@ export function useSudokuGame(options: Options) {
   function input(value: number) {
     const index = selected.value
     if (index === null || !editable(index)) return
+    begin()
 
     if (noteMode.value) {
       writeNote(index, value)
@@ -144,6 +166,7 @@ export function useSudokuGame(options: Options) {
   async function hint() {
     const index = selected.value
     if (index === null || !editable(index) || !sessionId.value) return
+    begin()
 
     try {
       const value = await requestSudokuHint(sessionId.value, index)

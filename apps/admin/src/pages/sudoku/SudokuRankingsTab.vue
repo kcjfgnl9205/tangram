@@ -3,6 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import {
   deleteRanking,
   fetchRankings,
+  DIFFICULTY_LABEL,
   fetchRecent,
   type SudokuRankingRow,
   type SudokuRecentRow,
@@ -17,7 +18,7 @@ const error = ref<string | null>(null)
 
 const selected = computed(() => puzzles.value.find((p) => p.puzzle_id === selectedId.value) ?? null)
 
-const label = (p: SudokuRecentRow) => `${p.puzzle_date} · ${p.size} × ${p.size}`
+const label = (p: SudokuRecentRow) => `${p.puzzle_date} · ${p.size} × ${p.size} · ${DIFFICULTY_LABEL[p.difficulty]}`
 
 const formatElapsed = (ms: number) => {
   const sec = ms / 1000

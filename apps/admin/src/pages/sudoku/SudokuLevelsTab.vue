@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { fetchLevels, toggleLevel, updateGivens, type SudokuLevel } from '@/entities/sudoku'
+import { DIFFICULTY_LABEL, fetchLevels, toggleLevel, updateGivens, type SudokuLevel } from '@/entities/sudoku'
 
 const levels = ref<SudokuLevel[]>([])
 const isLoading = ref(false)
@@ -43,8 +43,8 @@ async function saveGivens(level: SudokuLevel) {
 <template>
   <div class="space-y-4">
     <p class="text-sm text-gray-500">
-      단계는 4×4 · 6×6 · 9×9 세 가지로 고정입니다. 추가·삭제는 하지 않고 노출 여부와 난이도만
-      조정합니다. <strong>주어진 칸 수가 곧 난이도</strong>입니다 — 적을수록 어렵습니다. 바꾸면 그
+      단계는 판 크기(4×4 · 6×6 · 9×9) × 난이도(쉬움 · 보통 · 어려움) 아홉 가지입니다. 추가·삭제는
+      하지 않고 노출 여부와 칸 수만 조정합니다. <strong>주어진 칸 수가 곧 난이도</strong>입니다 — 적을수록 어렵습니다. 바꾸면 그
       뒤로 만들어지는 문제부터 적용되고, 이미 만든 문제는 그대로입니다.
     </p>
 
@@ -62,6 +62,7 @@ async function saveGivens(level: SudokuLevel) {
       <thead>
         <tr class="border-b border-gray-200 bg-gray-50">
           <th scope="col" class="table-header text-left">단계</th>
+          <th scope="col" class="table-header">난이도</th>
           <th scope="col" class="table-header">표기</th>
           <th scope="col" class="table-header">전체 칸</th>
           <th scope="col" class="table-header w-56">주어진 칸 수</th>
@@ -76,6 +77,7 @@ async function saveGivens(level: SudokuLevel) {
           :class="level.is_active ? '' : 'opacity-50'"
         >
           <td class="table-cell font-medium tabular-nums">{{ level.size }} × {{ level.size }}</td>
+          <td class="table-cell text-center text-sm">{{ DIFFICULTY_LABEL[level.difficulty] }}</td>
           <td class="table-cell text-center text-sm text-gray-600">
             {{ level.symbol_set === 'shape' ? '모양' : '숫자' }}
           </td>

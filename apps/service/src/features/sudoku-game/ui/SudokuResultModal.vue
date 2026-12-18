@@ -23,6 +23,7 @@ interface Props {
   registeredRank: number | null
   submit: (nickname: string) => Promise<number>
   onRetry: () => void
+  onNext: () => void
   onExit: () => void
 }
 const props = defineProps<Props>()
@@ -80,6 +81,10 @@ async function handleSubmit() {
 
 const handleRetry = () => {
   props.onRetry()
+  emit('close')
+}
+const handleNext = () => {
+  props.onNext()
   emit('close')
 }
 const handleExit = () => {
@@ -182,8 +187,22 @@ const handleExit = () => {
       <Button variant="btn-default" block class="h-10" @click="handleExit">
         {{ t('sudoku.result.levels') }}
       </Button>
-      <Button variant="btn-blue" block class="h-10" @click="handleRetry">
-        {{ t('sudoku.result.retry') }}
+      <Button
+        v-if="mode === 'practice'"
+        variant="btn-default"
+        block
+        class="h-10"
+        @click="handleRetry"
+      >
+        {{ t('sudoku.replay') }}
+      </Button>
+      <Button
+        variant="btn-blue"
+        block
+        class="h-10"
+        @click="mode === 'practice' ? handleNext() : handleRetry()"
+      >
+        {{ mode === 'practice' ? t('sudoku.newPuzzle') : t('sudoku.result.retry') }}
       </Button>
     </div>
     <div class="pb-4 text-center">

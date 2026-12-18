@@ -16,10 +16,6 @@ interface Props {
   /** 처음부터 주어진 칸 — 고칠 수 없다 */
   given: boolean
   selected: boolean
-  /** 고른 칸과 같은 박스 */
-  inBox: boolean
-  /** 고른 칸과 같은 기호 */
-  twin: boolean
   /** 힌트로 채운 칸 */
   hinted: boolean
   /** 메모 격자의 칸 수 — 박스 모양을 따른다. 둘을 곱하면 판 크기다 */
@@ -31,15 +27,13 @@ interface Props {
 const props = defineProps<Props>()
 defineEmits<{ select: [] }>()
 
-// 겹칠 수 있는 배경은 **센 것부터** 하나만 고른다. 여러 겹을 섞으면
-// 고른 칸인지 같은 기호인지 색으로 읽히지 않는다.
+// 파랗게 칠하는 건 **고른 칸 하나뿐**이다. 같은 박스·같은 기호까지 칠하면
+// 어느 게 내 자리인지 한눈에 읽히지 않는다.
 //
 // 맞고 틀림은 여기서 색으로 말하지 않는다 — 색이 답을 알려 주면 눌러 보는 것만으로
 // 풀 수 있다. 판은 '어디를 보면 되는지' 만 거든다.
 const tone = computed(() => {
-  if (props.selected) return 'bg-primary/15'
-  if (props.twin) return 'bg-primary/10'
-  if (props.inBox) return 'bg-primary/5'
+  if (props.selected) return 'bg-primary/20'
   if (props.given) return 'bg-surface-sub'
   return 'bg-white'
 })

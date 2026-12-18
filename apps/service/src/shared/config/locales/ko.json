@@ -796,10 +796,18 @@
     "title": "스도쿠",
     "lead": "같은 기호가 두 번 들어가지 않게 빈 칸을 채워요.",
     "start": "게임 시작",
+    "replay": "같은 문제 다시",
+    "newPuzzle": "새 문제",
     "empty": "아직 준비된 문제가 없어요.",
     "loadFail": "문제를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.",
     "notYet": "아직 맞지 않았어요. 다시 한 번 살펴보세요.",
     "seconds": "{value}초",
+    "difficulty": {
+      "title": "난이도",
+      "easy": "쉬움",
+      "normal": "보통",
+      "hard": "어려움"
+    },
     "level": {
       "title": "판 크기"
     },

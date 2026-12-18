@@ -11,10 +11,12 @@ import type { SudokuSymbolSet } from '../lib/symbols'
 const db = supabase as unknown as SupabaseClient
 
 export type SudokuMode = 'daily' | 'practice'
+export type SudokuDifficulty = 'easy' | 'normal' | 'hard'
 
 export interface SudokuLevel {
   id: number
   size: number
+  difficulty: SudokuDifficulty
   box_rows: number
   box_cols: number
   givens_min: number
@@ -57,6 +59,7 @@ export const fetchSudokuLevels = async (): Promise<SudokuLevel[]> => {
     .select('*')
     .eq('is_active', true)
     .order('size', { ascending: true })
+    .order('givens_max', { ascending: false })
   if (error) throw new Error(`단계 목록 조회 실패: ${error.message}`)
   return (data ?? []) as SudokuLevel[]
 }
@@ -74,14 +77,28 @@ export const fetchSudokuRankings = async (puzzleId: number): Promise<SudokuRanki
   return (data ?? []) as SudokuRanking[]
 }
 
-/** 퍼즐을 받아 세션을 연다 — 서버 타이머가 이때 시작된다 */
+/**
+ * 퍼즐을 받아 세션을 연다. 시계는 아직 돌지 않는다 — 첫 입력에 `beginSudokuSession`.
+ * puzzleId 를 주면 연습에서 같은 문제를 다시 받는다.
+ */
 export const startSudokuSession = async (
   levelId: number,
   mode: SudokuMode,
+  puzzleId: number | null = null,
 ): Promise<SudokuStartResult> => {
-  const { data, error } = await db.rpc('sudoku_start', { p_level_id: levelId, p_mode: mode })
+  const { data, error } = await db.rpc('sudoku_start', {
+    p_level_id: levelId,
+    p_mode: mode,
+    p_puzzle_id: puzzleId,
+  })
   if (error || !data) throw new Error(error?.message ?? 'sudoku_start failed')
   return data as SudokuStartResult
+}
+
+/** 처음 칸을 고르거나 답을 넣는 순간 서버 시계를 켠다 — 세션당 한 번만 먹는다 */
+export const beginSudokuSession = async (sessionId: string): Promise<void> => {
+  const { error } = await db.rpc('sudoku_begin', { p_session_id: sessionId })
+  if (error) throw new Error(error.message)
 }
 
 /**

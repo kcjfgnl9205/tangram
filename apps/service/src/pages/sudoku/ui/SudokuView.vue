@@ -2,12 +2,11 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
-  boxBorderClass,
   fetchSudokuDailyInfo,
   fetchSudokuLevels,
   SudokuRankingModal,
   type SudokuDailyInfo,
-  type SudokuGeometry,
+  type SudokuDifficulty,
   type SudokuLevel,
   type SudokuMode,
 } from '@/entities/sudoku'
@@ -23,31 +22,40 @@ const levels = ref<SudokuLevel[]>([])
 const loading = ref(true)
 const failed = ref(false)
 
-const selectedLevelId = ref<number | null>(null)
+const selectedSize = ref<number | null>(null)
+const selectedDifficulty = ref<SudokuDifficulty>('normal')
 const mode = ref<SudokuMode>('daily')
-const playing = ref(false)
-// 같은 판을 다시 시작할 때 판을 새로 받기 위한 키
+// 판을 새로 받기 위한 키 — 올릴 때마다 SudokuBoard 가 다시 마운트된다
 const round = ref(0)
+/** 지금 풀고 있는 문제와, 연습에서 '같은 문제 다시' 를 위해 붙잡아 둔 문제 */
+const currentPuzzleId = ref<number | null>(null)
+const replayPuzzleId = ref<number | null>(null)
 
 /** 시작 전에도 랭킹을 볼 수 있게 미리 읽어 둔다 — 세션은 열지 않는다 */
 const daily = ref<SudokuDailyInfo | null>(null)
 
-const selectedLevel = computed(
-  () => levels.value.find((l) => l.id === selectedLevelId.value) ?? null,
+/** 판 크기 목록 — 단계는 (크기, 난이도) 쌍이라 크기만 뽑아 중복을 없앤다 */
+const sizes = computed(() => [...new Set(levels.value.map((l) => l.size))])
+/** 고른 크기에 열려 있는 난이도 — 쉬운 것부터(fetch 가 칸 수 많은 순으로 준다) */
+const difficulties = computed(() =>
+  levels.value.filter((l) => l.size === selectedSize.value).map((l) => l.difficulty),
 )
-const ready = computed(() => !loading.value && !failed.value && levels.value.length > 0)
 
-/** 빈 판에 박스 선을 긋기 위한 생김새 */
-const placeholderGeometry = computed<SudokuGeometry | null>(() => {
-  const level = selectedLevel.value
-  if (!level) return null
-  return { size: level.size, boxRows: level.box_rows, boxCols: level.box_cols }
-})
+const selectedLevel = computed(
+  () =>
+    levels.value.find(
+      (l) => l.size === selectedSize.value && l.difficulty === selectedDifficulty.value,
+    ) ?? null,
+)
+const selectedLevelId = computed(() => selectedLevel.value?.id ?? null)
+const ready = computed(() => !loading.value && !failed.value && levels.value.length > 0)
 
 onMounted(async () => {
   try {
     levels.value = await fetchSudokuLevels()
-    selectedLevelId.value = levels.value[0]?.id ?? null
+    const first = levels.value.find((l) => l.difficulty === 'normal') ?? levels.value[0]
+    selectedSize.value = first?.size ?? null
+    selectedDifficulty.value = first?.difficulty ?? 'normal'
   } catch (e) {
     console.error(e)
     failed.value = true
@@ -56,10 +64,18 @@ onMounted(async () => {
   }
 })
 
-// 단계를 바꾸면 진행 중인 판을 접고 시작 전으로 돌아간다.
-// 바로 새 판을 깔면 하던 판이 말없이 날아가므로 시작은 한 번 더 누르게 한다.
+// 크기를 바꿨는데 그 크기에 지금 난이도가 없으면 첫 난이도로 옮긴다
+watch(selectedSize, () => {
+  const available = difficulties.value
+  if (!available.includes(selectedDifficulty.value)) {
+    selectedDifficulty.value = available[0] ?? 'normal'
+  }
+})
+
+// 단계·모드를 바꾸면 그 설정의 새 문제를 바로 깐다 — 시작 단추는 없다.
 watch([selectedLevelId, mode], () => {
-  playing.value = false
+  replayPuzzleId.value = null
+  currentPuzzleId.value = null
 })
 
 watch(
@@ -76,9 +92,15 @@ watch(
   { immediate: true },
 )
 
-const start = () => {
+/** 같은 문제를 처음부터 — 연습에서만 의미가 있다 */
+const replay = () => {
+  replayPuzzleId.value = currentPuzzleId.value
   round.value += 1
-  playing.value = true
+}
+
+const nextPuzzle = () => {
+  replayPuzzleId.value = null
+  round.value += 1
 }
 
 const openInfo = () => modalStore.onOpen(SudokuInfoModal)
@@ -116,34 +138,20 @@ const openRanking = () => {
       :style="{ maxWidth: 'min(100%, 560px, calc(100dvh - 20rem))' }"
     >
       <SudokuBoard
-        v-if="playing && selectedLevel"
-        :key="`${round}-${mode}`"
+        v-if="selectedLevel"
+        :key="`${round}-${mode}-${selectedLevel.id}`"
         :level-id="selectedLevel.id"
         :size="selectedLevel.size"
         :box-rows="selectedLevel.box_rows"
         :box-cols="selectedLevel.box_cols"
         :symbol-set="selectedLevel.symbol_set"
         :mode="mode"
-        @retry="start"
-        @exit="playing = false"
+        :puzzle-id="mode === 'practice' ? replayPuzzleId : null"
+        @loaded="currentPuzzleId = $event"
+        @retry="mode === 'practice' ? replay() : nextPuzzle()"
+        @next="nextPuzzle"
+        @exit="nextPuzzle"
       />
-
-      <!--
-        시작 전에는 빈 판만 보여 준다 — 시작을 눌러도 크기가 변하지 않는다.
-        박스 선도 실제 판과 똑같이 그어야 어떤 모양의 문제인지 미리 보인다.
-      -->
-      <div
-        v-else-if="placeholderGeometry"
-        class="grid aspect-square w-full overflow-hidden rounded-xl border-[3px] border-ink-2 bg-white"
-        :style="{ gridTemplateColumns: `repeat(${placeholderGeometry.size}, minmax(0, 1fr))` }"
-        aria-hidden="true"
-      >
-        <span
-          v-for="i in placeholderGeometry.size * placeholderGeometry.size"
-          :key="i"
-          :class="boxBorderClass(i - 1, placeholderGeometry)"
-        />
-      </div>
     </div>
 
     <!-- ───────── 오른쪽(모바일에선 아래): 속성 ───────── -->
@@ -166,13 +174,27 @@ const openRanking = () => {
         <PanelSection :label="t('sudoku.level.title')">
           <div class="grid grid-cols-3 gap-x-3 gap-y-2.5">
             <Radio
-              v-for="level in levels"
-              :key="level.id"
-              v-model="selectedLevelId"
+              v-for="size in sizes"
+              :key="size"
+              v-model="selectedSize"
               name="sudoku-level"
-              :value="level.id"
+              :value="size"
             >
-              <span class="tabular-nums">{{ level.size }} × {{ level.size }}</span>
+              <span class="tabular-nums">{{ size }} × {{ size }}</span>
+            </Radio>
+          </div>
+        </PanelSection>
+
+        <PanelSection :label="t('sudoku.difficulty.title')">
+          <div class="grid grid-cols-3 gap-x-3 gap-y-2.5">
+            <Radio
+              v-for="d in difficulties"
+              :key="d"
+              v-model="selectedDifficulty"
+              name="sudoku-difficulty"
+              :value="d"
+            >
+              {{ t(`sudoku.difficulty.${d}`) }}
             </Radio>
           </div>
         </PanelSection>
@@ -196,11 +218,17 @@ const openRanking = () => {
 
         <PanelSection>
           <div class="flex flex-col gap-2">
-            <Button variant="btn-blue" block class="h-11" :disabled="!selectedLevel" @click="start">
-              {{ playing ? t('sudoku.result.retry') : t('sudoku.start') }}
-            </Button>
+            <template v-if="mode === 'practice'">
+              <Button variant="btn-default" block class="h-11" @click="replay">
+                {{ t('sudoku.replay') }}
+              </Button>
+              <Button variant="btn-blue" block class="h-11" @click="nextPuzzle">
+                {{ t('sudoku.newPuzzle') }}
+              </Button>
+            </template>
             <Button
-              variant="btn-default"
+              v-else
+              variant="btn-blue"
               block
               class="h-11"
               :disabled="!daily"

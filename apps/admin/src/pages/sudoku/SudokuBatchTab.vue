@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import {
+  DIFFICULTY_LABEL,
   fetchLevels,
   fetchPool,
   fetchRecent,
@@ -102,7 +103,7 @@ async function run() {
       role="status"
     >
       오늘자 문제가 없는 단계가 있습니다 —
-      {{ missingToday.map((l) => `${l.size}×${l.size}`).join(', ') }}. 자동 생성(pg_cron)이 켜져
+      {{ missingToday.map((l) => `${l.size}×${l.size} ${DIFFICULTY_LABEL[l.difficulty]}`).join(', ') }}. 자동 생성(pg_cron)이 켜져
       있는지 확인하거나, 아래 버튼으로 지금 만드세요.
     </div>
 
@@ -129,7 +130,7 @@ async function run() {
             :key="row.level_id"
             class="px-3 py-1.5 rounded-lg bg-gray-100 text-sm text-gray-700 tabular-nums"
           >
-            {{ row.size }} × {{ row.size }} — {{ row.total }}개
+            {{ row.size }} × {{ row.size }} {{ DIFFICULTY_LABEL[row.difficulty] }} — {{ row.total }}개
           </li>
         </ul>
       </section>
@@ -142,6 +143,7 @@ async function run() {
               <th scope="col" class="table-header text-left">날짜</th>
               <th v-for="level in levels" :key="level.id" scope="col" class="table-header">
                 {{ level.size }} × {{ level.size }}
+                <br />{{ DIFFICULTY_LABEL[level.difficulty] }}
               </th>
             </tr>
           </thead>

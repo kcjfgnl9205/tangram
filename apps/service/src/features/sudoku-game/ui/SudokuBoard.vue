@@ -6,6 +6,7 @@ import {
   colOf,
   rowOf,
   symbolLabelKey,
+  type SudokuDifficulty,
   type SudokuMode,
   type SudokuSymbolSet,
 } from '@/entities/sudoku'
@@ -19,6 +20,7 @@ import SudokuResultModal from './SudokuResultModal.vue'
 interface Props {
   levelId: number
   size: number
+  difficulty: SudokuDifficulty
   boxRows: number
   boxCols: number
   symbolSet: SudokuSymbolSet
@@ -72,6 +74,7 @@ function openResult() {
   modalStore.onOpen(SudokuResultModal, {
     result: game.result.value,
     size: props.size,
+    difficulty: props.difficulty,
     mode: props.mode,
     puzzleId: game.puzzleId.value,
     puzzleDate: game.puzzleDate.value,

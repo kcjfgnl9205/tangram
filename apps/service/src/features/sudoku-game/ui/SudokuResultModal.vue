@@ -5,6 +5,7 @@ import {
   fetchSudokuRankings,
   formatElapsed,
   SudokuRankingList,
+  type SudokuDifficulty,
   type SudokuFinishResult,
   type SudokuMode,
   type SudokuRanking,
@@ -14,6 +15,7 @@ import { Button, Icon } from '@/shared/ui'
 interface Props {
   result: SudokuFinishResult
   size: number
+  difficulty: SudokuDifficulty
   mode: SudokuMode
   puzzleId: number
   puzzleDate: string | null
@@ -114,7 +116,7 @@ const handleExit = () => {
         {{ t('sudoku.result.title') }}
       </h2>
       <p class="mt-1 text-center text-body-sm text-ink-3 tabular-nums">
-        {{ size }} × {{ size }}
+        {{ size }} × {{ size }} · {{ t(`sudoku.difficulty.${difficulty}`) }}
         <template v-if="mode === 'daily' && puzzleDate"> · {{ puzzleDate }}</template>
       </p>
 

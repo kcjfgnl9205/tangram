@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { fetchSudokuRankings, type SudokuRanking } from '../api/sudoku'
+import { fetchSudokuRankings, type SudokuDifficulty, type SudokuRanking } from '../api/sudoku'
 import SudokuRankingList from './SudokuRankingList.vue'
 import { Button, Loading, ModalHeader } from '@/shared/ui'
 
 interface Props {
   puzzleId: number
   size: number
+  difficulty: SudokuDifficulty
   /** 그 퍼즐이 어느 날의 문제였는지 */
   puzzleDate: string | null
 }
@@ -44,7 +45,7 @@ onMounted(async () => {
       @close="emit('close')"
     >
       <span class="text-body-sm text-ink-3 tabular-nums">
-        {{ size }} × {{ size }}<template v-if="puzzleDate"> · {{ puzzleDate }}</template>
+        {{ size }} × {{ size }} · {{ t(`sudoku.difficulty.${difficulty}`) }}<template v-if="puzzleDate"> · {{ puzzleDate }}</template>
       </span>
     </ModalHeader>
 

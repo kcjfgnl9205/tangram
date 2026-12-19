@@ -110,6 +110,7 @@ const openRanking = () => {
   modalStore.onOpen(SudokuRankingModal, {
     puzzleId: daily.value.puzzleId,
     size: selectedLevel.value.size,
+    difficulty: selectedLevel.value.difficulty,
     puzzleDate: daily.value.puzzleDate,
   })
 }
@@ -142,6 +143,7 @@ const openRanking = () => {
         :key="`${round}-${mode}-${selectedLevel.id}`"
         :level-id="selectedLevel.id"
         :size="selectedLevel.size"
+        :difficulty="selectedLevel.difficulty"
         :box-rows="selectedLevel.box_rows"
         :box-cols="selectedLevel.box_cols"
         :symbol-set="selectedLevel.symbol_set"

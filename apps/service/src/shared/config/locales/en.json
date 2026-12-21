@@ -21,6 +21,12 @@
     "title": "Puzzle & brain games\nthat make you sharper",
     "lead": "From Tangram to card matching. No install, no sign-up — just play in your browser.",
     "gamesTitle": "Which game shall we play?",
+    "categories": {
+      "nav": "Game categories",
+      "shape": { "title": "Shape puzzles", "desc": "Turn and fit pieces to complete the picture." },
+      "memory": { "title": "Memory & brain", "desc": "Look, remember and recall." },
+      "logic": { "title": "Numbers & logic", "desc": "Follow the rules and work it out step by step." }
+    },
     "tangram": {
       "title": "Tangram",
       "desc": "Arrange seven pieces to fill the shape. Solve it on screen or print it out on paper.",

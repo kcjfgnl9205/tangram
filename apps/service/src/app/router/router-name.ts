@@ -12,6 +12,7 @@ export enum RouteNames {
   PENTOMINO_DETAIL = 'pentominoDetail',
   PENTOMINO_CREATE = 'pentominoCreate',
   FAQ = 'faq', // 자주 묻는 질문
+  CONTACT = 'contact', // 1:1 문의
 
   SHOP = 'shop', // 실물 칠교 구매처 모음
   MEMORY = 'memory', // 카드 뒤집기 게임

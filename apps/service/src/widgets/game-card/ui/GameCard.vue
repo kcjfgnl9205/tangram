@@ -17,12 +17,12 @@ defineProps<Props>()
   <article
     class="relative flex flex-col overflow-hidden rounded-panel border border-line bg-surface transition-[border-color,box-shadow] duration-200 hover:border-line-strong hover:shadow-[0_18px_40px_-22px_rgba(22,24,29,0.25)]"
   >
-    <div class="grid place-items-center p-8" :class="artClass" aria-hidden="true">
+    <div class="grid place-items-center p-6" :class="artClass" aria-hidden="true">
       <slot name="art" />
     </div>
 
-    <div class="flex flex-1 flex-col gap-2 border-t border-line p-6">
-      <h3 class="text-heading-sm font-bold tracking-[-0.03em] text-ink">{{ title }}</h3>
+    <div class="flex flex-1 flex-col gap-2 border-t border-line p-5">
+      <h4 class="text-heading-sm font-bold tracking-[-0.03em] text-ink">{{ title }}</h4>
       <p class="text-body-md text-ink-2">{{ description }}</p>
 
       <div class="pt-4">

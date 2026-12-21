@@ -1,17 +1,10 @@
 <script setup lang="ts">
 import { RouteNames } from '@/app/router/router-name'
 import { useI18n } from 'vue-i18n'
-import { useModalStore } from '@/shared/stores/modal.store'
-import ContactModal from './ContactModal.vue'
 import { Icon } from '@/shared/ui'
 import { SHOP_ENABLED } from '@/shared/config/features'
 
 const { t } = useI18n()
-const modalStore = useModalStore()
-
-const openContact = () => {
-  modalStore.onOpen(ContactModal, {}, { transition: 'up', isBackgroundClose: true })
-}
 </script>
 
 <template>
@@ -49,9 +42,12 @@ const openContact = () => {
           >
             {{ t('footer.shop') }}
           </router-link>
-          <button type="button" class="hover:text-neutral-900 cursor-pointer" @click="openContact">
+          <router-link
+            :to="{ name: RouteNames.CONTACT }"
+            class="hover:text-neutral-900 [&.router-link-active]:text-neutral-900"
+          >
             {{ t('footer.creator.contact') }}
-          </button>
+          </router-link>
         </nav>
       </div>
 

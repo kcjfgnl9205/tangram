@@ -3,18 +3,15 @@ import { computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { RouteNames } from '@/app/router/router-name'
-import { useModalStore } from '@/shared/stores/modal.store'
 import { ButtonIcon, SelectBox } from '@/shared/ui'
 import { SHOP_ENABLED } from '@/shared/config/features'
 import type { Locale } from '@/shared/types'
-import ContactModal from '@/widgets/footer/ui/ContactModal.vue'
 
 const open = defineModel<boolean>('open', { default: false })
 
 const { t, locale } = useI18n()
 const router = useRouter()
 const route = useRoute()
-const modalStore = useModalStore()
 
 const languageOptions = computed(() => [
   { value: 'ko', label: '🇰🇷 한국어' },
@@ -37,11 +34,6 @@ watch(
 )
 
 const close = () => (open.value = false)
-
-const openContact = () => {
-  close()
-  modalStore.onOpen(ContactModal, {}, { transition: 'up', isBackgroundClose: true })
-}
 </script>
 
 <template>
@@ -111,13 +103,12 @@ const openContact = () => {
             {{ t('header.nav.shop') }}
           </router-link>
 
-          <button
-            type="button"
-            class="mt-auto w-full text-left text-body-md font-medium px-3 py-3 rounded-lg cursor-pointer hover:bg-neutral-100 transition-colors"
-            @click="openContact"
+          <router-link
+            :to="{ name: RouteNames.CONTACT }"
+            class="mt-auto w-full text-left text-body-md font-medium px-3 py-3 rounded-lg cursor-pointer hover:bg-neutral-100 transition-colors [&.router-link-active]:font-bold [&.router-link-active]:bg-neutral-100"
           >
             {{ t('footer.creator.contact') }}
-          </button>
+          </router-link>
         </nav>
 
         <!-- 하단: 다국어 + 문의 + (옵션) 로그아웃 -->

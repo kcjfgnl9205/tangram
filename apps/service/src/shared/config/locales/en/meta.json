@@ -67,6 +67,11 @@
       "description": "Common questions about using PUZMU — accounts, cost, suitable ages and classroom use.",
       "keywords": "faq, frequently asked questions, sign up, free, age, classroom use"
     },
+    "contact": {
+      "title": "Contact us | PUZMU",
+      "description": "Send us a question, problem or suggestion about PUZMU. We will reply by email.",
+      "keywords": "contact, inquiry, support, feedback"
+    },
     "sequence": {
       "title": "Sequence Memory Game",
       "description": "A memory game where you repeat the order of lighting tiles. Each correct round adds one more step — how far can you go?",

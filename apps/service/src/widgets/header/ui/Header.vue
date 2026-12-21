@@ -48,7 +48,7 @@ const handleLocaleChange = (value: string | number) => {
   <header
     class="w-full sticky top-0 z-[100] bg-white/88 backdrop-blur-md backdrop-saturate-150 border-b border-line"
   >
-    <div class="px-5 flex justify-between items-center gap-6 h-16 max-w-[1120px] mx-auto">
+    <div class="px-5 flex justify-between items-center gap-6 h-16 max-w-[1440px] mx-auto">
       <router-link :to="{ name: RouteNames.HOME }" class="shrink-0">
         <BrandMark />
         <span class="sr-only">PUZMU 홈</span>

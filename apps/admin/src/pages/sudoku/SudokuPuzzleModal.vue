@@ -91,7 +91,7 @@ async function remove(row: SudokuRankingRow) {
     @click.self="emit('close')"
   >
     <div
-      class="flex max-h-[85vh] w-full max-w-3xl flex-col rounded-xl bg-white shadow-xl"
+      class="flex max-h-[92vh] w-full max-w-6xl flex-col rounded-xl bg-white shadow-xl"
       role="dialog"
       aria-modal="true"
       aria-labelledby="sudoku-puzzle-title"
@@ -129,12 +129,12 @@ async function remove(row: SudokuRankingRow) {
             </div>
             <div
               class="grid w-fit border-2 border-gray-500"
-              :style="{ gridTemplateColumns: `repeat(${puzzle.size}, 2rem)` }"
+              :style="{ gridTemplateColumns: `repeat(${puzzle.size}, 2.75rem)` }"
             >
               <span
                 v-for="(cell, i) in cells"
                 :key="i"
-                class="grid h-8 w-8 place-items-center border-r border-b border-gray-200 text-sm tabular-nums last:border-r-0"
+                class="grid h-11 w-11 place-items-center border-r border-b border-gray-200 text-base tabular-nums last:border-r-0"
                 :class="[borderOf(i), cell.given ? 'font-semibold text-gray-900' : 'text-blue-500']"
               >
                 {{ cell.value }}

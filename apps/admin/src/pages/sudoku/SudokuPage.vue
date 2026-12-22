@@ -62,12 +62,19 @@ const groups = computed(() =>
 /** 표에 깔리는 순서대로 펼친 단계 — 본문 칸이 머리글과 어긋나지 않게 한 곳에서 만든다 */
 const columns = computed(() => groups.value.flatMap((g) => g.levels))
 
-/** '날짜|단계' → 그 문제의 id */
+/** '날짜|단계' → 그 문제와 거기 올라온 기록 수 */
 const puzzleAt = computed(() => {
-  const map = new Map<string, number>()
-  recent.value.forEach((row) => map.set(`${row.puzzle_date}|${row.level_id}`, row.puzzle_id))
+  const map = new Map<string, { id: number; ranks: number }>()
+  recent.value.forEach((row) =>
+    map.set(`${row.puzzle_date}|${row.level_id}`, {
+      id: row.puzzle_id,
+      ranks: row.rank_count ?? 0,
+    }),
+  )
   return map
 })
+
+const cellAt = (day: string, levelId: number) => puzzleAt.value.get(`${day}|${levelId}`) ?? null
 
 const missingToday = computed(() => {
   const today = kstToday()
@@ -157,7 +164,9 @@ async function run() {
       <section v-else>
         <h2 class="mb-2 text-sm font-semibold text-gray-700">
           최근 {{ DAYS }}일 생성 현황
-          <span class="font-normal text-gray-500">— ● 을 누르면 문제와 기록을 봅니다</span>
+          <span class="font-normal text-gray-500">
+            — 칸을 누르면 문제와 기록을 봅니다. ● 옆 숫자는 등록된 기록 수입니다
+          </span>
         </h2>
 
         <table class="w-full border-collapse">
@@ -197,10 +206,11 @@ async function run() {
           <tbody>
             <tr v-for="day in days" :key="day" class="border-b border-gray-200">
               <td class="table-cell font-medium tabular-nums">{{ day }}</td>
+              <!-- 칸 전체가 과녁이다 — ● 하나는 누르기엔 너무 작다 -->
               <td
                 v-for="(level, ci) in columns"
                 :key="level.id"
-                class="table-cell text-center"
+                class="border-b border-gray-200 p-0 text-center"
                 :class="
                   ci > 0 && columns[ci - 1]?.difficulty !== level.difficulty
                     ? 'border-l-2 border-l-gray-300'
@@ -208,15 +218,23 @@ async function run() {
                 "
               >
                 <button
-                  v-if="puzzleAt.get(`${day}|${level.id}`)"
+                  v-if="cellAt(day, level.id)"
                   type="button"
-                  class="cursor-pointer rounded px-2 text-green-600 transition-colors hover:bg-green-50"
-                  :aria-label="`${day} ${level.size}×${level.size} ${DIFFICULTY_LABEL[level.difficulty]} 문제 보기`"
-                  @click="openPuzzleId = puzzleAt.get(`${day}|${level.id}`) ?? null"
+                  class="h-full w-full cursor-pointer px-4 py-3 text-sm transition-colors hover:bg-green-50 focus-visible:bg-green-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500"
+                  :aria-label="`${day} ${level.size}×${level.size} ${DIFFICULTY_LABEL[level.difficulty]} 문제와 기록 ${cellAt(day, level.id)?.ranks ?? 0}건 보기`"
+                  @click="openPuzzleId = cellAt(day, level.id)?.id ?? null"
                 >
-                  ●
+                  <span class="text-green-600">●</span>
+                  <span
+                    v-if="(cellAt(day, level.id)?.ranks ?? 0) > 0"
+                    class="ml-1 text-xs text-gray-500 tabular-nums"
+                  >
+                    {{ cellAt(day, level.id)?.ranks }}
+                  </span>
                 </button>
-                <span v-else class="text-red-400" title="문제가 없습니다">—</span>
+                <span v-else class="block px-4 py-3 text-sm text-red-400" title="문제가 없습니다">
+                  —
+                </span>
               </td>
             </tr>
           </tbody>

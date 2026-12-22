@@ -49,6 +49,8 @@ export interface SudokuRecentRow {
   difficulty: SudokuDifficulty
   puzzle_date: string
   puzzle_id: number
+  /** 이 문제로 올라온 기록 수 */
+  rank_count: number
 }
 
 /** 관리자가 들여다보는 문제 한 판. 정답까지 들어 있어 관리자 전용 RPC 로만 온다 */

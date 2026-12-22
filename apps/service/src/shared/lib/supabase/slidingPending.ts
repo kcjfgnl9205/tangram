@@ -32,6 +32,7 @@ export interface SlidingLevel {
 
 export interface SlidingRanking {
   id: number
+  image_id: number
   level_id: number
   nickname: string
   elapsed_ms: number

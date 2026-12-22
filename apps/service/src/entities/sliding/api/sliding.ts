@@ -23,10 +23,33 @@ export const fetchSlidingImages = async (): Promise<SlidingImage[]> => {
   return data ?? []
 }
 
-/** 한 단계의 Top 10 */
-export const fetchSlidingRankings = async (levelId: number): Promise<SlidingRanking[]> => {
+export type SlidingMode = 'daily' | 'practice'
+
+/** 오늘의 이미지 — 시작 전에 보여 주기 위한 것. 세션을 열지 않아 시계가 돌지 않는다 */
+export interface SlidingDailyInfo {
+  puzzleDate: string
+  imageId: number
+  imageUrl: string
+  thumbnailUrl: string
+  author: string | null
+  source: string | null
+  sourceUrl: string | null
+}
+
+export const fetchSlidingDailyInfo = async (): Promise<SlidingDailyInfo | null> => {
+  const { data, error } = await slidingRpc('sliding_daily_info', {})
+  if (error) throw new Error(`오늘의 이미지 조회 실패: ${error.message}`)
+  return (data as SlidingDailyInfo | null) ?? null
+}
+
+/** 한 그림·단계의 Top 10 */
+export const fetchSlidingRankings = async (
+  imageId: number,
+  levelId: number,
+): Promise<SlidingRanking[]> => {
   const { data, error } = await slidingFrom('sliding_rankings')
     .select('*')
+    .eq('image_id', imageId)
     .eq('level_id', levelId)
     .order('elapsed_ms', { ascending: true })
     .order('moves', { ascending: true })
@@ -43,11 +66,31 @@ export interface SlidingFinishResult {
   rank: number | null
 }
 
-/** 첫 조각을 밀 때 — 서버 타이머가 시작된다 */
-export const startSlidingSession = async (levelId: number): Promise<string> => {
-  const { data, error } = await slidingRpc('sliding_start', { p_level_id: levelId })
+export interface SlidingStartResult {
+  sessionId: string
+  /** 서버가 확정한 그림. daily 면 보낸 값과 다를 수 있다 */
+  imageId: number
+  puzzleDate: string | null
+}
+
+/**
+ * 첫 조각을 밀 때 — 서버 타이머가 시작된다.
+ *
+ * `daily` 에서는 서버가 **보낸 imageId 를 무시하고** 오늘 그림을 쓴다. 클라이언트
+ * 말을 믿으면 쉬운 옛날 그림으로 풀고 오늘 것이라 우기며 기록을 올릴 수 있다.
+ */
+export const startSlidingSession = async (
+  levelId: number,
+  imageId: number | null,
+  mode: SlidingMode,
+): Promise<SlidingStartResult> => {
+  const { data, error } = await slidingRpc('sliding_start', {
+    p_level_id: levelId,
+    p_image_id: imageId,
+    p_mode: mode,
+  })
   if (error || !data) throw new Error(error?.message ?? 'sliding_start failed')
-  return data as string
+  return data as SlidingStartResult
 }
 
 /** 그림을 다 맞췄을 때 — 서버가 시간을 확정하고 순위권인지 알려 준다 */

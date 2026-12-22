@@ -4,8 +4,11 @@ import {
   createImage,
   deleteImage,
   fetchImages,
+  fetchPixabayFile,
   toggleImage,
+  type PixabayHit,
 } from '@/entities/sliding/api/sliding.api'
+import SlidingPixabayModal from './SlidingPixabayModal.vue'
 import { slidingImageSrc } from '@/entities/sliding/lib'
 import { uploadToR2 } from '@/shared/lib/r2'
 import { MIN_SOURCE, toSquareImages } from '@/shared/lib/squareImage'
@@ -52,7 +55,7 @@ function handleFile(event: Event) {
  * 자르기 → 업로드 → 등록. 자르는 일을 먼저 끝내므로, 사진이 작아서 쓸 수 없으면
  * 네트워크를 타기 전에 멈춘다. 한 장이 실패해도 나머지는 계속 올리고 끝에 모아서 알린다.
  */
-async function saveOne(file: File): Promise<string | null> {
+async function saveOne(file: File, hit?: PixabayHit): Promise<string | null> {
   try {
     const { full, thumb } = await toSquareImages(file)
     const [uploadedFull, uploadedThumb] = await Promise.all([
@@ -62,6 +65,9 @@ async function saveOne(file: File): Promise<string | null> {
     const result = await createImage({
       imageUrl: uploadedFull.fileName,
       thumbnailUrl: uploadedThumb.fileName,
+      ...(hit
+        ? { source: 'pixabay', sourceId: hit.id, sourceUrl: hit.pageUrl, author: hit.author }
+        : {}),
     })
     return result.error ?? null
   } catch (e) {
@@ -81,6 +87,35 @@ async function save() {
   uploading.value = false
   if (failures.length) error.value = failures.join('\n')
   clearForm()
+  await load()
+}
+
+// ───────────── Pixabay 가져오기 ─────────────
+//
+// 받아 온 뒤로는 파일로 올리는 길과 똑같다 — 같은 saveOne 을 탄다.
+const pixabayOpen = ref(false)
+const importing = ref('')
+
+async function importFromPixabay(hits: PixabayHit[]) {
+  pixabayOpen.value = false
+  error.value = null
+  uploading.value = true
+  const failures: string[] = []
+
+  for (const [index, hit] of hits.entries()) {
+    importing.value = `${index + 1} / ${hits.length}`
+    try {
+      const file = await fetchPixabayFile(hit)
+      const message = await saveOne(file, hit)
+      if (message) failures.push(`${hit.id}: ${message}`)
+    } catch (e) {
+      failures.push(`${hit.id}: ${e instanceof Error ? e.message : '받지 못했습니다'}`)
+    }
+  }
+
+  importing.value = ''
+  uploading.value = false
+  if (failures.length) error.value = failures.join('\n')
   await load()
 }
 
@@ -110,8 +145,8 @@ async function remove(image: SlidingImage) {
     <p class="text-sm text-gray-500">
       노출 중 {{ activeCount }}장. 사용자는 여기 올린 그림 중에서 골라 풀 수 있습니다. 올린 사진은
       가운데를 기준으로 <strong>정사각으로 잘려</strong> 저장되므로, 중요한 부분이 가운데 오도록
-      준비해 주세요. 짧은 변이 {{ MIN_SOURCE }}px 이상이어야 합니다 — 6×6 에서 한 칸이 그
-      1/6 로 줄어듭니다.
+      준비해 주세요. 짧은 변이 {{ MIN_SOURCE }}px 이상이어야 합니다 — 6×6 에서 한 칸이 그 1/6 로
+      줄어듭니다.
     </p>
 
     <div
@@ -137,11 +172,19 @@ async function remove(image: SlidingImage) {
           </button>
           <button
             type="button"
+            class="px-3 py-2 text-sm font-medium text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50"
+            :disabled="uploading"
+            @click="pixabayOpen = true"
+          >
+            Pixabay 에서 가져오기
+          </button>
+          <button
+            type="button"
             class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors"
             :disabled="picked.length === 0 || uploading"
             @click="save"
           >
-            {{ uploading ? '올리는 중…' : `${picked.length}장 등록` }}
+            {{ uploading ? `올리는 중… ${importing}` : `${picked.length}장 등록` }}
           </button>
           <button
             v-if="picked.length"
@@ -187,10 +230,7 @@ async function remove(image: SlidingImage) {
       <p v-else-if="images.length === 0" class="py-16 text-center text-gray-500">
         등록된 그림이 없습니다.
       </p>
-      <ul
-        v-else
-        class="grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-3 list-none p-0"
-      >
+      <ul v-else class="grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-3 list-none p-0">
         <li
           v-for="image in images"
           :key="image.id"
@@ -223,4 +263,6 @@ async function remove(image: SlidingImage) {
       </ul>
     </section>
   </div>
+
+  <SlidingPixabayModal v-if="pixabayOpen" @close="pixabayOpen = false" @pick="importFromPixabay" />
 </template>

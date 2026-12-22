@@ -7,6 +7,8 @@ import { Button, Loading, ModalHeader } from '@/shared/ui'
 import type { SlidingRanking } from '@/shared/types'
 
 interface Props {
+  /** 랭킹은 그림·단계 짝으로 매겨진다 */
+  imageId: number
   levelId: number
   size: number
 }
@@ -20,7 +22,7 @@ const loading = ref(true)
 
 onMounted(async () => {
   try {
-    rankings.value = await fetchSlidingRankings(props.levelId)
+    rankings.value = await fetchSlidingRankings(props.imageId, props.levelId)
   } catch (e) {
     console.error(e)
     rankings.value = []

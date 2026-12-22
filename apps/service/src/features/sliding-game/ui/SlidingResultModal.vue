@@ -6,6 +6,7 @@ import {
   formatElapsed,
   SlidingRankingList,
   type SlidingFinishResult,
+  type SlidingMode,
 } from '@/entities/sliding'
 import { Button, Icon } from '@/shared/ui'
 import type { SlidingRanking } from '@/shared/types'
@@ -14,6 +15,10 @@ interface Props {
   result: SlidingFinishResult
   moves: number
   levelId: number
+  /** 랭킹은 그림·단계 짝으로 매겨진다 */
+  imageId: number
+  /** daily 만 랭킹에 올라간다 */
+  mode: SlidingMode
   /** 한 변의 칸 수 — 결과 머리말에 몇 칸짜리였는지 보여 준다 */
   size: number
   /** 이미 등록했다면 그 순위(다시 열었을 때) */
@@ -41,9 +46,16 @@ const rankings = ref<SlidingRanking[]>([])
 
 const canRegister = computed(() => props.result.rank !== null && rank.value === null)
 
+/** 순위를 못 받은 이유 — 연습은 애초에 매기지 않으니 '10등 밖' 이라 하면 거짓말이 된다 */
+const missReason = computed(() => {
+  if (props.voided) return t('sliding.result.voided')
+  if (props.mode === 'practice') return t('sliding.result.practice')
+  return t('sliding.result.notRanked')
+})
+
 async function loadRankings() {
   try {
-    rankings.value = await fetchSlidingRankings(props.levelId)
+    rankings.value = await fetchSlidingRankings(props.imageId, props.levelId)
   } catch (e) {
     console.error(e)
   }
@@ -166,9 +178,7 @@ const handleExit = () => {
         </div>
       </template>
 
-      <p v-else class="mt-6 text-center text-body-md text-ink-2">
-        {{ voided ? t('sliding.result.voided') : t('sliding.result.notRanked') }}
-      </p>
+      <p v-else class="mt-6 text-center text-body-md text-ink-2">{{ missReason }}</p>
     </div>
 
     <div class="flex gap-2 border-t border-line px-5 py-4">

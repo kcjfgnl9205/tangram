@@ -55,7 +55,9 @@ async function toggle(level: SlidingLevel) {
 }
 
 async function remove(level: SlidingLevel) {
-  if (!confirm(`${level.size}×${level.size} 판을 삭제하시겠습니까?\n이 판의 랭킹도 함께 삭제됩니다.`))
+  if (
+    !confirm(`${level.size}×${level.size} 판을 삭제하시겠습니까?\n이 판의 랭킹도 함께 삭제됩니다.`)
+  )
     return
   const result = await deleteLevel(level.id)
   if (result.error) {
@@ -72,8 +74,8 @@ async function remove(level: SlidingLevel) {
       사용자가 고를 수 있는 판 크기입니다. 그림이 정사각이라 판도 정사각({{ MIN_SIZE }}×{{
         MIN_SIZE
       }}
-      ~ {{ MAX_SIZE }}×{{ MAX_SIZE }})으로만 둡니다. 칸이 커질수록 한 조각이 작아져 모바일에서는
-      6×6 이 한계에 가깝습니다.
+      ~ {{ MAX_SIZE }}×{{ MAX_SIZE }})으로만 둡니다. 칸이 커질수록 한 조각이 작아져 모바일에서는 6×6
+      이 한계에 가깝습니다.
     </p>
 
     <div

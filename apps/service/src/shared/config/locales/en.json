@@ -23,9 +23,18 @@
     "gamesTitle": "Which game shall we play?",
     "categories": {
       "nav": "Game categories",
-      "shape": { "title": "Shape puzzles", "desc": "Turn and fit pieces to complete the picture." },
-      "memory": { "title": "Memory & brain", "desc": "Look, remember and recall." },
-      "logic": { "title": "Numbers & logic", "desc": "Follow the rules and work it out step by step." }
+      "shape": {
+        "title": "Shape puzzles",
+        "desc": "Turn and fit pieces to complete the picture."
+      },
+      "memory": {
+        "title": "Memory & brain",
+        "desc": "Look, remember and recall."
+      },
+      "logic": {
+        "title": "Numbers & logic",
+        "desc": "Follow the rules and work it out step by step."
+      }
     },
     "tangram": {
       "title": "Tangram",
@@ -643,11 +652,11 @@
         "2": "Push them one at a time and the picture slowly finds its place. Not being able to lift pieces out is exactly what makes this puzzle hard and fun."
       },
       "steps": {
-        "1": "Pick a board size (4×4, 5×5, 6×6) and a picture on the right.",
+        "1": "Pick a mode (today’s picture or free practice) and a board size (4×4, 5×5, 6×6) on the right. In free practice you choose the picture too.",
         "2": "Press Start game and the pieces scramble. The clock starts here.",
         "3": "Tap a piece next to the gap and it slides in. Arrow keys work too.",
         "4": "Lost track of what goes where? Turn on “Show finished picture”.",
-        "5": "Finish the picture and your time and move count go on the leaderboard."
+        "5": "Finish today’s picture and your time and move count go on the leaderboard. Free practice is not ranked."
       },
       "history": {
         "1": "Around 1880 the “15 puzzle” swept the United States and Europe. It is said that offices and schools could barely get any work done.",
@@ -675,7 +684,7 @@
         },
         "4": {
           "q": "Is there a separate leaderboard per picture?",
-          "a": "No, only per board size. Any picture of the same size is equally hard."
+          "a": "Yes. Each picture and board size has its own. Only runs on today’s picture are ranked — free practice is not."
         }
       },
       "name": "Picture Slide"
@@ -738,11 +747,21 @@
     "level": {
       "title": "Board size"
     },
+    "mode": {
+      "title": "Mode",
+      "daily": "Today's picture",
+      "practice": "Free practice",
+      "dailyHint": "Everyone solves the same picture. Scores go on the ranking.",
+      "practiceHint": "Pick any picture and practice. No ranking.",
+      "dailyDate": "Picture for {date}",
+      "noDaily": "Today's picture is not ready yet."
+    },
     "image": {
       "title": "Picture",
       "pick": "Choose a picture",
       "option": "Picture {number}",
-      "preview": "The picture to solve"
+      "preview": "The picture to solve",
+      "credit": "{author} / {source}"
     },
     "stat": {
       "time": "Time",
@@ -764,6 +783,7 @@
       "register": "Submit score",
       "registered": "Registered at #{rank}!",
       "notRanked": "Not quite the top 10 this time. Give it another go!",
+      "practice": "Free practice is not ranked. Try today's picture!",
       "submitFail": "Couldn't submit. Please try again in a moment.",
       "retry": "Play again",
       "levels": "Choose a board",
@@ -784,10 +804,10 @@
       "open": "How to play",
       "title": "About Picture Slide",
       "summary": "One square stays empty. Slide the pieces into it until the scrambled picture is whole again.",
-      "step1": "Pick a board size and a picture on the right, then press Start game.",
+      "step1": "Pick a mode and a board size on the right, then press Start game. In free practice you choose the picture too.",
       "step2": "Tap any piece next to the empty square and it slides into place.",
       "step3": "Arrow keys work too. If you get stuck, check the original picture on the right.",
-      "step4": "Finish the picture and your time and move count go on the leaderboard."
+      "step4": "Finish today’s picture and your time and move count go on the leaderboard."
     },
     "replay": {
       "title": "Solution",

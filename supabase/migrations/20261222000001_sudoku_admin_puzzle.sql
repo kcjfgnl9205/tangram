@@ -43,15 +43,19 @@ $$;
 REVOKE ALL ON FUNCTION public.sudoku_admin_puzzle(bigint) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.sudoku_admin_puzzle(bigint) TO authenticated;
 
--- ───────────── 생성 현황에 기록 수를 함께 ─────────────
+-- ───────────── 생성 현황: 기간으로 묻고, 기록 수를 함께 ─────────────
 --
--- 표에서 ● 만 보면 '만들어졌다' 까지만 안다. 아무도 안 푼 날과 서른 명이 푼 날이
--- 같아 보여서, 문제를 하나씩 열어 봐야 알 수 있었다. 칸마다 세는 대신 한 번에 센다.
+-- 두 가지가 모자랐다.
 --
--- 반환 칼럼이 늘어나므로 CREATE OR REPLACE 로는 안 된다 — 먼저 지운다.
+--   1) `sudoku_admin_recent(days)` 는 **오늘부터 거꾸로 N일**만 준다. 지난달이
+--      어땠는지 보려면 날짜를 직접 줄 수 있어야 한다.
+--   2) ● 만 보면 '만들어졌다' 까지만 안다. 아무도 안 푼 날과 서른 명이 푼 날이
+--      같아 보여서 문제를 하나씩 열어 봐야 했다. 칸마다 세는 대신 한 번에 센다.
+--
+-- 쓰는 곳이 어드민 한 군데뿐이라 옛 함수는 남기지 않고 갈아탄다.
 DROP FUNCTION IF EXISTS public.sudoku_admin_recent(integer);
 
-CREATE FUNCTION public.sudoku_admin_recent(p_days integer DEFAULT 14)
+CREATE OR REPLACE FUNCTION public.sudoku_admin_range(p_from date, p_to date)
 RETURNS TABLE (
   level_id    bigint,
   size        smallint,
@@ -67,19 +71,20 @@ SET search_path = public
 AS $$
 BEGIN
   IF NOT public.is_admin(auth.uid()) THEN RAISE EXCEPTION 'forbidden'; END IF;
-  IF p_days IS NULL OR p_days < 1 OR p_days > 90 THEN RAISE EXCEPTION 'invalid_days'; END IF;
+  IF p_from IS NULL OR p_to IS NULL OR p_to < p_from THEN RAISE EXCEPTION 'invalid_range'; END IF;
+  -- 한 번에 한 달치를 본다. 넓게 열어 두면 실수로 전체를 긁는 질의가 된다
+  IF p_to - p_from > 92 THEN RAISE EXCEPTION 'range_too_wide'; END IF;
 
   RETURN QUERY
     SELECT l.id, l.size, l.difficulty, p.puzzle_date, p.id,
            (SELECT count(*)::integer FROM sudoku_rankings r WHERE r.puzzle_id = p.id)
       FROM sudoku_puzzles p
       JOIN sudoku_levels l ON l.id = p.level_id
-     WHERE p.puzzle_date IS NOT NULL
-       AND p.puzzle_date > sudoku_today() - p_days
-     ORDER BY p.puzzle_date DESC, l.size,
+     WHERE p.puzzle_date BETWEEN p_from AND p_to
+     ORDER BY p.puzzle_date, l.size,
               array_position(ARRAY['easy', 'normal', 'hard'], l.difficulty);
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.sudoku_admin_recent(integer) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.sudoku_admin_recent(integer) TO authenticated;
+REVOKE ALL ON FUNCTION public.sudoku_admin_range(date, date) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.sudoku_admin_range(date, date) TO authenticated;

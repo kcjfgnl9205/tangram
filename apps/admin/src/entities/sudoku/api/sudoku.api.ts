@@ -108,8 +108,11 @@ export async function updateGivens(id: number, min: number, max: number): Promis
  * 퍼즐 테이블은 SELECT 정책이 없어 직접 못 읽는다(정답이 같은 행에 있다).
  * 정답을 빼고 요약만 주는 관리자 전용 함수로 본다.
  */
-export async function fetchRecent(days = 14): Promise<{ rows: SudokuRecentRow[]; error?: string }> {
-  const { data, error } = await db.rpc('sudoku_admin_recent', { p_days: days })
+export async function fetchRange(
+  from: string,
+  to: string,
+): Promise<{ rows: SudokuRecentRow[]; error?: string }> {
+  const { data, error } = await db.rpc('sudoku_admin_range', { p_from: from, p_to: to })
   if (error) return { rows: [], error: error.message }
   return { rows: (data ?? []) as SudokuRecentRow[] }
 }

@@ -148,35 +148,66 @@ async function remove(row: SudokuRankingRow) {
           <!-- 랭킹 -->
           <section class="min-w-0 flex-1">
             <h4 class="mb-2 text-sm font-semibold text-gray-700">
-              이 문제의 기록 ({{ rankings.length }})
+              이 문제의 기록
+              <span class="font-normal text-gray-500">{{ rankings.length }}건</span>
             </h4>
             <p v-if="rankings.length === 0" class="py-10 text-center text-sm text-gray-400">
               아직 등록된 기록이 없습니다.
             </p>
-            <table v-else class="w-full border-collapse">
-              <thead>
-                <tr class="border-b border-gray-200 bg-gray-50">
-                  <th scope="col" class="table-header w-12">순위</th>
-                  <th scope="col" class="table-header text-left">닉네임</th>
-                  <th scope="col" class="table-header">시간</th>
-                  <th scope="col" class="table-header w-16">관리</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="(row, i) in rankings" :key="row.id" class="border-b border-gray-200">
-                  <td class="table-cell text-center tabular-nums">{{ i + 1 }}</td>
-                  <td class="table-cell font-medium">{{ row.nickname }}</td>
-                  <td class="table-cell text-center tabular-nums">
-                    {{ formatElapsed(row.elapsed_ms) }}
-                  </td>
-                  <td class="table-cell text-center">
-                    <button type="button" class="btn-danger btn-small" @click="remove(row)">
-                      삭제
-                    </button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+            <!--
+              순위표는 좁고 촘촘한 편이 읽기 쉽다 — 공용 table-cell(px-4 py-3)은
+              이 폭에서 줄 사이가 너무 벌어져 눈이 가로로 흩어진다.
+            -->
+            <div v-else class="overflow-hidden rounded-lg border border-gray-200">
+              <table class="w-full border-collapse text-sm">
+                <thead>
+                  <tr class="bg-gray-50 text-xs text-gray-500">
+                    <th scope="col" class="w-10 px-2 py-2 text-center font-medium">#</th>
+                    <th scope="col" class="px-2 py-2 text-left font-medium">닉네임</th>
+                    <th scope="col" class="w-20 px-2 py-2 text-right font-medium">시간</th>
+                    <th scope="col" class="w-20 px-2 py-2 text-right font-medium">등록</th>
+                    <th scope="col" class="w-12 px-2 py-2"><span class="sr-only">관리</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    v-for="(row, i) in rankings"
+                    :key="row.id"
+                    class="border-t border-gray-100 transition-colors hover:bg-gray-50"
+                  >
+                    <td class="px-2 py-1.5 text-center tabular-nums">
+                      <span
+                        v-if="i < 3"
+                        class="inline-grid h-5 w-5 place-items-center rounded-full text-xs font-bold text-white"
+                        :class="['bg-amber-400', 'bg-gray-400', 'bg-amber-700'][i]"
+                      >
+                        {{ i + 1 }}
+                      </span>
+                      <span v-else class="text-gray-400">{{ i + 1 }}</span>
+                    </td>
+                    <td class="truncate px-2 py-1.5 font-medium text-gray-900">
+                      {{ row.nickname }}
+                    </td>
+                    <td class="px-2 py-1.5 text-right tabular-nums">
+                      {{ formatElapsed(row.elapsed_ms) }}
+                    </td>
+                    <td class="px-2 py-1.5 text-right text-xs text-gray-400 tabular-nums">
+                      {{ row.created_at.slice(5, 10) }}
+                    </td>
+                    <td class="px-2 py-1.5 text-right">
+                      <button
+                        type="button"
+                        class="cursor-pointer text-xs text-gray-400 transition-colors hover:text-red-600"
+                        :aria-label="`${row.nickname} 기록 삭제`"
+                        @click="remove(row)"
+                      >
+                        삭제
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </section>
         </div>
       </div>

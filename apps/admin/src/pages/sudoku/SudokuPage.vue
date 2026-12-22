@@ -241,7 +241,13 @@ async function run() {
           <thead>
             <!-- 난이도로 한 번 묶고, 그 아래에 판 크기를 늘어놓는다 -->
             <tr class="border-b border-gray-200 bg-gray-50">
-              <th scope="col" rowspan="2" class="table-header text-left align-bottom">날짜</th>
+              <th
+                scope="col"
+                rowspan="2"
+                class="border-b border-gray-200 bg-gray-50 px-3 py-2 text-left text-xs font-semibold tracking-wide text-gray-700 uppercase align-bottom"
+              >
+                날짜
+              </th>
               <th
                 v-for="(group, gi) in groups"
                 :key="group.difficulty"
@@ -278,14 +284,16 @@ async function run() {
               class="border-b border-gray-200"
               :class="[d.date === KST_TODAY && 'bg-blue-50', isFuture(d.date) && 'text-gray-400']"
             >
-              <td class="table-cell tabular-nums whitespace-nowrap">
+              <td
+                class="w-px border-b border-gray-200 px-3 py-1.5 text-sm tabular-nums whitespace-nowrap"
+              >
                 <span :class="d.date === KST_TODAY ? 'font-bold text-blue-700' : 'font-medium'">
                   {{ d.date }}
                 </span>
-                <span :class="weekdayClass(d.weekday)">({{ d.weekday }})</span>
+                <span class="text-xs" :class="weekdayClass(d.weekday)">({{ d.weekday }})</span>
                 <span
                   v-if="d.date === KST_TODAY"
-                  class="ml-2 rounded bg-blue-600 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-white"
+                  class="ml-1.5 rounded bg-blue-600 px-1 py-px text-[10px] leading-4 font-bold tracking-wide text-white"
                 >
                   TODAY
                 </span>
@@ -304,7 +312,7 @@ async function run() {
                 <button
                   v-if="cellAt(d.date, level.id)"
                   type="button"
-                  class="h-full w-full cursor-pointer px-3 py-2.5 text-sm transition-colors hover:bg-green-50 focus-visible:bg-green-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500"
+                  class="h-full w-full cursor-pointer px-3 py-1.5 text-sm transition-colors hover:bg-green-50 focus-visible:bg-green-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500"
                   :aria-label="`${d.date} ${level.size}×${level.size} ${DIFFICULTY_LABEL[level.difficulty]} 문제와 기록 ${cellAt(d.date, level.id)?.ranks ?? 0}건 보기`"
                   @click="openPuzzleId = cellAt(d.date, level.id)?.id ?? null"
                 >
@@ -316,10 +324,10 @@ async function run() {
                     {{ cellAt(d.date, level.id)?.ranks }}
                   </span>
                 </button>
-                <span v-else-if="isFuture(d.date)" class="block px-3 py-2.5 text-sm text-gray-300">
+                <span v-else-if="isFuture(d.date)" class="block px-3 py-1.5 text-sm text-gray-300">
                   ·
                 </span>
-                <span v-else class="block px-3 py-2.5 text-sm text-red-400" title="문제가 없습니다">
+                <span v-else class="block px-3 py-1.5 text-sm text-red-400" title="문제가 없습니다">
                   —
                 </span>
               </td>

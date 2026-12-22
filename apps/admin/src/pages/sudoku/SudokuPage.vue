@@ -58,13 +58,8 @@ const days = computed(() =>
 /** 아직 오지 않은 날은 '빠졌다' 가 아니다 — 빨간 — 로 겁주지 않는다 */
 const isFuture = (date: string) => date > KST_TODAY
 
-/**
- * 지난 날짜 접기.
- *
- * 그림 맞추기 달력과 달리 **기본이 '보기' 다.** 여기서 보는 것은 '배치가 돌았나'
- * 이고 그 답은 전부 과거에 있다. 접어 두면 오늘 아래로 점만 남는다.
- */
-const showPast = ref(true)
+/** 지난 날짜 접기 — 평소에는 오늘 이후만 본다 */
+const showPast = ref(false)
 
 const visibleDays = computed(() =>
   showPast.value ? days.value : days.value.filter((d) => d.date >= KST_TODAY),

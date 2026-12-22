@@ -2,7 +2,6 @@
 import { RouteNames } from '@/app/router/router-name'
 import { useI18n } from 'vue-i18n'
 import { Icon } from '@/shared/ui'
-import { SHOP_ENABLED } from '@/shared/config/features'
 
 const { t } = useI18n()
 </script>
@@ -33,14 +32,6 @@ const { t } = useI18n()
             class="hover:text-neutral-900 [&.router-link-active]:text-neutral-900"
           >
             {{ t('footer.faq') }}
-          </router-link>
-          <!-- 구매처는 아직 공개 전이라 플래그가 꺼져 있다. 켜지면 여기 다시 나타난다 -->
-          <router-link
-            v-if="SHOP_ENABLED"
-            :to="{ name: RouteNames.SHOP }"
-            class="hover:text-neutral-900 [&.router-link-active]:text-neutral-900"
-          >
-            {{ t('footer.shop') }}
           </router-link>
           <router-link
             :to="{ name: RouteNames.CONTACT }"

@@ -6,7 +6,6 @@ import { useI18n } from 'vue-i18n'
 import { RouteNames } from '@/app/router/router-name'
 import { Button, ButtonIcon, BrandMark, SelectBox } from '@/shared/ui'
 import { useAuthStore } from '@/entities/user'
-import { SHOP_ENABLED } from '@/shared/config/features'
 import type { Locale } from '@/shared/types'
 import MobileSidebar from './MobileSidebar.vue'
 
@@ -91,13 +90,6 @@ const handleLocaleChange = (value: string | number) => {
           class="text-ink-3 hover:text-ink-2 transition-colors [&.router-link-active]:text-ink [&.router-link-active]:font-bold"
         >
           {{ t('header.nav.sudoku') }}
-        </router-link>
-        <router-link
-          v-if="SHOP_ENABLED"
-          :to="{ name: RouteNames.SHOP }"
-          class="text-ink-3 hover:text-ink-2 transition-colors [&.router-link-active]:text-ink [&.router-link-active]:font-bold"
-        >
-          {{ t('header.nav.shop') }}
         </router-link>
       </nav>
 

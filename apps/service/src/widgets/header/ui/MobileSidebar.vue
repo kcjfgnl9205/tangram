@@ -4,7 +4,6 @@ import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { RouteNames } from '@/app/router/router-name'
 import { ButtonIcon, SelectBox } from '@/shared/ui'
-import { SHOP_ENABLED } from '@/shared/config/features'
 import type { Locale } from '@/shared/types'
 
 const open = defineModel<boolean>('open', { default: false })
@@ -94,13 +93,6 @@ const close = () => (open.value = false)
             class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-neutral-100 transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-neutral-100"
           >
             {{ t('header.nav.sudoku') }}
-          </router-link>
-          <router-link
-            v-if="SHOP_ENABLED"
-            :to="{ name: RouteNames.SHOP }"
-            class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-neutral-100 transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-neutral-100"
-          >
-            {{ t('header.nav.shop') }}
           </router-link>
 
           <router-link

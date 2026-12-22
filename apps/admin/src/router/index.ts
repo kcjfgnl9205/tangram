@@ -7,7 +7,6 @@ import { usersRoute } from '@/pages/user'
 import { tangramsRoute } from '@/pages/tangram'
 import { metadataRoute } from '@/pages/metadata'
 import { contactRoutes } from '@/pages/contact'
-import { shopLinksRoute } from '@/pages/shop'
 import { memoryRoute } from '@/pages/memory'
 import { slidingRoute } from '@/pages/sliding'
 import { sudokuRoute } from '@/pages/sudoku'
@@ -27,7 +26,6 @@ const routes: RouteRecordRaw[] = [
   tangramsRoute,
   metadataRoute,
   ...contactRoutes,
-  shopLinksRoute,
   memoryRoute,
   slidingRoute,
   sudokuRoute,

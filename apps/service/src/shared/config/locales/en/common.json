@@ -7,7 +7,6 @@
     "nav": {
       "puzzles": "Tangram",
       "pentomino": "Pentominoes",
-      "shop": "Where to buy",
       "memory": "Memory Game",
       "sequence": "Sequence",
       "sliding": "Picture Slide",
@@ -22,7 +21,6 @@
       "contact": "Contact us"
     },
     "faq": "FAQ",
-    "shop": "Where to buy",
     "guide": "Game guides"
   }
 }

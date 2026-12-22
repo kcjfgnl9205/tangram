@@ -59,7 +59,6 @@ export type Pentomino = Omit<Database['public']['Tables']['pentominos']['Row'], 
 }
 
 // 구매처
-export type ShopLink = Database['public']['Tables']['shop_links']['Row']
 
 // 카드 뒤집기 게임
 export type MemoryLevel = Database['public']['Tables']['memory_levels']['Row']
@@ -69,4 +68,8 @@ export type MemoryRanking = Database['public']['Tables']['memory_rankings']['Row
 // ⚠ `pnpm gen:types` 전까지는 손으로 적은 타입을 쓴다. 재생성한 뒤에는 아래 한 줄을 지우고
 //    Database['public']['Tables']['sliding_images']['Row'] 형태로 되돌린다
 //    (`shared/lib/supabase/slidingPending.ts` 참고).
-export type { SlidingImage, SlidingLevel, SlidingRanking } from '@/shared/lib/supabase/slidingPending'
+export type {
+  SlidingImage,
+  SlidingLevel,
+  SlidingRanking,
+} from '@/shared/lib/supabase/slidingPending'

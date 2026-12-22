@@ -34,7 +34,7 @@ const toBase64 = (file: File): Promise<string> =>
     reader.readAsDataURL(file)
   })
 
-export async function uploadToR2(file: File, dir = 'shop'): Promise<UploadResult> {
+export async function uploadToR2(file: File, dir: string): Promise<UploadResult> {
   const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
   const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 

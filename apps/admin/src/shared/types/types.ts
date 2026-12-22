@@ -92,13 +92,6 @@ export type PentominoUpdate = Omit<
 > & { pieces?: PentominoPieceCounts }
 
 // =====================================
-// 구매처 (Shop Link)
-// =====================================
-export type ShopLink = Database['public']['Tables']['shop_links']['Row']
-export type ShopLinkInsert = Database['public']['Tables']['shop_links']['Insert']
-export type ShopLinkUpdate = Database['public']['Tables']['shop_links']['Update']
-
-// =====================================
 // 카드 뒤집기 게임 (Memory Game)
 // =====================================
 export type MemoryCardImage = Database['public']['Tables']['memory_card_images']['Row']

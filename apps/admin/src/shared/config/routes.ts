@@ -8,7 +8,6 @@ export enum ROUTE_NAME {
   METADATA = 'metadata',
   CONTACTS = 'contacts',
   CONTACT_DETAIL = 'contacts-detail',
-  SHOP_LINKS = 'shop-links',
   MEMORY = 'memory',
   SLIDING = 'sliding',
   SUDOKU = 'sudoku',

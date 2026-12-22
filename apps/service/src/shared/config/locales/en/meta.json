@@ -42,20 +42,15 @@
       }
     },
     "contact": {
-      "title": "Contact Us | We’ll Get Back to You Quickly",
-      "description": "Have questions or feedback about our Tangram service? Leave us a message on the Contact page, and we’ll respond as soon as possible.",
-      "keywords": "contact us, customer support, inquiry, help, feedback, suggestion, service question"
+      "title": "Contact us | PUZMU",
+      "description": "Send us a question, problem or suggestion about PUZMU. We will reply by email.",
+      "keywords": "contact, inquiry, support, feedback"
     },
     "error": {
       "title": "Error"
     },
     "notFound": {
       "title": "Not Found"
-    },
-    "shop": {
-      "title": "Where to buy a tangram set",
-      "description": "Shops that sell physical tangram sets — wooden, classroom and more.",
-      "keywords": "buy tangram, tangram set, wooden tangram, classroom tangram"
     },
     "memory": {
       "title": "Memory Card Game",
@@ -66,11 +61,6 @@
       "title": "Frequently asked questions | PUZMU",
       "description": "Common questions about using PUZMU — accounts, cost, suitable ages and classroom use.",
       "keywords": "faq, frequently asked questions, sign up, free, age, classroom use"
-    },
-    "contact": {
-      "title": "Contact us | PUZMU",
-      "description": "Send us a question, problem or suggestion about PUZMU. We will reply by email.",
-      "keywords": "contact, inquiry, support, feedback"
     },
     "sequence": {
       "title": "Sequence Memory Game",

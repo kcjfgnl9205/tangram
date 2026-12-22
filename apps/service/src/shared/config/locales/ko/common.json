@@ -7,7 +7,6 @@
     "nav": {
       "puzzles": "칠교놀이",
       "pentomino": "펜토미노",
-      "shop": "칠교 사러 가기",
       "memory": "카드 뒤집기",
       "sequence": "순서 기억",
       "sliding": "그림 맞추기",
@@ -22,7 +21,6 @@
       "contact": "1:1 문의"
     },
     "faq": "자주 묻는 질문",
-    "shop": "칠교 사러 가기",
     "guide": "게임 소개"
   }
 }

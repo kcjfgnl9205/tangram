@@ -68,6 +68,26 @@ const givenCount = computed(
   () => puzzle.value?.givens.split('').filter((c) => c !== '.').length ?? 0,
 )
 
+/**
+ * 등록 시각 — '12-22 19:04'.
+ *
+ * `created_at` 은 UTC 라 그대로 자르면 아홉 시간 어긋난다. 서버가 하루를 가르는
+ * 기준(한국 자정)과 같은 시간대로 맞춰야 '어제 기록' 이 어제로 보인다.
+ */
+const WHEN = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Seoul',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+})
+const formatWhen = (iso: string) => {
+  const part = (type: string) =>
+    WHEN.formatToParts(new Date(iso)).find((p) => p.type === type)?.value ?? ''
+  return `${part('month')}-${part('day')} ${part('hour')}:${part('minute')}`
+}
+
 const formatElapsed = (ms: number) => {
   const total = Math.floor(ms / 1000)
   return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`
@@ -165,7 +185,7 @@ async function remove(row: SudokuRankingRow) {
                     <th scope="col" class="w-10 px-2 py-2 text-center font-medium">#</th>
                     <th scope="col" class="px-2 py-2 text-left font-medium">닉네임</th>
                     <th scope="col" class="w-20 px-2 py-2 text-right font-medium">시간</th>
-                    <th scope="col" class="w-20 px-2 py-2 text-right font-medium">등록</th>
+                    <th scope="col" class="w-28 px-2 py-2 text-right font-medium">등록</th>
                     <th scope="col" class="w-12 px-2 py-2"><span class="sr-only">관리</span></th>
                   </tr>
                 </thead>
@@ -191,8 +211,10 @@ async function remove(row: SudokuRankingRow) {
                     <td class="px-2 py-1.5 text-right tabular-nums">
                       {{ formatElapsed(row.elapsed_ms) }}
                     </td>
-                    <td class="px-2 py-1.5 text-right text-xs text-gray-400 tabular-nums">
-                      {{ row.created_at.slice(5, 10) }}
+                    <td
+                      class="px-2 py-1.5 text-right text-xs whitespace-nowrap text-gray-400 tabular-nums"
+                    >
+                      {{ formatWhen(row.created_at) }}
                     </td>
                     <td class="px-2 py-1.5 text-right">
                       <button

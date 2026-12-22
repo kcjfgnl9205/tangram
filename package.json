@@ -14,7 +14,8 @@
     "build": "turbo run build",
     "type-check": "turbo run type-check",
     "format": "prettier --write \"apps/*/src/**/*.{ts,vue,css,json}\" \"packages/*/src/**/*.{ts,vue,css,json}\"",
-    "gen:types": "supabase gen types typescript --linked --schema public > packages/shared/src/types/supabase.ts"
+    "gen:types": "supabase gen types typescript --linked --schema public > packages/shared/src/types/supabase.ts",
+    "test:e2e": "turbo run test:e2e"
   },
   "devDependencies": {
     "prettier": "3.8.1",

@@ -3,12 +3,10 @@ import { computed, onMounted, ref, watch } from 'vue'
 import {
   DIFFICULTY_LABEL,
   fetchLevels,
-  fetchPool,
   fetchRange,
   generateToday,
   type SudokuDifficulty,
   type SudokuLevel,
-  type SudokuPoolRow,
   type SudokuRecentRow,
 } from '@/entities/sudoku'
 import SudokuPuzzleModal from './SudokuPuzzleModal.vue'
@@ -26,7 +24,6 @@ const DIFFICULTIES: SudokuDifficulty[] = ['easy', 'normal', 'hard']
 
 const levels = ref<SudokuLevel[]>([])
 const recent = ref<SudokuRecentRow[]>([])
-const pool = ref<SudokuPoolRow[]>([])
 const isLoading = ref(false)
 const running = ref(false)
 const error = ref<string | null>(null)
@@ -121,19 +118,15 @@ const weekdayClass = (weekday: string) => {
   return 'text-gray-400'
 }
 
-const poolOf = (levelId: number) => pool.value.find((r) => r.level_id === levelId)?.total ?? 0
-
 async function load() {
   isLoading.value = true
-  const [lv, rc, pl] = await Promise.all([
+  const [lv, rc] = await Promise.all([
     fetchLevels(),
     fetchRange(firstOfMonth.value, lastOfMonth.value),
-    fetchPool(),
   ])
-  error.value = lv.error ?? rc.error ?? pl.error ?? null
+  error.value = lv.error ?? rc.error ?? null
   levels.value = lv.levels
   recent.value = rc.rows
-  pool.value = pl.rows
   isLoading.value = false
 }
 onMounted(load)
@@ -249,7 +242,6 @@ async function run() {
             <!-- 난이도로 한 번 묶고, 그 아래에 판 크기를 늘어놓는다 -->
             <tr class="border-b border-gray-200 bg-gray-50">
               <th scope="col" rowspan="2" class="table-header text-left align-bottom">날짜</th>
-              <th scope="col" rowspan="2" class="table-header w-10 align-bottom">요일</th>
               <th
                 v-for="(group, gi) in groups"
                 :key="group.difficulty"
@@ -290,15 +282,13 @@ async function run() {
                 <span :class="d.date === KST_TODAY ? 'font-bold text-blue-700' : 'font-medium'">
                   {{ d.date }}
                 </span>
+                <span :class="weekdayClass(d.weekday)">({{ d.weekday }})</span>
                 <span
                   v-if="d.date === KST_TODAY"
                   class="ml-2 rounded bg-blue-600 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-white"
                 >
                   TODAY
                 </span>
-              </td>
-              <td class="table-cell text-center text-xs" :class="weekdayClass(d.weekday)">
-                {{ d.weekday }}
               </td>
               <!-- 칸 전체가 과녁이다 — ● 하나는 누르기엔 너무 작다 -->
               <td
@@ -335,30 +325,6 @@ async function run() {
               </td>
             </tr>
           </tbody>
-          <tfoot>
-            <!-- 연습 풀은 날짜와 무관한 누적치라 표 아래에 붙인다 -->
-            <tr class="bg-gray-50">
-              <th
-                scope="row"
-                colspan="2"
-                class="table-cell text-left text-xs font-semibold text-gray-600"
-              >
-                연습 풀 누적
-              </th>
-              <td
-                v-for="(level, ci) in columns"
-                :key="level.id"
-                class="table-cell text-center text-xs text-gray-600 tabular-nums"
-                :class="
-                  ci > 0 && columns[ci - 1]?.difficulty !== level.difficulty
-                    ? 'border-l-2 border-l-gray-300'
-                    : ''
-                "
-              >
-                {{ poolOf(level.id) }}
-              </td>
-            </tr>
-          </tfoot>
         </table>
       </section>
     </div>

@@ -59,6 +59,18 @@ const days = computed(() =>
 const isFuture = (date: string) => date > KST_TODAY
 
 /**
+ * 지난 날짜 접기.
+ *
+ * 그림 맞추기 달력과 달리 **기본이 '보기' 다.** 여기서 보는 것은 '배치가 돌았나'
+ * 이고 그 답은 전부 과거에 있다. 접어 두면 오늘 아래로 점만 남는다.
+ */
+const showPast = ref(true)
+
+const visibleDays = computed(() =>
+  showPast.value ? days.value : days.value.filter((d) => d.date >= KST_TODAY),
+)
+
+/**
  * 머리글을 난이도로 묶고 그 아래 크기를 늘어놓는다.
  * 비어 있는 난이도는 묶음째 빠진다 — 쓰지 않는 칸을 보여 줄 이유가 없다.
  */
@@ -229,12 +241,16 @@ async function run() {
               오늘로
             </button>
           </div>
-          <p class="text-sm text-gray-500">
-            칸을 누르면 문제와 기록을 봅니다. ● 옆 숫자는 등록된 기록 수입니다.
-            <span v-if="missingCells > 0" class="ml-1 font-medium text-red-500">
+          <div class="flex flex-wrap items-center gap-3 text-sm text-gray-500">
+            <label class="flex cursor-pointer items-center gap-1.5">
+              <input v-model="showPast" type="checkbox" class="h-4 w-4" />
+              지난 날짜 보기
+            </label>
+            <span>칸을 누르면 문제와 기록을 봅니다. ● 옆 숫자는 등록된 기록 수입니다.</span>
+            <span v-if="missingCells > 0" class="font-medium text-red-500">
               이 달에 빠진 칸 {{ missingCells }}개
             </span>
-          </p>
+          </div>
         </div>
 
         <table class="w-full border-collapse">
@@ -279,7 +295,7 @@ async function run() {
           </thead>
           <tbody>
             <tr
-              v-for="d in days"
+              v-for="d in visibleDays"
               :key="d.date"
               class="border-b border-gray-200"
               :class="[d.date === KST_TODAY && 'bg-blue-50', isFuture(d.date) && 'text-gray-400']"
@@ -334,6 +350,10 @@ async function run() {
             </tr>
           </tbody>
         </table>
+
+        <p v-if="visibleDays.length === 0" class="py-12 text-center text-sm text-gray-500">
+          이 달에 남은 날짜가 없습니다. '지난 날짜 보기' 를 켜세요.
+        </p>
       </section>
     </div>
 

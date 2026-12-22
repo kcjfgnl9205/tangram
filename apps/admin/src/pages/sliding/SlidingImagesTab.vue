@@ -8,6 +8,7 @@ import {
   toggleImage,
   type PixabayHit,
 } from '@/entities/sliding/api/sliding.api'
+import SlidingImageRankingModal from './SlidingImageRankingModal.vue'
 import SlidingPixabayModal from './SlidingPixabayModal.vue'
 import { slidingImageSrc } from '@/entities/sliding/lib'
 import { uploadToR2 } from '@/shared/lib/r2'
@@ -24,6 +25,9 @@ const picked = ref<File[]>([])
 const previews = ref<string[]>([])
 
 const activeCount = computed(() => images.value.filter((i) => i.is_active).length)
+
+/** 랭킹을 펼쳐 볼 그림 — 목록을 떠나지 않고 그 자리에서 연다 */
+const ranking = ref<SlidingImage | null>(null)
 
 async function load() {
   isLoading.value = true
@@ -254,9 +258,22 @@ async function remove(image: SlidingImage) {
               >
                 {{ image.is_active ? '노출 중' : '숨김' }}
               </button>
-              <button type="button" class="text-xs font-medium text-red-600" @click="remove(image)">
-                삭제
-              </button>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  class="text-xs font-medium text-blue-600"
+                  @click="ranking = image"
+                >
+                  랭킹
+                </button>
+                <button
+                  type="button"
+                  class="text-xs font-medium text-red-600"
+                  @click="remove(image)"
+                >
+                  삭제
+                </button>
+              </div>
             </div>
           </div>
         </li>
@@ -265,4 +282,6 @@ async function remove(image: SlidingImage) {
   </div>
 
   <SlidingPixabayModal v-if="pixabayOpen" @close="pixabayOpen = false" @pick="importFromPixabay" />
+
+  <SlidingImageRankingModal v-if="ranking" :image="ranking" @close="ranking = null" />
 </template>

@@ -51,6 +51,22 @@ export interface SudokuRecentRow {
   puzzle_id: number
 }
 
+/** 관리자가 들여다보는 문제 한 판. 정답까지 들어 있어 관리자 전용 RPC 로만 온다 */
+export interface SudokuPuzzleDetail {
+  puzzleId: number
+  puzzleDate: string | null
+  levelId: number
+  size: number
+  boxRows: number
+  boxCols: number
+  difficulty: SudokuDifficulty
+  symbolSet: 'shape' | 'number'
+  /** size*size 글자. 빈 칸은 '.' */
+  givens: string
+  solution: string
+  createdAt: string
+}
+
 export interface SudokuPoolRow {
   level_id: number
   size: number
@@ -100,6 +116,15 @@ export async function fetchPool(): Promise<{ rows: SudokuPoolRow[]; error?: stri
   const { data, error } = await db.rpc('sudoku_admin_pool')
   if (error) return { rows: [], error: error.message }
   return { rows: (data ?? []) as SudokuPoolRow[] }
+}
+
+/** 문제 한 판 — 퍼즐 테이블은 정책으로 막혀 있어 전용 함수로만 읽는다 */
+export async function fetchPuzzle(
+  puzzleId: number,
+): Promise<{ puzzle: SudokuPuzzleDetail | null; error?: string }> {
+  const { data, error } = await db.rpc('sudoku_admin_puzzle', { p_puzzle_id: puzzleId })
+  if (error) return { puzzle: null, error: error.message }
+  return { puzzle: (data as SudokuPuzzleDetail | null) ?? null }
 }
 
 /** 오늘자를 손으로 만든다 — pg_cron 을 켜지 않았거나 배치가 걸렀을 때 */

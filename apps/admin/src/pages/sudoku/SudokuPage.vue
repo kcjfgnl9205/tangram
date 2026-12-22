@@ -1,57 +1,253 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import SudokuBatchTab from './SudokuBatchTab.vue'
-import SudokuLevelsTab from './SudokuLevelsTab.vue'
-import SudokuRankingsTab from './SudokuRankingsTab.vue'
+import { computed, onMounted, ref } from 'vue'
+import {
+  DIFFICULTY_LABEL,
+  fetchLevels,
+  fetchPool,
+  fetchRecent,
+  generateToday,
+  type SudokuDifficulty,
+  type SudokuLevel,
+  type SudokuPoolRow,
+  type SudokuRecentRow,
+} from '@/entities/sudoku'
+import SudokuPuzzleModal from './SudokuPuzzleModal.vue'
 
-const TABS = [
-  { key: 'batch', label: '문제 생성' },
-  { key: 'levels', label: '단계' },
-  { key: 'rankings', label: '랭킹' },
-] as const
-type TabKey = (typeof TABS)[number]['key']
+/**
+ * 배치가 도는 게임은 스도쿠가 처음이다. **조용히 멈춘 것을 알아차릴 데가 없으면
+ * 안 된다** — 최근 며칠을 표로 깔아 빠진 날이 눈에 띄게 한다.
+ *
+ * 탭을 두지 않는다. 운영 거리는 '오늘 문제가 만들어졌나' 하나뿐이고, 문제와
+ * 기록은 그 날짜 칸을 눌러 본다.
+ */
+const DAYS = 14
 
-// 문제가 제때 만들어졌는지가 이 게임의 유일한 운영 거리라 맨 앞에 둔다
-const active = ref<TabKey>('batch')
+/** 난이도는 쉬움 → 어려움 순으로 묶는다 */
+const DIFFICULTIES: SudokuDifficulty[] = ['easy', 'normal', 'hard']
+
+const levels = ref<SudokuLevel[]>([])
+const recent = ref<SudokuRecentRow[]>([])
+const pool = ref<SudokuPoolRow[]>([])
+const isLoading = ref(false)
+const running = ref(false)
+const error = ref<string | null>(null)
+const notice = ref<string | null>(null)
+/** 펼쳐 볼 문제 — 표의 ● 를 누르면 들어온다 */
+const openPuzzleId = ref<number | null>(null)
+
+/** 'YYYY-MM-DD' — 서버와 같은 KST 기준으로 센다 */
+const kstToday = () =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date())
+
+const days = computed(() => {
+  const out: string[] = []
+  const base = new Date(`${kstToday()}T00:00:00Z`)
+  for (let i = 0; i < DAYS; i += 1) {
+    out.push(new Date(base.getTime() - i * 86_400_000).toISOString().slice(0, 10))
+  }
+  return out
+})
+
+/**
+ * 머리글을 난이도로 묶고 그 아래 크기를 늘어놓는다.
+ * 비어 있는 난이도는 묶음째 빠진다 — 쓰지 않는 칸을 보여 줄 이유가 없다.
+ */
+const groups = computed(() =>
+  DIFFICULTIES.map((difficulty) => ({
+    difficulty,
+    levels: levels.value.filter((l) => l.difficulty === difficulty).sort((a, b) => a.size - b.size),
+  })).filter((g) => g.levels.length > 0),
+)
+
+/** 표에 깔리는 순서대로 펼친 단계 — 본문 칸이 머리글과 어긋나지 않게 한 곳에서 만든다 */
+const columns = computed(() => groups.value.flatMap((g) => g.levels))
+
+/** '날짜|단계' → 그 문제의 id */
+const puzzleAt = computed(() => {
+  const map = new Map<string, number>()
+  recent.value.forEach((row) => map.set(`${row.puzzle_date}|${row.level_id}`, row.puzzle_id))
+  return map
+})
+
+const missingToday = computed(() => {
+  const today = kstToday()
+  return levels.value.filter((l) => l.is_active && !puzzleAt.value.has(`${today}|${l.id}`))
+})
+
+const poolOf = (levelId: number) => pool.value.find((r) => r.level_id === levelId)?.total ?? 0
+
+async function load() {
+  isLoading.value = true
+  const [lv, rc, pl] = await Promise.all([fetchLevels(), fetchRecent(DAYS), fetchPool()])
+  error.value = lv.error ?? rc.error ?? pl.error ?? null
+  levels.value = lv.levels
+  recent.value = rc.rows
+  pool.value = pl.rows
+  isLoading.value = false
+}
+onMounted(load)
+
+async function run() {
+  running.value = true
+  notice.value = null
+  const result = await generateToday()
+  if (result.error) {
+    error.value = result.error
+  } else {
+    notice.value =
+      result.made > 0
+        ? `오늘자 문제 ${result.made}개를 만들었습니다.`
+        : '오늘자 문제가 이미 모두 있습니다.'
+    await load()
+  }
+  running.value = false
+}
 </script>
 
 <template>
   <div class="p-6">
     <h1 class="text-heading-lg text-gray-900">스도쿠 관리</h1>
     <p class="mt-1 text-sm text-gray-500">
-      문제는 사람이 만들지 않고 매일 자동으로 생성됩니다. 생성 현황 · 단계 · 랭킹을 관리합니다.
+      문제는 사람이 만들지 않고 매일 한국시각 자정에 단계마다 하나씩 자동으로 생성됩니다. 빠진 날은
+      아래 표에 <span class="text-red-400">—</span> 로 보입니다.
+      <strong>배치가 걸러도 서비스는 멈추지 않습니다</strong> — 가장 최근 날짜의 문제가 대신
+      나갑니다. 지난 문제는 사라지지 않고 '자유 연습' 풀이 됩니다.
     </p>
 
-    <div class="mt-6 flex gap-1 border-b border-gray-200" role="tablist">
-      <button
-        v-for="tab in TABS"
-        :id="`sudoku-tab-${tab.key}`"
-        :key="tab.key"
-        type="button"
-        role="tab"
-        :aria-selected="active === tab.key"
-        :aria-controls="`sudoku-panel-${tab.key}`"
-        class="px-4 py-2 -mb-px text-sm font-medium border-b-2 transition-colors"
-        :class="
-          active === tab.key
-            ? 'border-blue-600 text-blue-600'
-            : 'border-transparent text-gray-500 hover:text-gray-700'
-        "
-        @click="active = tab.key"
+    <div class="mt-6 space-y-4">
+      <div
+        v-if="error"
+        class="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+        role="alert"
       >
-        {{ tab.label }}
-      </button>
+        {{ error }}
+      </div>
+
+      <div
+        v-if="missingToday.length > 0"
+        class="rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800"
+        role="status"
+      >
+        오늘자 문제가 없는 단계가 있습니다 —
+        {{
+          missingToday
+            .map((l) => `${l.size}×${l.size} ${DIFFICULTY_LABEL[l.difficulty]}`)
+            .join(', ')
+        }}. 자동 생성(pg_cron)이 켜져 있는지 확인하거나, 아래 버튼으로 지금 만드세요.
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:opacity-50"
+          :disabled="running"
+          @click="run"
+        >
+          {{ running ? '만드는 중…' : '오늘자 지금 만들기' }}
+        </button>
+        <p v-if="notice" class="text-sm text-gray-600" role="status">{{ notice }}</p>
+      </div>
+
+      <p v-if="isLoading" class="py-16 text-center text-gray-500">불러오는 중…</p>
+
+      <p v-else-if="columns.length === 0" class="py-16 text-center text-gray-500">
+        단계가 없습니다.
+      </p>
+
+      <section v-else>
+        <h2 class="mb-2 text-sm font-semibold text-gray-700">
+          최근 {{ DAYS }}일 생성 현황
+          <span class="font-normal text-gray-500">— ● 을 누르면 문제와 기록을 봅니다</span>
+        </h2>
+
+        <table class="w-full border-collapse">
+          <thead>
+            <!-- 난이도로 한 번 묶고, 그 아래에 판 크기를 늘어놓는다 -->
+            <tr class="border-b border-gray-200 bg-gray-50">
+              <th scope="col" rowspan="2" class="table-header text-left align-bottom">날짜</th>
+              <th
+                v-for="(group, gi) in groups"
+                :key="group.difficulty"
+                scope="colgroup"
+                :colspan="group.levels.length"
+                class="table-header"
+                :class="gi > 0 ? 'border-l-2 border-l-gray-300' : ''"
+              >
+                {{ DIFFICULTY_LABEL[group.difficulty] }}
+              </th>
+            </tr>
+            <tr class="border-b border-gray-200 bg-gray-50">
+              <template v-for="(group, gi) in groups" :key="group.difficulty">
+                <th
+                  v-for="(level, li) in group.levels"
+                  :key="level.id"
+                  scope="col"
+                  class="table-header font-normal normal-case"
+                  :class="[
+                    gi > 0 && li === 0 ? 'border-l-2 border-l-gray-300' : '',
+                    level.is_active ? '' : 'text-gray-400',
+                  ]"
+                >
+                  {{ level.size }}×{{ level.size }}
+                  <span v-if="!level.is_active" class="block text-[10px]">숨김</span>
+                </th>
+              </template>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="day in days" :key="day" class="border-b border-gray-200">
+              <td class="table-cell font-medium tabular-nums">{{ day }}</td>
+              <td
+                v-for="(level, ci) in columns"
+                :key="level.id"
+                class="table-cell text-center"
+                :class="
+                  ci > 0 && columns[ci - 1]?.difficulty !== level.difficulty
+                    ? 'border-l-2 border-l-gray-300'
+                    : ''
+                "
+              >
+                <button
+                  v-if="puzzleAt.get(`${day}|${level.id}`)"
+                  type="button"
+                  class="cursor-pointer rounded px-2 text-green-600 transition-colors hover:bg-green-50"
+                  :aria-label="`${day} ${level.size}×${level.size} ${DIFFICULTY_LABEL[level.difficulty]} 문제 보기`"
+                  @click="openPuzzleId = puzzleAt.get(`${day}|${level.id}`) ?? null"
+                >
+                  ●
+                </button>
+                <span v-else class="text-red-400" title="문제가 없습니다">—</span>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <!-- 연습 풀은 날짜와 무관한 누적치라 표 아래에 붙인다 -->
+            <tr class="bg-gray-50">
+              <th scope="row" class="table-cell text-left text-xs font-semibold text-gray-600">
+                연습 풀 누적
+              </th>
+              <td
+                v-for="(level, ci) in columns"
+                :key="level.id"
+                class="table-cell text-center text-xs text-gray-600 tabular-nums"
+                :class="
+                  ci > 0 && columns[ci - 1]?.difficulty !== level.difficulty
+                    ? 'border-l-2 border-l-gray-300'
+                    : ''
+                "
+              >
+                {{ poolOf(level.id) }}
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
     </div>
 
-    <div
-      :id="`sudoku-panel-${active}`"
-      role="tabpanel"
-      :aria-labelledby="`sudoku-tab-${active}`"
-      class="pt-6"
-    >
-      <SudokuBatchTab v-if="active === 'batch'" />
-      <SudokuLevelsTab v-else-if="active === 'levels'" />
-      <SudokuRankingsTab v-else />
-    </div>
+    <SudokuPuzzleModal
+      v-if="openPuzzleId !== null"
+      :puzzle-id="openPuzzleId"
+      @close="openPuzzleId = null"
+    />
   </div>
 </template>

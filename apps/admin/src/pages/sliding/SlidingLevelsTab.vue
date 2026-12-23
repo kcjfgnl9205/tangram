@@ -8,6 +8,9 @@ import {
 } from '@/entities/sliding/api/sliding.api'
 import { tilesOf } from '@/entities/sliding/lib'
 import type { SlidingLevel } from '@/shared/types/types'
+import { useConfirm } from '@/shared/modal'
+
+const confirm = useConfirm()
 
 // DB CHECK 와 같은 범위
 const MIN_SIZE = 3
@@ -55,10 +58,13 @@ async function toggle(level: SlidingLevel) {
 }
 
 async function remove(level: SlidingLevel) {
-  if (
-    !confirm(`${level.size}×${level.size} 판을 삭제하시겠습니까?\n이 판의 랭킹도 함께 삭제됩니다.`)
-  )
-    return
+  const ok = await confirm({
+    title: `${level.size}×${level.size} 판을 삭제할까요?`,
+    description: '이 판의 랭킹도 함께 삭제됩니다.',
+    confirmText: '삭제',
+    variant: 'danger',
+  })
+  if (!ok) return
   const result = await deleteLevel(level.id)
   if (result.error) {
     error.value = result.error

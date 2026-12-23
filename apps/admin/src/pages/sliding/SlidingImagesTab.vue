@@ -10,10 +10,15 @@ import {
 } from '@/entities/sliding/api/sliding.api'
 import SlidingImageRankingModal from './SlidingImageRankingModal.vue'
 import SlidingPixabayModal from './SlidingPixabayModal.vue'
+import { useModalStore } from '@/shared/stores'
 import { slidingImageSrc } from '@/entities/sliding/lib'
 import { uploadToR2 } from '@/shared/lib/r2'
 import { MIN_SOURCE, toSquareImages } from '@/shared/lib/squareImage'
 import type { SlidingImage } from '@/shared/types/types'
+import { useConfirm } from '@/shared/modal'
+
+const confirm = useConfirm()
+const modalStore = useModalStore()
 
 const images = ref<SlidingImage[]>([])
 const isLoading = ref(false)
@@ -27,7 +32,7 @@ const previews = ref<string[]>([])
 const activeCount = computed(() => images.value.filter((i) => i.is_active).length)
 
 /** 랭킹을 펼쳐 볼 그림 — 목록을 떠나지 않고 그 자리에서 연다 */
-const ranking = ref<SlidingImage | null>(null)
+const openRanking = (image: SlidingImage) => modalStore.onOpen(SlidingImageRankingModal, { image })
 
 async function load() {
   isLoading.value = true
@@ -97,11 +102,11 @@ async function save() {
 // ───────────── Pixabay 가져오기 ─────────────
 //
 // 받아 온 뒤로는 파일로 올리는 길과 똑같다 — 같은 saveOne 을 탄다.
-const pixabayOpen = ref(false)
+const openPixabay = () => modalStore.onOpen(SlidingPixabayModal, { onPick: importFromPixabay })
 const importing = ref('')
 
 async function importFromPixabay(hits: PixabayHit[]) {
-  pixabayOpen.value = false
+  modalStore.onClose()
   error.value = null
   uploading.value = true
   const failures: string[] = []
@@ -134,7 +139,12 @@ async function toggle(image: SlidingImage) {
 }
 
 async function remove(image: SlidingImage) {
-  if (!confirm('이 그림을 삭제하시겠습니까?')) return
+  const ok = await confirm({
+    title: '이 그림을 삭제할까요?',
+    confirmText: '삭제',
+    variant: 'danger',
+  })
+  if (!ok) return
   const result = await deleteImage(image.id)
   if (result.error) {
     error.value = result.error
@@ -178,7 +188,7 @@ async function remove(image: SlidingImage) {
             type="button"
             class="px-3 py-2 text-sm font-medium text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50"
             :disabled="uploading"
-            @click="pixabayOpen = true"
+            @click="openPixabay()"
           >
             Pixabay 에서 가져오기
           </button>
@@ -262,7 +272,7 @@ async function remove(image: SlidingImage) {
                 <button
                   type="button"
                   class="text-xs font-medium text-blue-600"
-                  @click="ranking = image"
+                  @click="openRanking(image)"
                 >
                   랭킹
                 </button>
@@ -280,8 +290,4 @@ async function remove(image: SlidingImage) {
       </ul>
     </section>
   </div>
-
-  <SlidingPixabayModal v-if="pixabayOpen" @close="pixabayOpen = false" @pick="importFromPixabay" />
-
-  <SlidingImageRankingModal v-if="ranking" :image="ranking" @close="ranking = null" />
 </template>

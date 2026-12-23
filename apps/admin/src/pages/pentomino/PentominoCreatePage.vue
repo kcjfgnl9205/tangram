@@ -201,7 +201,10 @@ async function handleSave() {
 
         <!-- 저장 — 칠교놀이와 같은 항목을 받는다 -->
         <div class="mt-6 space-y-3 border-t border-gray-200 pt-5">
-          <div v-if="error" class="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          <div
+            v-if="error"
+            class="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+          >
             {{ error }}
           </div>
 
@@ -236,7 +239,10 @@ async function handleSave() {
           </div>
 
           <div>
-            <label for="pentominoNewDifficulty" class="mb-1 block text-sm font-medium text-gray-700">
+            <label
+              for="pentominoNewDifficulty"
+              class="mb-1 block text-sm font-medium text-gray-700"
+            >
               난이도
             </label>
             <select

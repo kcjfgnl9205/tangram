@@ -9,6 +9,9 @@ import {
 } from '@/entities/memory/api/memory.api'
 import { pairsOf } from '@/entities/memory/lib'
 import type { MemoryLevel } from '@/shared/types/types'
+import { useConfirm } from '@/shared/modal'
+
+const confirm = useConfirm()
 
 // DB CHECK 와 같은 범위
 const MIN_SIDE = 2
@@ -68,7 +71,13 @@ async function toggle(level: MemoryLevel) {
 
 async function remove(level: MemoryLevel) {
   const label = `${level.row_count}×${level.col_count}`
-  if (!confirm(`${label} 판을 삭제하시겠습니까?\n이 판의 랭킹도 함께 삭제됩니다.`)) return
+  const ok = await confirm({
+    title: `${label} 판을 삭제할까요?`,
+    description: '이 판의 랭킹도 함께 삭제됩니다.',
+    confirmText: '삭제',
+    variant: 'danger',
+  })
+  if (!ok) return
   const result = await deleteLevel(level.id)
   if (result.error) {
     error.value = result.error

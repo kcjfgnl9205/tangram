@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { useAuthStore } from '@/shared/stores/auth.store'
+import { useToastStore } from '@/shared/stores/toast.store'
 import { ROUTE_NAME } from '@/shared/config/routes'
 import { loginRoute } from '@/pages/login'
 import { homeRoute } from '@/pages/home'
@@ -63,7 +64,8 @@ router.beforeEach(async (to, _from) => {
   // 관리자 권한 필요한 페이지
   if (to.meta.requiresAdmin && !authStore.isAdmin) {
     console.warn('Access denied: not an admin')
-    alert('관리자 권한이 필요합니다.')
+    // 스토어는 모듈 싱글턴이라 컴포넌트 밖(라우터 가드)에서도 부를 수 있다
+    useToastStore().add('관리자 권한이 필요합니다.', 'error')
     return { name: ROUTE_NAME.LOGIN }
   }
 

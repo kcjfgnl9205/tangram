@@ -10,6 +10,7 @@ import {
   type SudokuRecentRow,
 } from '@/entities/sudoku'
 import SudokuPuzzleModal from './SudokuPuzzleModal.vue'
+import { useModalStore } from '@/shared/stores'
 
 /**
  * 배치가 도는 게임은 스도쿠가 처음이다. **조용히 멈춘 것을 알아차릴 데가 없으면
@@ -29,7 +30,13 @@ const running = ref(false)
 const error = ref<string | null>(null)
 const notice = ref<string | null>(null)
 /** 펼쳐 볼 문제 — 표의 ● 를 누르면 들어온다 */
-const openPuzzleId = ref<number | null>(null)
+const modalStore = useModalStore()
+
+/** 칸을 누르면 그날 그 단계의 문제와 기록을 모달로 띄운다 */
+function openPuzzle(puzzleId: number | undefined) {
+  if (puzzleId === undefined) return
+  modalStore.onOpen(SudokuPuzzleModal, { puzzleId })
+}
 
 /** 'YYYY-MM-DD' — 서버와 같은 KST 기준으로 센다 */
 const KST_TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date())
@@ -325,7 +332,7 @@ async function run() {
                   type="button"
                   class="h-full w-full cursor-pointer px-3 py-1.5 text-sm transition-colors hover:bg-green-50 focus-visible:bg-green-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500"
                   :aria-label="`${d.date} ${level.size}×${level.size} ${DIFFICULTY_LABEL[level.difficulty]} 문제와 기록 ${cellAt(d.date, level.id)?.ranks ?? 0}건 보기`"
-                  @click="openPuzzleId = cellAt(d.date, level.id)?.id ?? null"
+                  @click="openPuzzle(cellAt(d.date, level.id)?.id)"
                 >
                   <span class="text-green-600">●</span>
                   <span
@@ -351,11 +358,5 @@ async function run() {
         </p>
       </section>
     </div>
-
-    <SudokuPuzzleModal
-      v-if="openPuzzleId !== null"
-      :puzzle-id="openPuzzleId"
-      @close="openPuzzleId = null"
-    />
   </div>
 </template>

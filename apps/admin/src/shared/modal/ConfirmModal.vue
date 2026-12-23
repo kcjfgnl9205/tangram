@@ -25,8 +25,10 @@ const emit = defineEmits<{
 }>()
 
 function handleConfirm() {
-  if (!props.keepOpenOnConfirm) emit('close')
+  // 콜백을 먼저 부른다 — close 가 먼저면 '닫혔다'를 보고 있는 쪽(useConfirm)이
+  // 취소로 오해할 여지가 생긴다
   props.onConfirm?.()
+  if (!props.keepOpenOnConfirm) emit('close')
 }
 </script>
 

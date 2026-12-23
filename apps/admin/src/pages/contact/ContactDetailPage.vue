@@ -8,6 +8,9 @@ import {
   type Contact,
 } from '@/entities/contact/api/contact.api'
 import { CONTACT_STATUS, CONTACT_STATUS_LABEL } from '@/shared/types/types'
+import { useToastStore } from '@/shared/stores'
+
+const toast = useToastStore()
 
 const route = useRoute()
 const router = useRouter()
@@ -55,14 +58,14 @@ const handleStatusUpdate = async () => {
   try {
     const result = await updateContactStatus(contact.value.id, selectedStatus.value)
     if (result.error) {
-      alert(`업데이트 실패: ${result.error}`)
+      toast.add(`업데이트 실패: ${result.error}`, 'error')
     } else {
-      alert('상태가 업데이트되었습니다')
+      toast.add('상태가 업데이트되었습니다', 'success')
       loadContact()
     }
   } catch (err) {
     console.error('handleStatusUpdate error:', err)
-    alert('업데이트 중 오류가 발생했습니다')
+    toast.add('업데이트 중 오류가 발생했습니다', 'error')
   } finally {
     isUpdating.value = false
   }

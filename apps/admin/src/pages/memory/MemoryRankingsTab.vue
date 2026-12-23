@@ -8,6 +8,9 @@ import {
 } from '@/entities/memory/api/memory.api'
 import { formatElapsed } from '@/entities/memory/lib'
 import type { MemoryLevel, MemoryRanking } from '@/shared/types/types'
+import { useConfirm } from '@/shared/modal'
+
+const confirm = useConfirm()
 
 const levels = ref<MemoryLevel[]>([])
 const levelId = ref<number | null>(null)
@@ -34,7 +37,13 @@ onMounted(async () => {
 watch(levelId, loadRankings)
 
 async function remove(row: MemoryRanking) {
-  if (!confirm(`'${row.nickname}' 기록을 삭제하시겠습니까?`)) return
+  const ok = await confirm({
+    title: '기록을 삭제할까요?',
+    description: `'${row.nickname}' 의 기록이 지워집니다.`,
+    confirmText: '삭제',
+    variant: 'danger',
+  })
+  if (!ok) return
   const result = await deleteRanking(row.id)
   if (result.error) {
     error.value = result.error
@@ -45,7 +54,13 @@ async function remove(row: MemoryRanking) {
 
 async function clearAll() {
   if (levelId.value === null) return
-  if (!confirm('이 판 크기의 랭킹을 모두 삭제하시겠습니까? 되돌릴 수 없습니다.')) return
+  const ok = await confirm({
+    title: '랭킹을 모두 삭제할까요?',
+    description: '이 판 크기의 기록이 전부 지워집니다. 되돌릴 수 없습니다.',
+    confirmText: '모두 삭제',
+    variant: 'danger',
+  })
+  if (!ok) return
   const result = await clearRankings(levelId.value)
   if (result.error) {
     error.value = result.error

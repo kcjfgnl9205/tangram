@@ -11,6 +11,9 @@ import {
 import { memoryImageSrc } from '@/entities/memory/lib'
 import { uploadToR2, validateImageFile } from '@/shared/lib/r2'
 import type { MemoryCardImage } from '@/shared/types/types'
+import { useConfirm } from '@/shared/modal'
+
+const confirm = useConfirm()
 
 const images = ref<MemoryCardImage[]>([])
 const backUrl = ref<string | null>(null)
@@ -78,7 +81,13 @@ async function handleBackFile(event: Event) {
 }
 
 async function resetBack() {
-  if (!confirm('뒷면 이미지를 지우고 기본 디자인으로 되돌릴까요?')) return
+  const ok = await confirm({
+    title: '뒷면 이미지를 되돌릴까요?',
+    description: '지금 올린 이미지를 지우고 기본 디자인으로 돌아갑니다.',
+    confirmText: '되돌리기',
+    variant: 'danger',
+  })
+  if (!ok) return
   const result = await updateBackImage(null)
   if (result.error) error.value = result.error
   else backUrl.value = null
@@ -95,7 +104,12 @@ async function toggle(image: MemoryCardImage) {
 }
 
 async function remove(image: MemoryCardImage) {
-  if (!confirm('이 카드 이미지를 삭제하시겠습니까?')) return
+  const ok = await confirm({
+    title: '카드 이미지를 삭제할까요?',
+    confirmText: '삭제',
+    variant: 'danger',
+  })
+  if (!ok) return
   const result = await deleteCardImage(image.id)
   if (result.error) {
     error.value = result.error

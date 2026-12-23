@@ -6,6 +6,12 @@ import { fetchTangrams, deleteTangram } from '@/entities/tangram/api/tangram.api
 import type { Tangram } from '@/shared/types/types'
 import TangramEditModal from './TangramEditModal.vue'
 import { getResourceUrl } from '@/shared/lib/storage'
+import { useConfirm } from '@/shared/modal'
+import { useToastStore } from '@/shared/stores'
+
+const toast = useToastStore()
+
+const confirm = useConfirm()
 
 const tangrams = ref<Tangram[]>([])
 const isLoading = ref(false)
@@ -76,32 +82,38 @@ const handleEditClick = (tangram: Tangram) => {
 }
 
 const handleDeleteClick = async (id: number) => {
-  if (!confirm('이 칠교놀이를 삭제하시겠습니까? R2 스토리지의 파일도 함께 삭제됩니다.')) {
-    return
-  }
+  const ok = await confirm({
+    title: '이 칠교놀이를 삭제할까요?',
+    description: 'R2 스토리지의 파일도 함께 삭제됩니다.',
+    confirmText: '삭제',
+    variant: 'danger',
+  })
+  if (!ok) return
 
   try {
     const result = await deleteTangram(id)
     if (result.error) {
-      alert(`삭제 실패: ${result.error}`)
+      toast.add(`삭제 실패: ${result.error}`, 'error')
     } else {
-      alert('삭제되었습니다')
+      toast.add('삭제되었습니다', 'success')
       loadTangrams()
     }
   } catch (err) {
     console.error('handleDeleteClick error:', err)
-    alert('삭제 중 오류가 발생했습니다')
+    toast.add('삭제 중 오류가 발생했습니다', 'error')
   }
 }
 
 const handleBulkDelete = async () => {
   const ids = [...selectedIds.value]
   if (ids.length === 0) return
-  if (
-    !confirm(`선택한 ${ids.length}개를 삭제하시겠습니까? R2 스토리지의 파일도 함께 삭제됩니다.`)
-  ) {
-    return
-  }
+  const ok = await confirm({
+    title: `선택한 ${ids.length}개를 삭제할까요?`,
+    description: 'R2 스토리지의 파일도 함께 삭제됩니다.',
+    confirmText: '모두 삭제',
+    variant: 'danger',
+  })
+  if (!ok) return
 
   isBulkDeleting.value = true
   let failed = 0
@@ -112,10 +124,11 @@ const handleBulkDelete = async () => {
   }
   isBulkDeleting.value = false
 
-  alert(
+  toast.add(
     failed
       ? `${ids.length - failed}개 삭제, ${failed}개 실패했습니다`
       : `${ids.length}개 삭제되었습니다`,
+    failed ? 'warning' : 'success',
   )
   loadTangrams()
 }

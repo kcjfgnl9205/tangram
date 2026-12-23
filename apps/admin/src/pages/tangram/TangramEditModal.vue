@@ -3,6 +3,9 @@ import { ref, computed } from 'vue'
 import { useModalStore } from '@/shared/stores/modal.store'
 import { updateTangram } from '@/entities/tangram/api/tangram.api'
 import type { Tangram } from '@/shared/types/types'
+import { useToastStore } from '@/shared/stores'
+
+const toast = useToastStore()
 
 interface Props {
   tangram: Tangram
@@ -50,7 +53,7 @@ const handleSave = async () => {
     if (result.error) {
       error.value = result.error
     } else {
-      alert('저장되었습니다')
+      toast.add('저장되었습니다', 'success')
       props.onSuccess?.()
     }
   } catch (err) {
@@ -120,8 +123,8 @@ const handleClose = () => {
             aria-describedby="tangramKeyHint"
           />
           <p id="tangramKeyHint" class="mt-1 text-caption text-gray-500">
-            메타데이터 메뉴에 등록한 번역 key. 추천 도안은 필수, 모두의 도안은 비워 두면 작성자 제목이
-            그대로 보입니다.
+            메타데이터 메뉴에 등록한 번역 key. 추천 도안은 필수, 모두의 도안은 비워 두면 작성자
+            제목이 그대로 보입니다.
           </p>
         </div>
 

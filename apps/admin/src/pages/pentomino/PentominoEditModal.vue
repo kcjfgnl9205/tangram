@@ -3,6 +3,9 @@ import { ref, computed } from 'vue'
 import { useModalStore } from '@/shared/stores/modal.store'
 import { updatePentomino } from '@/entities/pentomino/api/pentomino.api'
 import type { Pentomino } from '@/shared/types/types'
+import { useToastStore } from '@/shared/stores'
+
+const toast = useToastStore()
 
 interface Props {
   pentomino: Pentomino
@@ -49,7 +52,7 @@ const handleSave = async () => {
     if (result.error) {
       error.value = result.error
     } else {
-      alert('저장되었습니다')
+      toast.add('저장되었습니다', 'success')
       props.onSuccess?.()
     }
   } catch (err) {

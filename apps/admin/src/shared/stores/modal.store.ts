@@ -38,10 +38,11 @@ export const useModalStore = defineStore('v2_modal', () => {
     options: ModalOptions = {},
   ) {
     const alreadyOpen = modals.value.some((m) => m.component === component && m.visible)
-    if (alreadyOpen) return
+    if (alreadyOpen) return null
 
+    const id = _nextId++
     modals.value.push({
-      id: _nextId++,
+      id,
       component: markRaw(component),
       props,
       options: {
@@ -52,6 +53,8 @@ export const useModalStore = defineStore('v2_modal', () => {
       visible: true,
     })
     portalVisible.value = true
+    // 호출부가 이 창을 다시 찾을 수 있게 id 를 돌려준다 (useConfirm 이 쓴다)
+    return id
   }
 
   // 백드롭 클릭 등 - 가장 위 visible 모달 닫기

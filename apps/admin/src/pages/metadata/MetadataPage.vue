@@ -7,6 +7,12 @@ import {
   deleteMetadata,
 } from '@/entities/metadata/api/metadata.api'
 import type { TranslationMeta } from '@/shared/types/types'
+import { useConfirm } from '@/shared/modal'
+import { useToastStore } from '@/shared/stores'
+
+const toast = useToastStore()
+
+const confirm = useConfirm()
 
 const metadata = ref<TranslationMeta[]>([])
 const isLoading = ref(false)
@@ -40,7 +46,7 @@ async function loadMetadata() {
 
 const handleAddNew = async () => {
   if (!newKey.value.trim() || !newKo.value.trim()) {
-    alert('key와 ko(한국어)는 필수입니다')
+    toast.add('key 와 ko(한국어)는 필수입니다', 'warning')
     return
   }
 
@@ -54,9 +60,9 @@ const handleAddNew = async () => {
     })
 
     if (result.error) {
-      alert(`추가 실패: ${result.error}`)
+      toast.add(`추가 실패: ${result.error}`, 'error')
     } else {
-      alert('추가되었습니다')
+      toast.add('추가되었습니다', 'success')
       newKey.value = ''
       newKo.value = ''
       newEn.value = ''
@@ -66,7 +72,7 @@ const handleAddNew = async () => {
     }
   } catch (err) {
     console.error('handleAddNew error:', err)
-    alert('추가 중 오류가 발생했습니다')
+    toast.add('추가 중 오류가 발생했습니다', 'error')
   } finally {
     isAddingLoading.value = false
   }
@@ -79,31 +85,34 @@ const handleUpdate = async (item: TranslationMeta, field: 'ko' | 'en' | 'ja', ne
     })
 
     if (result.error) {
-      alert(`업데이트 실패: ${result.error}`)
+      toast.add(`업데이트 실패: ${result.error}`, 'error')
       loadMetadata()
     }
   } catch (err) {
     console.error('handleUpdate error:', err)
-    alert('업데이트 중 오류가 발생했습니다')
+    toast.add('업데이트 중 오류가 발생했습니다', 'error')
   }
 }
 
 const handleDelete = async (id: number) => {
-  if (!confirm('이 항목을 삭제하시겠습니까?')) {
-    return
-  }
+  const ok = await confirm({
+    title: '이 항목을 삭제할까요?',
+    confirmText: '삭제',
+    variant: 'danger',
+  })
+  if (!ok) return
 
   try {
     const result = await deleteMetadata(id)
     if (result.error) {
-      alert(`삭제 실패: ${result.error}`)
+      toast.add(`삭제 실패: ${result.error}`, 'error')
     } else {
-      alert('삭제되었습니다')
+      toast.add('삭제되었습니다', 'success')
       loadMetadata()
     }
   } catch (err) {
     console.error('handleDelete error:', err)
-    alert('삭제 중 오류가 발생했습니다')
+    toast.add('삭제 중 오류가 발생했습니다', 'error')
   }
 }
 

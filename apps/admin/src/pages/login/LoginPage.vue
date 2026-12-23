@@ -3,6 +3,9 @@ import { ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from '@/shared/stores/auth.store'
 import { ROUTE_NAME } from '@/shared/config/routes'
+import { useToastStore } from '@/shared/stores'
+
+const toast = useToastStore()
 
 const router = useRouter()
 const route = useRoute()
@@ -14,7 +17,7 @@ const loading = ref(false)
 
 async function handleSubmit() {
   if (!email.value || !password.value) {
-    alert('이메일과 비밀번호를 입력해주세요.')
+    toast.add('이메일과 비밀번호를 입력해 주세요.', 'warning')
     return
   }
 
@@ -24,7 +27,7 @@ async function handleSubmit() {
 
     // is_admin 확인
     if (!authStore.isAdmin) {
-      alert('관리자 권한이 없습니다.')
+      toast.add('관리자 권한이 없습니다.', 'error')
       await authStore.logout()
       return
     }

@@ -15,7 +15,7 @@ defineProps<Props>()
 <template>
   <!-- 카드 전체가 눌리도록 링크의 ::after 를 카드 크기로 늘린다 -->
   <article
-    class="relative flex flex-col overflow-hidden rounded-panel border border-line bg-surface transition-[border-color,box-shadow] duration-200 hover:border-line-strong hover:shadow-[0_18px_40px_-22px_rgba(22,24,29,0.25)]"
+    class="group relative flex flex-col overflow-hidden rounded-panel border border-line bg-surface transition-[border-color,box-shadow] duration-200 hover:border-line-strong hover:shadow-[0_18px_40px_-22px_rgba(22,24,29,0.25)]"
   >
     <div class="grid place-items-center p-6" :class="artClass" aria-hidden="true">
       <slot name="art" />

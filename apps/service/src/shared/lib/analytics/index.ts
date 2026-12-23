@@ -66,3 +66,5 @@ export const trackEvent = <N extends AnalyticsEventName>(name: N, params: Analyt
     console.warn('[analytics] push 실패:', e)
   }
 }
+
+export * from './utm'

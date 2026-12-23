@@ -14,7 +14,13 @@
     "close": "Close",
     "sound": "Sound",
     "theme": "Theme",
-    "copyLink": "Copy link"
+    "copyLink": "Copy link",
+    "shareQr": "QR code",
+    "qr": {
+      "title": "Share by QR code",
+      "hint": "Scan it with a phone camera to open this screen.",
+      "alt": "QR code linking to this screen"
+    }
   },
   "home": {
     "badge": "No sign-up needed",

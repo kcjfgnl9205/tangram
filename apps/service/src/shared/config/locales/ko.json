@@ -14,7 +14,13 @@
     "close": "닫기",
     "sound": "소리",
     "theme": "테마",
-    "copyLink": "링크 복사"
+    "copyLink": "링크 복사",
+    "shareQr": "QR 코드",
+    "qr": {
+      "title": "QR 코드로 공유",
+      "hint": "휴대폰 카메라로 찍으면 이 화면이 그대로 열려요.",
+      "alt": "이 화면으로 가는 QR 코드"
+    }
   },
   "home": {
     "badge": "가입 없이 바로 이용",

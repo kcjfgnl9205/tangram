@@ -22,6 +22,8 @@
      사용 예: bg-surface-sub, text-ink-3, border-line */
   --color-surface: #ffffff;
   --color-surface-sub: #fafbfc;
+  /* surface-sub 보다 한 단 진한 채움 — 비활성 입력, 눌린 메뉴, 은은한 구획 */
+  --color-surface-muted: #f1f3f5;
   --color-ink: #16181d;
   --color-ink-2: #4b5159;
   --color-ink-3: #868d96;

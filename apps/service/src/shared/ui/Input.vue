@@ -30,8 +30,8 @@ const inputClass = computed(() => {
   return [
     'px-4 py-2 rounded-md outline-none border transition-colors duration-200',
     props.disabled
-      ? 'bg-gray-100 text-gray-500 border-gray-200 cursor-not-allowed'
-      : 'bg-white border-gray-300 focus:border-primary',
+      ? 'bg-surface-muted text-ink-3 border-line cursor-not-allowed'
+      : 'bg-white border-line-strong focus:border-primary',
   ].join(' ')
 })
 </script>
@@ -42,7 +42,7 @@ const inputClass = computed(() => {
     <div v-if="label" class="flex items-center gap-1">
       <Icon v-if="icon" :icon="icon" class="w-4 h-4" />
       <Label>{{ label }}</Label>
-      <span v-if="required" class="text-red-500 text-sm">*</span>
+      <span v-if="required" class="text-danger text-sm">*</span>
     </div>
 
     <input

@@ -130,9 +130,9 @@ onBeforeUnmount(() => window.removeEventListener('resize', handleResize))
       class="w-full py-[0.6875rem] h-[2.5rem] px-3 border rounded-lg transition-all flex justify-between items-center text-body-sm"
       :class="[
         props.disabled
-          ? 'bg-neutral-100 text-[#aaa] cursor-not-allowed border-neutral-300'
-          : 'bg-white text-neutral-800 cursor-pointer',
-        isOpen ? 'border-primary' : 'border-neutral-300 hover:border-neutral-500',
+          ? 'bg-surface-muted text-ink-3 cursor-not-allowed border-line-strong'
+          : 'bg-white text-ink cursor-pointer',
+        isOpen ? 'border-primary' : 'border-line-strong hover:border-ink-3',
       ]"
       @click="openDropdown"
     >
@@ -151,7 +151,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', handleResize))
       <transition enter-active-class="animate-fade-in" leave-active-class="animate-fade-out">
         <ul
           v-if="isOpen"
-          class="select-dropdown-teleport absolute z-[9999] bg-white border border-neutral-900 rounded-[0.625rem] shadow-dropdown overflow-auto p-2 mt-1"
+          class="select-dropdown-teleport absolute z-[9999] bg-white border border-ink rounded-[0.625rem] shadow-dropdown overflow-auto p-2 mt-1"
           :class="{ 'origin-bottom': openUpward, 'origin-top': !openUpward }"
           :style="{
             top: openUpward ? 'auto' : dropdownPos.top + 'px',
@@ -166,15 +166,11 @@ onBeforeUnmount(() => window.removeEventListener('resize', handleResize))
           <li
             v-for="option in props.options"
             :key="option.value"
-            class="flex justify-between p-2 cursor-pointer text-neutral-500 text-sm hover:bg-neutral-100 rounded-md"
+            class="flex justify-between p-2 cursor-pointer text-ink-3 text-sm hover:bg-surface-muted rounded-md"
             @click="handleSelect(option)"
           >
             <span>{{ option.label }}</span>
-            <Icon
-              v-if="modelValue === option.value"
-              icon="check-icon"
-              class="w-6 h-6 text-blue-500"
-            >
+            <Icon v-if="modelValue === option.value" icon="check-icon" class="w-6 h-6 text-primary">
               {{ option.label }}
             </Icon>
           </li>
@@ -182,6 +178,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', handleResize))
       </transition>
     </Teleport>
 
-    <p v-if="props.error" class="text-sm text-red-500">{{ props.error }}</p>
+    <p v-if="props.error" class="text-sm text-danger">{{ props.error }}</p>
   </div>
 </template>

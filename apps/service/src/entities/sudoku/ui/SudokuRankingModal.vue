@@ -45,7 +45,8 @@ onMounted(async () => {
       @close="emit('close')"
     >
       <span class="text-body-sm text-ink-3 tabular-nums">
-        {{ size }} × {{ size }} · {{ t(`sudoku.difficulty.${difficulty}`) }}<template v-if="puzzleDate"> · {{ puzzleDate }}</template>
+        {{ size }} × {{ size }} · {{ t(`sudoku.difficulty.${difficulty}`)
+        }}<template v-if="puzzleDate"> · {{ puzzleDate }}</template>
       </span>
     </ModalHeader>
 

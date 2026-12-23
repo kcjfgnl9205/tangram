@@ -153,7 +153,7 @@ const handleSave = async () => {
               </span>
               <button
                 type="button"
-                class="absolute -top-1.5 -right-1.5 grid h-5 w-5 cursor-pointer place-items-center rounded-full bg-ink text-xs leading-none font-bold text-white transition-colors hover:bg-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                class="absolute -top-1.5 -right-1.5 grid h-5 w-5 cursor-pointer place-items-center rounded-full bg-ink text-xs leading-none font-bold text-white transition-colors hover:bg-danger-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 :aria-label="t('pentomino.detail.putBack', { name: piece })"
                 @click="editor.removeLast(piece)"
               >

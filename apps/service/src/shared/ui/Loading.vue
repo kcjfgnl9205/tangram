@@ -17,7 +17,7 @@ const sizeClasses: Record<LoadingSize, string> = {
 <template>
   <div class="flex items-center justify-center">
     <div
-      class="rounded-full border-gray-300 animate-spin border-t-[#5DB7FC]"
+      class="rounded-full border-line-strong animate-spin border-t-[#5DB7FC]"
       :class="sizeClasses[size]"
       role="status"
       aria-label="불러오는 중"

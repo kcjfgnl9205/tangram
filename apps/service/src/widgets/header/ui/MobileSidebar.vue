@@ -51,7 +51,7 @@ const close = () => (open.value = false)
         aria-label="메뉴"
       >
         <!-- 드로어 헤더 -->
-        <div class="flex items-center justify-between px-5 h-14 border-b border-neutral-200">
+        <div class="flex items-center justify-between px-5 h-14 border-b border-line">
           <span class="text-body-md font-bold">PUZMU</span>
           <ButtonIcon icon="close-icon" size="md" aria-label="닫기" @click="close" />
         </div>
@@ -60,51 +60,51 @@ const close = () => (open.value = false)
         <nav class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
           <router-link
             :to="{ name: RouteNames.TANGRAM_LIST }"
-            class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-neutral-100 transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-neutral-100"
+            class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
           >
             {{ t('header.nav.puzzles') }}
           </router-link>
           <router-link
             :to="{ name: RouteNames.PENTOMINO_LIST }"
-            class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-neutral-100 transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-neutral-100"
+            class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
           >
             {{ t('header.nav.pentomino') }}
           </router-link>
           <router-link
             :to="{ name: RouteNames.MEMORY }"
-            class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-neutral-100 transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-neutral-100"
+            class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
           >
             {{ t('header.nav.memory') }}
           </router-link>
           <router-link
             :to="{ name: RouteNames.SEQUENCE }"
-            class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-neutral-100 transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-neutral-100"
+            class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
           >
             {{ t('header.nav.sequence') }}
           </router-link>
           <router-link
             :to="{ name: RouteNames.SLIDING }"
-            class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-neutral-100 transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-neutral-100"
+            class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
           >
             {{ t('header.nav.sliding') }}
           </router-link>
           <router-link
             :to="{ name: RouteNames.SUDOKU }"
-            class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-neutral-100 transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-neutral-100"
+            class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
           >
             {{ t('header.nav.sudoku') }}
           </router-link>
 
           <router-link
             :to="{ name: RouteNames.CONTACT }"
-            class="mt-auto w-full text-left text-body-md font-medium px-3 py-3 rounded-lg cursor-pointer hover:bg-neutral-100 transition-colors [&.router-link-active]:font-bold [&.router-link-active]:bg-neutral-100"
+            class="mt-auto w-full text-left text-body-md font-medium px-3 py-3 rounded-lg cursor-pointer hover:bg-surface-muted transition-colors [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
           >
             {{ t('footer.creator.contact') }}
           </router-link>
         </nav>
 
         <!-- 하단: 다국어 + 문의 + (옵션) 로그아웃 -->
-        <div class="border-t border-neutral-200 px-3 py-4 space-y-3">
+        <div class="border-t border-line px-3 py-4 space-y-3">
           <div class="px-3">
             <SelectBox
               :model-value="locale"

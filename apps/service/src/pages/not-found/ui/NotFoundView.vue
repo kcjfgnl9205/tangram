@@ -12,15 +12,13 @@ const handleClick = () => {
 </script>
 
 <template>
-  <div class="grid min-h-full place-items-center bg-white-900 px-6 py-24 sm:py-32 lg:px-8 flex-1">
+  <div class="grid min-h-full place-items-center px-6 py-24 sm:py-32 lg:px-8 flex-1">
     <div class="text-center">
-      <p class="text-body-md font-semibold text-indigo-400">404</p>
-      <h1
-        class="mt-4 text-display-lg tracking-tight text-balance text-indigo-500 sm:text-display-xl"
-      >
+      <p class="text-body-md font-semibold text-primary">404</p>
+      <h1 class="mt-4 text-display-lg tracking-tight text-balance text-primary sm:text-display-xl">
         {{ t('notFound.title') }}
       </h1>
-      <p class="mt-6 text-body-lg font-medium text-pretty text-gray-400 sm:text-heading-sm">
+      <p class="mt-6 text-body-lg font-medium text-pretty text-ink-3 sm:text-heading-sm">
         {{ t('notFound.subTitle') }}
       </p>
       <div class="mt-10 flex items-center justify-center gap-x-6">

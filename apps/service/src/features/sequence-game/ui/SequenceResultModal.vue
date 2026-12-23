@@ -107,7 +107,7 @@ const handleRetry = () => {
             v-model="nickname"
             type="text"
             :maxlength="NICKNAME_MAX"
-            class="h-10 w-full rounded-lg border border-line-strong bg-white px-3 text-body-md text-ink outline-none transition-colors focus:border-primary disabled:bg-gray-100 disabled:text-gray-500"
+            class="h-10 w-full rounded-lg border border-line-strong bg-white px-3 text-body-md text-ink outline-none transition-colors focus:border-primary disabled:bg-surface-muted disabled:text-ink-3"
             :disabled="submitting"
             :aria-invalid="error ? 'true' : undefined"
             :aria-describedby="error ? 'sequence-nickname-error' : undefined"

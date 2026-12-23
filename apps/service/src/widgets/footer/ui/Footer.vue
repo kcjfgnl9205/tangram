@@ -16,33 +16,33 @@ const { t } = useI18n()
             <Icon icon="logo-icon" class="w-6 h-6" />
             <span class="text-body-lg font-semibold">Puzmu</span>
           </div>
-          <p class="text-neutral-500 text-body-sm">{{ t('footer.description') }}</p>
+          <p class="text-ink-3 text-body-sm">{{ t('footer.description') }}</p>
         </div>
 
         <!-- 링크 — 게임으로 가는 길은 헤더가 맡고, 푸터는 읽을거리와 문의만 둔다 -->
-        <nav class="flex items-center gap-6 flex-wrap text-body-sm text-neutral-500">
+        <nav class="flex items-center gap-6 flex-wrap text-body-sm text-ink-3">
           <router-link
             :to="{ name: RouteNames.GUIDE }"
-            class="hover:text-neutral-900 [&.router-link-active]:text-neutral-900"
+            class="hover:text-ink [&.router-link-active]:text-ink"
           >
             {{ t('footer.guide') }}
           </router-link>
           <router-link
             :to="{ name: RouteNames.FAQ }"
-            class="hover:text-neutral-900 [&.router-link-active]:text-neutral-900"
+            class="hover:text-ink [&.router-link-active]:text-ink"
           >
             {{ t('footer.faq') }}
           </router-link>
           <router-link
             :to="{ name: RouteNames.CONTACT }"
-            class="hover:text-neutral-900 [&.router-link-active]:text-neutral-900"
+            class="hover:text-ink [&.router-link-active]:text-ink"
           >
             {{ t('footer.creator.contact') }}
           </router-link>
         </nav>
       </div>
 
-      <div class="pt-6 text-center text-body-sm text-neutral-500">
+      <div class="pt-6 text-center text-body-sm text-ink-3">
         &copy; 2025 Puzmu. All rights reserved.
       </div>
     </div>

@@ -43,19 +43,19 @@ const handleConfirm = () => {
   >
     <!-- 본문 -->
     <div class="px-6 pt-8 pb-6 text-center">
-      <h2 id="solved-title" class="text-heading-md text-neutral-800 mb-6">
+      <h2 id="solved-title" class="text-heading-md text-ink mb-6">
         {{ t('tangram.detail.solved.title') }}
       </h2>
 
       <div class="grid grid-cols-2 gap-3">
-        <div class="rounded-xl bg-neutral-100 py-4">
-          <p class="text-caption text-neutral-500 mb-1">
+        <div class="rounded-xl bg-surface-muted py-4">
+          <p class="text-caption text-ink-3 mb-1">
             {{ t('tangram.detail.solved.duration') }}
           </p>
-          <p class="text-heading-sm text-neutral-800 tabular-nums">{{ durationLabel }}</p>
+          <p class="text-heading-sm text-ink tabular-nums">{{ durationLabel }}</p>
         </div>
-        <div class="rounded-xl bg-neutral-100 py-4">
-          <p class="text-caption text-neutral-500 mb-1">{{ t('tangram.detail.accuracy') }}</p>
+        <div class="rounded-xl bg-surface-muted py-4">
+          <p class="text-caption text-ink-3 mb-1">{{ t('tangram.detail.accuracy') }}</p>
           <p class="text-heading-sm text-emerald-600 tabular-nums">{{ finalScore }}%</p>
         </div>
       </div>

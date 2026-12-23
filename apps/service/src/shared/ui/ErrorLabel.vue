@@ -3,5 +3,5 @@ defineProps<{ error?: string }>()
 </script>
 
 <template>
-  <p v-if="error" class="text-sm text-red-700 ml-2">{{ error }}</p>
+  <p v-if="error" class="text-sm text-danger ml-2">{{ error }}</p>
 </template>

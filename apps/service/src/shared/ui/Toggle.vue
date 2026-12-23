@@ -20,7 +20,7 @@ const toggle = () => {
     :disabled="disabled"
     class="relative w-11 h-6 rounded-full border-none cursor-pointer p-1 transition-colors duration-300"
     :class="[
-      modelValue ? 'bg-primary' : 'bg-neutral-300',
+      modelValue ? 'bg-primary' : 'bg-line-strong',
       disabled ? 'opacity-50 cursor-not-allowed' : '',
     ]"
     @click="toggle"

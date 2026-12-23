@@ -263,7 +263,7 @@ const handleSubmit = async () => {
     :aria-label="t('tangram.playground.save.title')"
   >
     <!-- 헤더 -->
-    <div class="flex items-center justify-between px-5 h-14 border-b border-neutral-200">
+    <div class="flex items-center justify-between px-5 h-14 border-b border-line">
       <h2 class="text-heading-sm">{{ t('tangram.playground.save.title') }}</h2>
       <ButtonIcon
         icon="close-icon"
@@ -275,7 +275,7 @@ const handleSubmit = async () => {
 
     <!-- 본문 -->
     <form class="flex-1 overflow-y-auto px-6 py-6 space-y-5" @submit.prevent="handleSubmit">
-      <p class="text-body-sm text-neutral-500">
+      <p class="text-body-sm text-ink-3">
         {{ t('tangram.playground.save.description') }}
       </p>
 

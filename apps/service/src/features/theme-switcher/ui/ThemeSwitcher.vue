@@ -12,7 +12,7 @@ const onChange = (e: Event) => {
 <template>
   <select
     :value="themeStore.themeId"
-    class="px-2 py-1 text-sm rounded-md border border-neutral-300 bg-white focus:outline-none focus:ring-1 focus:ring-blue-300"
+    class="px-2 py-1 text-sm rounded-md border border-line-strong bg-white focus:outline-none focus:ring-1 focus:ring-primary"
     @change="onChange"
   >
     <option v-for="t in THEMES" :key="t.id" :value="t.id">{{ t.label }}</option>

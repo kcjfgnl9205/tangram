@@ -76,7 +76,7 @@ const downloadCount = computed(() => (item.download_count ?? 0).toLocaleString()
     <span
       v-if="selectable"
       class="absolute z-[2] top-2 left-2 flex h-6 w-6 items-center justify-center rounded-md border-2 bg-white/90"
-      :class="selected ? 'border-primary bg-primary text-white' : 'border-neutral-400'"
+      :class="selected ? 'border-primary bg-primary text-white' : 'border-line-strong'"
       aria-hidden="true"
     >
       <Icon v-if="selected" icon="check-icon" class="h-4 w-4" />

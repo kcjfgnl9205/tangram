@@ -14,7 +14,7 @@ const { t } = useI18n()
 // 1~3위는 배지 색으로 구분한다
 const BADGE = [
   'bg-amber-400 text-white font-semibold',
-  'bg-neutral-300 text-white font-semibold',
+  'bg-line-strong text-white font-semibold',
   'bg-orange-300 text-white font-semibold',
 ]
 </script>

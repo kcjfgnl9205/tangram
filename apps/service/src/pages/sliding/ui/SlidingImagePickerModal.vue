@@ -46,7 +46,9 @@ function pick(id: number) {
           type="button"
           class="block w-full cursor-pointer overflow-hidden rounded-xl border-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           :class="
-            image.id === selectedId ? 'border-primary' : 'border-transparent hover:border-line-strong'
+            image.id === selectedId
+              ? 'border-primary'
+              : 'border-transparent hover:border-line-strong'
           "
           :aria-pressed="image.id === selectedId"
           :aria-label="labelOf(image)"

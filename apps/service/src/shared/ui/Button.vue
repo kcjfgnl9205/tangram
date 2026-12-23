@@ -51,10 +51,10 @@ const variantClasses = computed(() => {
     case 'btn-red':
       return 'text-white bg-danger hover:bg-danger-hover'
     case 'btn-black':
-      return 'text-neutral-50 bg-neutral-900 hover:bg-neutral-600'
+      return 'text-surface bg-ink hover:bg-ink-2'
     case 'btn-default':
     default:
-      return 'text-gray-700 bg-gray-100 hover:bg-gray-200'
+      return 'text-ink-2 bg-surface-muted hover:bg-line'
   }
 })
 </script>
@@ -62,7 +62,7 @@ const variantClasses = computed(() => {
 <template>
   <button
     :type="props.type"
-    class="disabled:bg-neutral-500 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center gap-2 leading-none"
+    class="disabled:bg-ink-3 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center gap-2 leading-none"
     :class="[
       'transition-colors rounded-xl',
       props.block ? 'w-full' : 'w-fit',

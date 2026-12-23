@@ -45,7 +45,7 @@ const sizeClasses: Record<ButtonSize, string> = {
 
 const buttonClass = computed(() => [
   'inline-flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none disabled:cursor-not-allowed',
-  'bg-white text-[#333333] hover:bg-[#BDBDBD] disabled:text-[#CCCCCC] disabled:bg-transparent',
+  'bg-white text-ink-2 hover:bg-line disabled:text-line-strong disabled:bg-transparent',
   sizeClasses[props.size],
 ])
 

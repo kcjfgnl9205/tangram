@@ -90,7 +90,9 @@ const openRanking = () =>
             :value="level.id"
           >
             {{ t(`sequence.level.${level.id}`) }}
-            <span class="ml-1 opacity-70">({{ t('sequence.level.buttons', { n: level.buttons }) }})</span>
+            <span class="ml-1 opacity-70"
+              >({{ t('sequence.level.buttons', { n: level.buttons }) }})</span
+            >
           </Radio>
         </div>
       </PanelSection>

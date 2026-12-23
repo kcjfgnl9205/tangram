@@ -43,7 +43,7 @@ onBeforeUnmount(() => {
     <!-- 안내문: 캔버스 측정 완료 후 동일 너비로 맞춤 (측정 전엔 부모 너비) -->
     <div
       :style="width > 0 ? { width: `${width}px` } : {}"
-      class="self-center w-full max-w-full text-body-xs text-neutral-500 leading-snug space-y-0.5"
+      class="self-center w-full max-w-full text-body-xs text-ink-3 leading-snug space-y-0.5"
     >
       <p>{{ t('tangram.playground.disclaimer1') }}</p>
       <p>{{ t('tangram.playground.disclaimer2') }}</p>

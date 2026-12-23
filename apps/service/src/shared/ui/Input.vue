@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
 import { Label, ErrorLabel } from '@/shared/ui'
 import { Icon } from '@/shared/ui'
 
@@ -18,7 +18,13 @@ const props = withDefaults(
   { type: 'text' },
 )
 
+// $attrs 를 input 에만 붙인다 — 켜 두면 래퍼 div 에도 같은 속성이 중복으로 달린다
+defineOptions({ inheritAttrs: false })
+
 const emit = defineEmits(['update:modelValue'])
+
+// 라벨과 입력을 이어 줄 id. 라벨을 눌러도 포커스가 가야 한다(rules/35)
+const inputId = useId()
 
 const handleInput = (event: Event) => {
   const target = event.target as HTMLInputElement
@@ -39,20 +45,23 @@ const inputClass = computed(() => {
 <template>
   <div class="flex flex-col gap-1">
     <!-- 라벨 + required 표시 -->
-    <div v-if="label" class="flex items-center gap-1">
-      <Icon v-if="icon" :icon="icon" class="w-4 h-4" />
+    <label v-if="label" :for="inputId" class="flex w-fit items-center gap-1">
+      <Icon v-if="icon" :icon="icon" class="h-4 w-4" />
       <Label>{{ label }}</Label>
-      <span v-if="required" class="text-danger text-sm">*</span>
-    </div>
+      <span v-if="required" class="text-sm text-danger">*</span>
+    </label>
 
     <input
+      :id="inputId"
       :type="type"
       :value="modelValue"
       :class="inputClass"
-      @input="handleInput"
-      v-bind="$attrs"
       :disabled="disabled"
+      :aria-invalid="error ? true : undefined"
+      :aria-describedby="error ? `${inputId}-error` : undefined"
+      v-bind="$attrs"
+      @input="handleInput"
     />
-    <ErrorLabel :error="error" />
+    <ErrorLabel :id="`${inputId}-error`" :error="error" />
   </div>
 </template>

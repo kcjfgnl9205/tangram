@@ -68,6 +68,18 @@
       "cta": "数独を解く"
     }
   },
+  "auth": {
+    "field": {
+      "email": "メールアドレス",
+      "password": "パスワード"
+    },
+    "placeholder": {
+      "email": "name{'@'}example.com",
+      "password": "パスワードを入力してください"
+    },
+    "noAccount": "アカウントをお持ちでないですか？",
+    "hasAccount": "すでにアカウントをお持ちですか？"
+  },
   "login": {
     "title": "ログイン",
     "success": "ログインしました。",

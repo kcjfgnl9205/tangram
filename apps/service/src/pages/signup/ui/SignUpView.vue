@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { RouteNames } from '@/app/router/router-name'
 import { signUp } from '@/entities/user/api/auth'
-import { Button } from '@/shared/ui'
+import { Button, Input } from '@/shared/ui'
 import { useToastStore } from '@/shared/stores/toast.store'
 
 const { t } = useI18n()
@@ -27,54 +27,54 @@ const handleSubmit = async () => {
     console.error(e)
   }
 }
+
+const handleLogin = () => {
+  router.push({ name: RouteNames.LOGIN })
+}
 </script>
 
 <template>
-  <div class="flex flex-1 flex-col justify-center px-6 py-12 lg:px-8">
-    <div class="sm:mx-auto sm:w-full sm:max-w-sm">
-      <h2 class="mt-10 text-center text-2xl/9 font-bold tracking-tight text-ink">
+  <div class="flex flex-1 flex-col justify-center px-6 py-16">
+    <div class="mx-auto w-full max-w-sm">
+      <h2 class="text-center text-heading-md font-bold tracking-tight text-ink">
         {{ t('signUp.title') }}
       </h2>
-    </div>
 
-    <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
-      <form @submit.prevent="handleSubmit" class="space-y-6">
-        <div>
-          <label for="email" class="block text-sm/6 font-medium text-ink">Email address</label>
-          <div class="mt-2">
-            <input
-              v-model="email"
-              id="email"
-              type="email"
-              name="email"
-              required
-              autocomplete="email"
-              class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-ink outline-1 -outline-offset-1 outline-line-strong placeholder:text-ink-3 focus:outline-2 focus:-outline-offset-2 focus:outline-primary sm:text-sm/6"
-            />
-          </div>
-        </div>
+      <form class="mt-8 flex flex-col gap-5" @submit.prevent="handleSubmit">
+        <Input
+          v-model="email"
+          type="email"
+          name="email"
+          autocomplete="email"
+          required
+          :label="t('auth.field.email')"
+          :placeholder="t('auth.placeholder.email')"
+        />
+        <Input
+          v-model="password"
+          type="password"
+          name="password"
+          autocomplete="new-password"
+          required
+          :label="t('auth.field.password')"
+          :placeholder="t('auth.placeholder.password')"
+        />
 
-        <div>
-          <div class="flex items-center justify-between">
-            <label for="password" class="block text-sm/6 font-medium text-ink">Password</label>
-          </div>
-          <div class="mt-2">
-            <input
-              v-model="password"
-              id="password"
-              type="password"
-              name="password"
-              required
-              autocomplete="current-password"
-              class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-ink outline-1 -outline-offset-1 outline-line-strong placeholder:text-ink-3 focus:outline-2 focus:-outline-offset-2 focus:outline-primary sm:text-sm/6"
-            />
-          </div>
-        </div>
-
-        <Button type="submit" variant="btn-blue" class="w-full">
+        <Button type="submit" variant="btn-blue" class="mt-1 w-full">
           {{ t('signUp.button.submit') }}
         </Button>
       </form>
+
+      <p class="mt-6 text-center text-body-sm text-ink-3">
+        {{ t('auth.hasAccount') }}
+        <button
+          type="button"
+          class="ml-1 font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          @click="handleLogin"
+        >
+          {{ t('signUp.button.login') }}
+        </button>
+      </p>
     </div>
   </div>
 </template>

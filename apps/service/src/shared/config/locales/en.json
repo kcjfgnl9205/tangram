@@ -68,6 +68,18 @@
       "cta": "Play sudoku"
     }
   },
+  "auth": {
+    "field": {
+      "email": "Email",
+      "password": "Password"
+    },
+    "placeholder": {
+      "email": "name{'@'}example.com",
+      "password": "Enter your password"
+    },
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?"
+  },
   "login": {
     "title": "Login",
     "success": "You are logged in.",

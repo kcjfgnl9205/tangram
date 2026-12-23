@@ -10,6 +10,11 @@ import { test, expect, type Page } from '@playwright/test'
 /** 헤더에 걸린 게임 메뉴 = 사용자가 실제로 들어가는 입구 전부 */
 const GAME_PATHS = ['tangram', 'pentomino', 'memory', 'sequence', 'sliding', 'sudoku'] as const
 
+/** 게임 밖 화면 — 폼·안내처럼 게임과 다른 코드를 타는 쪽 */
+const OTHER_PATHS = ['login', 'signup', 'faq', 'contact', 'guide'] as const
+
+const ALL_PATHS = ['', ...GAME_PATHS, ...OTHER_PATHS] as const
+
 /**
  * 페이지가 떴다고 볼 조건.
  *
@@ -29,6 +34,13 @@ test.describe('라우팅', () => {
   })
 
   for (const path of GAME_PATHS) {
+    test(`/ko/${path} 가 열린다`, async ({ page }) => {
+      await page.goto(`/ko/${path}`)
+      await expectRendered(page)
+    })
+  }
+
+  for (const path of OTHER_PATHS) {
     test(`/ko/${path} 가 열린다`, async ({ page }) => {
       await page.goto(`/ko/${path}`)
       await expectRendered(page)
@@ -64,15 +76,22 @@ test.describe('헤더', () => {
   })
 })
 
+/*
+ * 콘솔 검사는 **모든 화면**에 건다.
+ * 홈만 보던 때 로그인 화면의 i18n 파싱 오류를 통째로 놓친 적이 있다 —
+ * 화면이 통으로 에러 페이지로 떨어져도 홈은 멀쩡했기 때문이다.
+ */
 test.describe('콘솔', () => {
-  test('홈에서 콘솔 에러가 나지 않는다', async ({ page }) => {
-    const errors: string[] = []
-    page.on('console', (msg) => msg.type() === 'error' && errors.push(msg.text()))
-    page.on('pageerror', (err) => errors.push(err.message))
+  for (const path of ALL_PATHS) {
+    test(`/ko/${path} 에서 콘솔 에러가 나지 않는다`, async ({ page }) => {
+      const errors: string[] = []
+      page.on('console', (msg) => msg.type() === 'error' && errors.push(msg.text()))
+      page.on('pageerror', (err) => errors.push(err.message))
 
-    await page.goto('/ko/')
-    await expectRendered(page)
+      await page.goto(`/ko/${path}`)
+      await expectRendered(page)
 
-    expect(errors).toEqual([])
-  })
+      expect(errors).toEqual([])
+    })
+  }
 })

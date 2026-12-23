@@ -69,6 +69,16 @@ const router = createRouter({
   },
 })
 
+/**
+ * 호스팅(Cloudflare Pages)이 `/ko/sudoku` 를 `/ko/sudoku/` 로 308 돌려보내므로,
+ * 우리가 적는 주소도 끝 슬래시를 붙여 실제 서빙되는 쪽과 같게 만든다.
+ * scripts/seo-prerender.mjs 의 urlOf 와 짝이다 — 한쪽만 고치면 크롤러가 받는 HTML 과
+ * JS 가 그린 뒤의 canonical 이 갈린다.
+ */
+function absoluteUrl(path: string) {
+  return `https://www.puzmu.com${path.endsWith('/') ? path : `${path}/`}`
+}
+
 router.beforeEach(async (to, _, next) => {
   let locale = to.params.locale as Locale | undefined
 
@@ -113,7 +123,7 @@ router.beforeEach(async (to, _, next) => {
 
   // Canonical
   // 쿼리·해시는 빼고 경로만 쓴다 — ?page=2 같은 변형이 별개 페이지로 잡히지 않게
-  const canonical = (to.meta?.canonical as string) || `https://www.puzmu.com${to.path}`
+  const canonical = (to.meta?.canonical as string) || absoluteUrl(to.path)
   if (canonical) {
     updateCanonical(canonical)
     updateOgTag('og:url', canonical)
@@ -123,9 +133,9 @@ router.beforeEach(async (to, _, next) => {
   // x-default 는 사이트맵의 대표 언어(ko)와 맞춘다
   const pathWithoutLocale = to.path.replace(/^\/(ko|en|ja)(?=\/|$)/, '')
   for (const lang of SUPPORTED_LOCALES) {
-    updateAlternate(lang, `https://www.puzmu.com/${lang}${pathWithoutLocale}`)
+    updateAlternate(lang, absoluteUrl(`/${lang}${pathWithoutLocale}`))
   }
-  updateAlternate('x-default', `https://www.puzmu.com/ko${pathWithoutLocale}`)
+  updateAlternate('x-default', absoluteUrl(`/ko${pathWithoutLocale}`))
 
   next()
 })

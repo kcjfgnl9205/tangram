@@ -25,8 +25,23 @@ const ORIGIN = 'https://www.puzmu.com'
 const LOCALES = ['ko', 'en', 'ja']
 /** hreflang x-default 가 가리킬 언어 — 사이트맵의 대표 언어와 맞춘다 */
 const DEFAULT_LOCALE = 'ko'
-const OG_IMAGE = 'https://cdn.puzmu.com/main.webp'
 const SITE_NAME = 'PUZMU'
+
+/**
+ * 링크 미리보기 카드 — scripts/og-cards.mjs 가 그려 public/og 에 커밋해 둔 PNG.
+ *
+ * 왜 WebP 가 아닌가 — 미리보기를 긁어 가는 쪽(카카오·네이버·슬랙 등)은 브라우저보다
+ * 보수적이라 WebP 에서 그림이 비는 사례가 보고된다. 카드 한 장 아끼자고 미리보기를
+ * 잃을 이유가 없어 PNG 로 둔다.
+ *
+ * 크기는 세 곳(페이스북·X·카카오)이 공통으로 받아 주는 1.91:1 로 고정이고,
+ * og:image:width/height 로 같이 알려 준다 — 알려 주지 않으면 처음 긁는 순간
+ * 그림을 아직 못 받아 '글자만 있는 카드'가 되는 일이 있다.
+ */
+const OG_CARD = { width: '1200', height: '630', type: 'image/png' }
+
+/** 미리보기 카드를 가진 게임 — public/og/<이름>-<locale>.png */
+const CARD_GAMES = new Set(['tangram', 'pentomino', 'memory', 'sequence', 'sliding', 'sudoku'])
 
 /** og:locale 은 언어 코드가 아니라 로케일 코드를 받는다 */
 const OG_LOCALE = { ko: 'ko_KR', en: 'en_US', ja: 'ja_JP' }
@@ -353,7 +368,13 @@ const esc = (s) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
 
-const urlOf = (locale, path) => `${ORIGIN}/${locale}${path ? `/${path}` : '/'}`
+/**
+ * 호스팅(Cloudflare Pages)은 `/ko/sudoku` 를 `/ko/sudoku/` 로 308 돌려보낸다.
+ * canonical·og:url·사이트맵이 슬래시 없는 쪽을 가리키면 전부 리다이렉트를 가리키는
+ * 셈이고, 리다이렉트를 따라가지 않는 미리보기 수집기는 카드를 못 만든다.
+ * 그래서 실제로 서빙되는 주소(끝 슬래시)와 같은 모양으로 적는다.
+ */
+const urlOf = (locale, path) => `${ORIGIN}/${locale}/${path ? `${path}/` : ''}`
 
 const meta = (attr, name, content) =>
   content ? `    <meta ${attr}="${name}" content="${esc(content)}" />` : ''
@@ -361,6 +382,35 @@ const meta = (attr, name, content) =>
 /** `</script>` 가 JSON 안에 들어오면 스크립트가 거기서 끊긴다 */
 const jsonLd = (data) =>
   `    <script type="application/ld+json">${JSON.stringify(data).replace(/<\//g, '<\\/')}</script>`
+
+/**
+ * 이 페이지가 쓸 미리보기 카드. PAGES 에 따로 적지 않고 경로에서 고른다 —
+ * 라우트를 추가할 때 적어야 할 곳이 한 군데 늘지 않게.
+ */
+function cardOf(page) {
+  if (page.kind === 'guide') return `guide-${page.game}`
+  if (page.game) return page.game
+  // tangram/playground 처럼 게임에 딸린 페이지는 그 게임 카드를 같이 쓴다
+  const head = page.path.split('/')[0]
+  return CARD_GAMES.has(head) ? head : 'home'
+}
+
+/**
+ * 도안 상세는 썸네일이 곧 내용이라 카드 대신 썸네일을 쓴다. 다만 썸네일은 거의
+ * 정사각형(1080×1080·990×1080)이라 가로로 긴 카드로 선언하면 위아래가 잘린다 —
+ * X 에서는 summary(작은 정사각 썸네일)로 내보낸다. 크기는 장마다 달라서 알리지 않고
+ * 수집기가 직접 재게 둔다.
+ */
+function ogImage(locale, page) {
+  if (page.kind === 'detail' && page.image) {
+    return { url: page.image, card: 'summary' }
+  }
+  return {
+    url: `${ORIGIN}/og/${cardOf(page)}-${locale}.png`,
+    card: 'summary_large_image',
+    ...OG_CARD,
+  }
+}
 
 // ─────────────────────────────── JSON-LD ───────────────────────────────
 
@@ -494,7 +544,8 @@ function headFor(locale, page) {
   const title = own ? `${own} - ${baseTitle}` : baseTitle
   const description = own ? `${own} - ${base}` : base
   const keywords = t(locale, `${page.key}.keywords`)
-  const image = page.image || OG_IMAGE
+  const img = ogImage(locale, page)
+  const image = img.url
   const url = urlOf(locale, page.path)
 
   const lines = [
@@ -506,17 +557,23 @@ function headFor(locale, page) {
       (l) => `    <link rel="alternate" hreflang="${l}" href="${urlOf(l, page.path)}" />`,
     ),
     `    <link rel="alternate" hreflang="x-default" href="${urlOf(DEFAULT_LOCALE, page.path)}" />`,
-    meta('property', 'og:type', 'website'),
+    // 글이 본문인 페이지는 article — 미리보기와 검색 양쪽에서 '읽을거리'로 잡힌다
+    meta('property', 'og:type', page.kind === 'guide' ? 'article' : 'website'),
     meta('property', 'og:site_name', SITE_NAME),
     meta('property', 'og:locale', OG_LOCALE[locale]),
     meta('property', 'og:title', title),
     meta('property', 'og:description', description),
     meta('property', 'og:url', url),
     meta('property', 'og:image', image),
-    meta('name', 'twitter:card', 'summary_large_image'),
+    meta('property', 'og:image:width', img.width),
+    meta('property', 'og:image:height', img.height),
+    meta('property', 'og:image:type', img.type),
+    meta('property', 'og:image:alt', title),
+    meta('name', 'twitter:card', img.card),
     meta('name', 'twitter:title', title),
     meta('name', 'twitter:description', description),
     meta('name', 'twitter:image', image),
+    meta('name', 'twitter:image:alt', title),
     ...structuredData(locale, page, { title, description, image }).map(jsonLd),
   ]
 

@@ -29,7 +29,7 @@ function pick(id: number) {
 
 <template>
   <div
-    class="flex max-h-[85dvh] w-[min(92vw,560px)] flex-col overflow-hidden rounded-2xl bg-white shadow-xl"
+    class="flex max-h-[85dvh] w-[min(92vw,560px)] flex-col overflow-hidden rounded-2xl bg-white shadow-modal"
     role="dialog"
     aria-modal="true"
     aria-labelledby="sliding-picker-title"

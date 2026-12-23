@@ -37,7 +37,7 @@ const handleConfirm = () => {
 
 <template>
   <div
-    class="bg-white rounded-2xl shadow-2xl w-[min(90vw,400px)] overflow-hidden flex flex-col"
+    class="bg-white rounded-2xl shadow-modal w-[min(90vw,400px)] overflow-hidden flex flex-col"
     role="dialog"
     aria-labelledby="solved-title"
   >

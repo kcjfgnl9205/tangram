@@ -105,6 +105,9 @@ const downloadCount = computed(() => (item.download_count ?? 0).toLocaleString()
       class="block cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
       @click.prevent="emit('click')"
     >
+      <!-- img 에 min-h-0: 그리드 아이템의 기본 min-height:auto 가 원본 비율만큼 높이를
+           밀어올려 이 aspect-[4/3] 을 무력화한다. 그래서 세로로 긴 썸네일을 가진 카드만
+           혼자 길어져 격자 바닥선이 어긋났다 -->
       <span class="grid place-items-center aspect-[4/3] p-4 bg-surface-sub">
         <img
           :src="getResourceUrl(item.thumbnail_url)"
@@ -113,7 +116,7 @@ const downloadCount = computed(() => (item.download_count ?? 0).toLocaleString()
           height="240"
           loading="lazy"
           decoding="async"
-          class="w-full h-full object-contain"
+          class="h-full w-full min-h-0 min-w-0 object-contain"
         />
       </span>
 

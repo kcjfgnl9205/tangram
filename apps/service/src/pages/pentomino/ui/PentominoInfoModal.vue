@@ -11,7 +11,7 @@ const STEP_KEYS = ['step1', 'step2', 'step3', 'step4'] as const
 
 <template>
   <div
-    class="max-h-[85dvh] w-[min(92vw,420px)] overflow-y-auto rounded-2xl bg-white shadow-xl"
+    class="max-h-[85dvh] w-[min(92vw,420px)] overflow-y-auto rounded-2xl bg-white shadow-modal"
     role="dialog"
     aria-modal="true"
     aria-labelledby="pentomino-info-title"

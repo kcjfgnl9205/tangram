@@ -258,7 +258,7 @@ const handleSubmit = async () => {
 
 <template>
   <div
-    class="bg-white shadow-2xl flex flex-col overflow-hidden w-full h-full md:w-[min(92vw,480px)] md:h-auto md:max-h-[90vh] md:rounded-2xl"
+    class="bg-white shadow-modal flex flex-col overflow-hidden w-full h-full md:w-[min(92vw,480px)] md:h-auto md:max-h-[90vh] md:rounded-2xl"
     role="dialog"
     :aria-label="t('tangram.playground.save.title')"
   >

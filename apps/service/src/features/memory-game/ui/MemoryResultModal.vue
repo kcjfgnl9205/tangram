@@ -79,7 +79,7 @@ const handleExit = () => {
 
 <template>
   <div
-    class="max-h-[90dvh] w-[min(92vw,420px)] overflow-y-auto rounded-2xl bg-white shadow-xl"
+    class="max-h-[90dvh] w-[min(92vw,420px)] overflow-y-auto rounded-2xl bg-white shadow-modal"
     role="dialog"
     aria-modal="true"
     aria-labelledby="memory-result-title"

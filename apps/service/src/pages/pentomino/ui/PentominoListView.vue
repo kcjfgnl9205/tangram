@@ -246,7 +246,6 @@ const handleCardClick = (item: Pentomino) => {
           :class="mode === id ? 'bg-white text-ink shadow-sm' : 'text-ink-3 hover:text-ink-2'"
           @click="mode = id"
         >
-          <Icon :icon="id === 'play' ? 'logo-icon' : 'print-icon'" class="h-4 w-4" />
           {{ t(`pentomino.list.mode.${id}`) }}
         </button>
       </div>

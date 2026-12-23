@@ -46,7 +46,7 @@ const close = () => (open.value = false)
     >
       <aside
         v-if="open"
-        class="fixed inset-y-0 right-0 z-[120] w-[80vw] max-w-[320px] bg-white shadow-2xl flex flex-col md:hidden"
+        class="fixed inset-y-0 right-0 z-[120] w-[80vw] max-w-[320px] bg-white shadow-modal flex flex-col md:hidden"
         role="dialog"
         aria-label="메뉴"
       >

@@ -34,7 +34,7 @@ onMounted(async () => {
 
 <template>
   <div
-    class="flex max-h-[85dvh] w-[min(92vw,440px)] flex-col overflow-hidden rounded-2xl bg-white shadow-xl"
+    class="flex max-h-[85dvh] w-[min(92vw,440px)] flex-col overflow-hidden rounded-2xl bg-white shadow-modal"
     role="dialog"
     aria-modal="true"
     aria-labelledby="sudoku-ranking-modal-title"

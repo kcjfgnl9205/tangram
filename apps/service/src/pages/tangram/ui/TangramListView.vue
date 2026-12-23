@@ -303,11 +303,10 @@ const goPlayground = () => {
           :key="id"
           type="button"
           :aria-pressed="mode === id"
-          class="inline-flex items-center gap-1.5 min-h-[34px] px-3 rounded-md text-body-sm font-semibold cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
+          class="inline-flex items-center min-h-[34px] px-3.5 rounded-md text-body-sm font-semibold cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
           :class="mode === id ? 'bg-white text-ink shadow-sm' : 'text-ink-3 hover:text-ink-2'"
           @click="mode = id"
         >
-          <Icon :icon="id === 'play' ? 'logo-icon' : 'print-icon'" class="w-4 h-4" />
           {{ t(`tangram.list.mode.${id}`) }}
         </button>
       </div>

@@ -48,6 +48,12 @@
     0 4px 12px -4px rgba(0, 0, 0, 0.08), 0 12px 24px -8px rgba(0, 0, 0, 0.08),
     0 20px 48px -16px rgba(0, 0, 0, 0.08);
 
+  /* 모달·드로어처럼 화면을 덮고 뜨는 면. 순수 검정 대신 ink 색조를 써서
+     팔레트 안에 머무르게 한다. 사용 예: shadow-modal */
+  --shadow-modal:
+    0 2px 6px -2px rgba(22, 24, 29, 0.06), 0 12px 28px -8px rgba(22, 24, 29, 0.12),
+    0 32px 64px -24px rgba(22, 24, 29, 0.2);
+
   /* === 모서리 === */
   --radius-card: 12px;
   --radius-panel: 16px;

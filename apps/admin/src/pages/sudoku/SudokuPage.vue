@@ -128,8 +128,8 @@ const isThisMonth = computed(() => firstOfMonth.value.slice(0, 7) === KST_TODAY.
 /** 주말만 색을 달리한다 — 한 달치 행에서 주 경계를 눈으로 끊어 준다 */
 const weekdayClass = (weekday: string) => {
   if (weekday === '일') return 'text-red-400'
-  if (weekday === '토') return 'text-blue-400'
-  return 'text-gray-400'
+  if (weekday === '토') return 'text-primary'
+  return 'text-ink-3'
 }
 
 async function load() {
@@ -174,8 +174,8 @@ async function run() {
 
 <template>
   <div class="p-6">
-    <h1 class="text-heading-lg text-gray-900">스도쿠 관리</h1>
-    <p class="mt-1 text-sm text-gray-500">
+    <h1 class="text-heading-lg text-ink">스도쿠 관리</h1>
+    <p class="mt-1 text-sm text-ink-3">
       문제는 사람이 만들지 않고 매일 한국시각 자정에 단계마다 하나씩 자동으로 생성됩니다. 빠진 날은
       아래 표에 <span class="text-red-400">—</span> 로 보입니다.
       <strong>배치가 걸러도 서비스는 멈추지 않습니다</strong> — 가장 최근 날짜의 문제가 대신
@@ -185,7 +185,7 @@ async function run() {
     <div class="mt-6 space-y-4">
       <div
         v-if="error"
-        class="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+        class="rounded-control border border-red-200 bg-red-50 p-3 text-sm text-red-700"
         role="alert"
       >
         {{ error }}
@@ -193,7 +193,7 @@ async function run() {
 
       <div
         v-if="missingToday.length > 0"
-        class="rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800"
+        class="rounded-control border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800"
         role="status"
       >
         오늘자 문제가 없는 단계가 있습니다 —
@@ -207,20 +207,18 @@ async function run() {
       <div class="flex flex-wrap items-center gap-3">
         <button
           type="button"
-          class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:opacity-50"
+          class="rounded-control bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-hover disabled:opacity-50"
           :disabled="running"
           @click="run"
         >
           {{ running ? '만드는 중…' : '오늘자 지금 만들기' }}
         </button>
-        <p v-if="notice" class="text-sm text-gray-600" role="status">{{ notice }}</p>
+        <p v-if="notice" class="text-sm text-ink-2" role="status">{{ notice }}</p>
       </div>
 
-      <p v-if="isLoading" class="py-16 text-center text-gray-500">불러오는 중…</p>
+      <p v-if="isLoading" class="py-16 text-center text-ink-3">불러오는 중…</p>
 
-      <p v-else-if="columns.length === 0" class="py-16 text-center text-gray-500">
-        단계가 없습니다.
-      </p>
+      <p v-else-if="columns.length === 0" class="py-16 text-center text-ink-3">단계가 없습니다.</p>
 
       <section v-else>
         <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
@@ -228,7 +226,7 @@ async function run() {
             <button type="button" class="btn-secondary btn-small" @click="moveMonth(-1)">
               ← 이전
             </button>
-            <h2 class="min-w-32 text-center text-base font-semibold text-gray-900">
+            <h2 class="min-w-32 text-center text-base font-semibold text-ink">
               {{ monthLabel }}
             </h2>
             <button type="button" class="btn-secondary btn-small" @click="moveMonth(1)">
@@ -237,13 +235,13 @@ async function run() {
             <button
               v-if="!isThisMonth"
               type="button"
-              class="btn-small ml-1 text-blue-600 hover:bg-blue-50"
+              class="btn-small ml-1 text-primary hover:bg-primary-soft"
               @click="goToday"
             >
               오늘로
             </button>
           </div>
-          <div class="flex flex-wrap items-center gap-3 text-sm text-gray-500">
+          <div class="flex flex-wrap items-center gap-3 text-sm text-ink-3">
             <label class="flex cursor-pointer items-center gap-1.5">
               <input v-model="showPast" type="checkbox" class="h-4 w-4" />
               지난 날짜 보기
@@ -258,11 +256,11 @@ async function run() {
         <table class="w-full border-collapse">
           <thead>
             <!-- 난이도로 한 번 묶고, 그 아래에 판 크기를 늘어놓는다 -->
-            <tr class="border-b border-gray-200 bg-gray-50">
+            <tr class="border-b border-line bg-surface-sub">
               <th
                 scope="col"
                 rowspan="2"
-                class="border-b border-gray-200 bg-gray-50 px-3 py-2 text-left text-xs font-semibold tracking-wide text-gray-700 uppercase align-bottom"
+                class="border-b border-line bg-surface-sub px-3 py-2 text-left text-xs font-semibold tracking-wide text-ink-2 uppercase align-bottom"
               >
                 날짜
               </th>
@@ -272,12 +270,12 @@ async function run() {
                 scope="colgroup"
                 :colspan="group.levels.length"
                 class="table-header"
-                :class="gi > 0 ? 'border-l-2 border-l-gray-300' : ''"
+                :class="gi > 0 ? 'border-l-2 border-l-line-strong' : ''"
               >
                 {{ DIFFICULTY_LABEL[group.difficulty] }}
               </th>
             </tr>
-            <tr class="border-b border-gray-200 bg-gray-50">
+            <tr class="border-b border-line bg-surface-sub">
               <template v-for="(group, gi) in groups" :key="group.difficulty">
                 <th
                   v-for="(level, li) in group.levels"
@@ -285,8 +283,8 @@ async function run() {
                   scope="col"
                   class="table-header font-normal normal-case"
                   :class="[
-                    gi > 0 && li === 0 ? 'border-l-2 border-l-gray-300' : '',
-                    level.is_active ? '' : 'text-gray-400',
+                    gi > 0 && li === 0 ? 'border-l-2 border-l-line-strong' : '',
+                    level.is_active ? '' : 'text-ink-3',
                   ]"
                 >
                   {{ level.size }}×{{ level.size }}
@@ -299,19 +297,21 @@ async function run() {
             <tr
               v-for="d in visibleDays"
               :key="d.date"
-              class="border-b border-gray-200"
-              :class="[d.date === KST_TODAY && 'bg-blue-50', isFuture(d.date) && 'text-gray-400']"
+              class="border-b border-line"
+              :class="[d.date === KST_TODAY && 'bg-primary-soft', isFuture(d.date) && 'text-ink-3']"
             >
               <td
-                class="w-px border-b border-gray-200 px-3 py-1.5 text-sm tabular-nums whitespace-nowrap"
+                class="w-px border-b border-line px-3 py-1.5 text-sm tabular-nums whitespace-nowrap"
               >
-                <span :class="d.date === KST_TODAY ? 'font-bold text-blue-700' : 'font-medium'">
+                <span
+                  :class="d.date === KST_TODAY ? 'font-bold text-primary-strong' : 'font-medium'"
+                >
                   {{ d.date }}
                 </span>
                 <span class="text-xs" :class="weekdayClass(d.weekday)">({{ d.weekday }})</span>
                 <span
                   v-if="d.date === KST_TODAY"
-                  class="ml-1.5 rounded bg-blue-600 px-1 py-px text-[10px] leading-4 font-bold tracking-wide text-white"
+                  class="ml-1.5 rounded-control bg-primary px-1 py-px text-[10px] leading-4 font-bold tracking-wide text-white"
                 >
                   TODAY
                 </span>
@@ -320,29 +320,32 @@ async function run() {
               <td
                 v-for="(level, ci) in columns"
                 :key="level.id"
-                class="border-b border-gray-200 p-0 text-center"
+                class="border-b border-line p-0 text-center"
                 :class="
                   ci > 0 && columns[ci - 1]?.difficulty !== level.difficulty
-                    ? 'border-l-2 border-l-gray-300'
+                    ? 'border-l-2 border-l-line-strong'
                     : ''
                 "
               >
                 <button
                   v-if="cellAt(d.date, level.id)"
                   type="button"
-                  class="h-full w-full cursor-pointer px-3 py-1.5 text-sm transition-colors hover:bg-green-50 focus-visible:bg-green-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500"
+                  class="h-full w-full cursor-pointer px-3 py-1.5 text-sm transition-colors hover:bg-green-50 focus-visible:bg-green-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
                   :aria-label="`${d.date} ${level.size}×${level.size} ${DIFFICULTY_LABEL[level.difficulty]} 문제와 기록 ${cellAt(d.date, level.id)?.ranks ?? 0}건 보기`"
                   @click="openPuzzle(cellAt(d.date, level.id)?.id)"
                 >
                   <span class="text-green-600">●</span>
                   <span
                     v-if="(cellAt(d.date, level.id)?.ranks ?? 0) > 0"
-                    class="ml-1 text-xs text-gray-500 tabular-nums"
+                    class="ml-1 text-xs text-ink-3 tabular-nums"
                   >
                     {{ cellAt(d.date, level.id)?.ranks }}
                   </span>
                 </button>
-                <span v-else-if="isFuture(d.date)" class="block px-3 py-1.5 text-sm text-gray-300">
+                <span
+                  v-else-if="isFuture(d.date)"
+                  class="block px-3 py-1.5 text-sm text-line-strong"
+                >
                   ·
                 </span>
                 <span v-else class="block px-3 py-1.5 text-sm text-red-400" title="문제가 없습니다">
@@ -353,7 +356,7 @@ async function run() {
           </tbody>
         </table>
 
-        <p v-if="visibleDays.length === 0" class="py-12 text-center text-sm text-gray-500">
+        <p v-if="visibleDays.length === 0" class="py-12 text-center text-sm text-ink-3">
           이 달에 남은 날짜가 없습니다. '지난 날짜 보기' 를 켜세요.
         </p>
       </section>

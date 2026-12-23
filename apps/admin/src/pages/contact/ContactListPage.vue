@@ -51,14 +51,14 @@ onMounted(loadContacts)
 <template>
   <div>
     <div class="mb-6">
-      <h1 class="text-display-md text-gray-900 mb-2">문의사항 관리</h1>
-      <p class="text-body-md text-gray-600">사용자 문의사항을 확인하고 관리합니다</p>
+      <h1 class="text-heading-lg text-ink mb-2">문의사항 관리</h1>
+      <p class="text-body-md text-ink-2">사용자 문의사항을 확인하고 관리합니다</p>
     </div>
 
     <!-- 에러 알림 -->
     <div
       v-if="error"
-      class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm"
+      class="mb-6 p-4 bg-red-50 border border-red-200 rounded-control text-red-700 text-sm"
     >
       {{ error }}
     </div>
@@ -66,19 +66,19 @@ onMounted(loadContacts)
     <!-- 로딩 상태 -->
     <div v-if="isLoading" class="text-center py-12">
       <div
-        class="inline-flex h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-600 mb-4"
+        class="inline-flex h-8 w-8 animate-spin rounded-full border-4 border-line-strong border-t-blue-600 mb-4"
       ></div>
-      <p class="text-gray-600">로딩 중...</p>
+      <p class="text-ink-2">로딩 중...</p>
     </div>
 
     <!-- 테이블 -->
     <div
       v-else-if="contacts.length > 0"
-      class="bg-white border border-gray-200 rounded-lg overflow-hidden"
+      class="bg-white border border-line rounded-control overflow-hidden"
     >
       <table class="w-full">
         <thead>
-          <tr class="border-b border-gray-200 bg-gray-50">
+          <tr class="border-b border-line bg-surface-sub">
             <th class="table-header">이메일</th>
             <th class="table-header">제목</th>
             <th class="table-header">상태</th>
@@ -90,13 +90,16 @@ onMounted(loadContacts)
           <tr
             v-for="contact in contacts"
             :key="contact.id"
-            class="border-b border-gray-200 hover:bg-gray-50"
+            class="border-b border-line hover:bg-surface-sub"
           >
             <td class="table-cell text-sm">{{ contact.email }}</td>
             <td class="table-cell font-medium truncate">{{ contact.title }}</td>
             <td class="table-cell">
               <span
-                :class="['text-xs font-semibold px-2 py-1 rounded', statusColor(contact.status)]"
+                :class="[
+                  'text-xs font-semibold px-2 py-1 rounded-control',
+                  statusColor(contact.status),
+                ]"
               >
                 {{ statusLabel(contact.status) }}
               </span>
@@ -107,7 +110,7 @@ onMounted(loadContacts)
             <td class="table-cell text-center">
               <button
                 @click="handleViewDetail(contact.id)"
-                class="text-blue-600 hover:text-blue-700 font-medium text-sm transition-colors"
+                class="text-primary hover:text-primary-strong font-medium text-sm transition-colors"
               >
                 보기
               </button>
@@ -118,8 +121,8 @@ onMounted(loadContacts)
     </div>
 
     <!-- 빈 상태 -->
-    <div v-else class="text-center py-12 bg-gray-50 border border-gray-200 rounded-lg">
-      <p class="text-gray-600">문의사항이 없습니다</p>
+    <div v-else class="text-center py-12 bg-surface-sub border border-line rounded-control">
+      <p class="text-ink-2">문의사항이 없습니다</p>
     </div>
   </div>
 </template>

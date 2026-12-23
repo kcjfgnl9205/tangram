@@ -17,17 +17,17 @@ withDefaults(
 )
 
 const variantClass = {
-  primary: 'bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-blue-500',
+  primary: 'bg-primary text-white hover:bg-primary-hover focus-visible:ring-primary',
   secondary:
-    'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 focus-visible:ring-gray-300',
-  danger: 'bg-red-500 text-white hover:bg-red-600 focus-visible:ring-red-500',
-  ghost: 'text-gray-700 hover:bg-gray-100 focus-visible:ring-gray-200',
+    'bg-white text-ink-2 border border-line-strong hover:bg-surface-sub focus-visible:ring-line-strong',
+  danger: 'bg-danger text-white hover:bg-danger-hover focus-visible:ring-danger',
+  ghost: 'text-ink-2 hover:bg-surface-muted focus-visible:ring-line',
 }
 
 const sizeClass = {
-  sm: 'px-3 py-1.5 text-xs rounded-md',
-  md: 'px-4 py-2 text-sm rounded-lg',
-  lg: 'px-5 py-2.5 text-base rounded-lg',
+  sm: 'px-3 py-1.5 text-xs rounded-control',
+  md: 'px-4 py-2 text-sm rounded-control',
+  lg: 'px-5 py-2.5 text-base rounded-control',
 }
 </script>
 

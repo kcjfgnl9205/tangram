@@ -76,7 +76,7 @@ async function remove(level: SlidingLevel) {
 
 <template>
   <div class="space-y-4">
-    <p class="text-sm text-gray-500">
+    <p class="text-sm text-ink-3">
       사용자가 고를 수 있는 판 크기입니다. 그림이 정사각이라 판도 정사각({{ MIN_SIZE }}×{{
         MIN_SIZE
       }}
@@ -86,7 +86,7 @@ async function remove(level: SlidingLevel) {
 
     <div
       v-if="error"
-      class="p-3 bg-red-50 border border-red-200 rounded text-red-700 text-sm"
+      class="p-3 bg-red-50 border border-red-200 rounded-control text-red-700 text-sm"
       role="alert"
     >
       {{ error }}
@@ -94,17 +94,17 @@ async function remove(level: SlidingLevel) {
 
     <form class="flex items-end gap-2 flex-wrap" @submit.prevent="add">
       <div>
-        <label for="sliding-size" class="block text-sm font-medium text-gray-700 mb-1">
+        <label for="sliding-size" class="block text-sm font-medium text-ink-2 mb-1">
           판 크기
         </label>
         <select id="sliding-size" v-model.number="newSize" class="input-base !w-32">
           <option v-for="n in SIZES" :key="n" :value="n">{{ n }} × {{ n }}</option>
         </select>
       </div>
-      <div class="pb-2 text-sm text-gray-500 tabular-nums">= 조각 {{ tilesOf(newSize) }}개</div>
+      <div class="pb-2 text-sm text-ink-3 tabular-nums">= 조각 {{ tilesOf(newSize) }}개</div>
       <button
         type="submit"
-        class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors"
+        class="px-4 py-2 text-sm font-medium text-white bg-primary rounded-control hover:bg-primary-hover disabled:opacity-50 transition-colors"
         :disabled="Boolean(invalidReason)"
       >
         + 추가
@@ -113,14 +113,14 @@ async function remove(level: SlidingLevel) {
 
     <p v-if="invalidReason" class="text-sm text-amber-700" role="status">{{ invalidReason }}</p>
 
-    <p v-if="isLoading" class="py-16 text-center text-gray-500">불러오는 중…</p>
-    <p v-else-if="levels.length === 0" class="py-16 text-center text-gray-500">
+    <p v-if="isLoading" class="py-16 text-center text-ink-3">불러오는 중…</p>
+    <p v-else-if="levels.length === 0" class="py-16 text-center text-ink-3">
       등록된 판이 없습니다.
     </p>
 
     <table v-else class="w-full border-collapse">
       <thead>
-        <tr class="border-b border-gray-200 bg-gray-50">
+        <tr class="border-b border-line bg-surface-sub">
           <th scope="col" class="table-header text-left">판 크기</th>
           <th scope="col" class="table-header">조각 수</th>
           <th scope="col" class="table-header w-24">노출</th>
@@ -131,7 +131,7 @@ async function remove(level: SlidingLevel) {
         <tr
           v-for="level in levels"
           :key="level.id"
-          class="border-b border-gray-200"
+          class="border-b border-line"
           :class="level.is_active ? '' : 'opacity-50'"
         >
           <td class="table-cell font-medium tabular-nums">{{ level.size }} × {{ level.size }}</td>
@@ -140,7 +140,7 @@ async function remove(level: SlidingLevel) {
             <button
               type="button"
               class="text-sm font-medium"
-              :class="level.is_active ? 'text-green-600' : 'text-gray-400'"
+              :class="level.is_active ? 'text-green-600' : 'text-ink-3'"
               :aria-pressed="level.is_active"
               @click="toggle(level)"
             >

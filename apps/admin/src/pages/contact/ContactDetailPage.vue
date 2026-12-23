@@ -85,18 +85,18 @@ onMounted(loadContact)
       <div>
         <button
           @click="handleGoBack"
-          class="mb-4 inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 font-medium text-sm transition-colors"
+          class="mb-4 inline-flex items-center gap-2 text-primary hover:text-primary-strong font-medium text-sm transition-colors"
         >
           ← 목록으로 돌아가기
         </button>
-        <h1 class="text-display-md text-gray-900">문의사항 상세</h1>
+        <h1 class="text-heading-lg text-ink">문의사항 상세</h1>
       </div>
     </div>
 
     <!-- 에러 알림 -->
     <div
       v-if="error"
-      class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm"
+      class="mb-6 p-4 bg-red-50 border border-red-200 rounded-control text-red-700 text-sm"
     >
       {{ error }}
     </div>
@@ -104,22 +104,22 @@ onMounted(loadContact)
     <!-- 로딩 상태 -->
     <div v-if="isLoading" class="text-center py-12">
       <div
-        class="inline-flex h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-600 mb-4"
+        class="inline-flex h-8 w-8 animate-spin rounded-full border-4 border-line-strong border-t-blue-600 mb-4"
       ></div>
-      <p class="text-gray-600">로딩 중...</p>
+      <p class="text-ink-2">로딩 중...</p>
     </div>
 
     <!-- 상세 내용 -->
-    <div v-else-if="contact" class="bg-white border border-gray-200 rounded-lg p-8">
+    <div v-else-if="contact" class="bg-white border border-line rounded-control p-8">
       <!-- 상단 정보 -->
-      <div class="grid grid-cols-2 gap-6 mb-8 pb-8 border-b border-gray-200">
+      <div class="grid grid-cols-2 gap-6 mb-8 pb-8 border-b border-line">
         <div>
           <p class="text-caption mb-1">이메일</p>
-          <p class="text-heading-sm text-gray-900">{{ contact.email }}</p>
+          <p class="text-heading-sm text-ink">{{ contact.email }}</p>
         </div>
         <div>
           <p class="text-caption mb-1">작성 날짜</p>
-          <p class="text-heading-sm text-gray-900">
+          <p class="text-heading-sm text-ink">
             {{
               new Date(contact.created_at).toLocaleDateString('ko-KR', {
                 year: 'numeric',
@@ -134,21 +134,21 @@ onMounted(loadContact)
       <!-- 제목 -->
       <div class="mb-8">
         <p class="text-caption mb-2">제목</p>
-        <h2 class="text-heading-lg text-gray-900">{{ contact.title }}</h2>
+        <h2 class="text-heading-lg text-ink">{{ contact.title }}</h2>
       </div>
 
       <!-- 내용 -->
       <div class="mb-8">
         <p class="text-caption mb-3">내용</p>
         <div
-          class="p-4 bg-gray-50 rounded-lg border border-gray-200 text-body-md text-gray-700 whitespace-pre-wrap"
+          class="p-4 bg-surface-sub rounded-control border border-line text-body-md text-ink-2 whitespace-pre-wrap"
         >
           {{ contact.contents }}
         </div>
       </div>
 
       <!-- 상태 관리 -->
-      <div class="pt-8 border-t border-gray-200">
+      <div class="pt-8 border-t border-line">
         <p class="text-caption mb-3">상태 관리</p>
         <div class="flex items-center gap-4">
           <select v-model="selectedStatus" class="input-base max-w-xs" :disabled="isUpdating">
@@ -162,7 +162,12 @@ onMounted(loadContact)
           >
             {{ isUpdating ? '업데이트 중...' : '상태 업데이트' }}
           </button>
-          <span :class="['text-xs font-semibold px-3 py-1 rounded', statusColor(selectedStatus)]">
+          <span
+            :class="[
+              'text-xs font-semibold px-3 py-1 rounded-control',
+              statusColor(selectedStatus),
+            ]"
+          >
             {{ statusLabel(selectedStatus) }}
           </span>
         </div>

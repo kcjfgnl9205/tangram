@@ -22,8 +22,8 @@ const transitionName = computed(() => (isTop.value ? 'toast-top' : 'toast-bottom
 
 const typeConfig = {
   info: {
-    bar: 'bg-blue-400',
-    icon: 'text-blue-500',
+    bar: 'bg-primary',
+    icon: 'text-primary',
     path: 'M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
   },
   success: {
@@ -55,7 +55,7 @@ const typeConfig = {
       <div
         v-for="toast in store.toasts"
         :key="toast.id"
-        class="pointer-events-auto w-full bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden flex"
+        class="pointer-events-auto w-full bg-white rounded-card shadow-dropdown border border-line overflow-hidden flex"
       >
         <!-- 왼쪽 컬러 바 -->
         <div class="w-1 shrink-0" :class="typeConfig[toast.type].bar" />
@@ -76,11 +76,11 @@ const typeConfig = {
           </svg>
 
           <!-- 메시지 -->
-          <p class="text-sm text-gray-700 flex-1 leading-snug">{{ toast.message }}</p>
+          <p class="text-sm text-ink-2 flex-1 leading-snug">{{ toast.message }}</p>
 
           <!-- 닫기 버튼 -->
           <button
-            class="shrink-0 p-0.5 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+            class="shrink-0 p-0.5 rounded-control text-ink-3 hover:text-ink-2 hover:bg-surface-muted transition-colors"
             @click="store.remove(toast.id)"
           >
             <svg

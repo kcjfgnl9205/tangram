@@ -155,8 +155,8 @@ onMounted(loadTangrams)
 <template>
   <div>
     <div class="mb-6">
-      <h1 class="text-display-md text-gray-900 mb-2">칠교놀이 관리</h1>
-      <p class="text-body-md text-gray-600">칠교놀이 콘텐츠를 관리하고 편집합니다</p>
+      <h1 class="text-heading-lg text-ink mb-2">칠교놀이 관리</h1>
+      <p class="text-body-md text-ink-2">칠교놀이 콘텐츠를 관리하고 편집합니다</p>
     </div>
 
     <!-- 검색 -->
@@ -180,11 +180,11 @@ onMounted(loadTangrams)
           :key="f.id"
           type="button"
           :aria-pressed="filter === f.id"
-          class="rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors"
+          class="rounded-control border px-3 py-1.5 text-sm font-medium transition-colors"
           :class="
             filter === f.id
-              ? 'border-blue-600 bg-blue-600 text-white'
-              : 'border-gray-300 text-gray-700 hover:bg-gray-50'
+              ? 'border-primary bg-primary text-white'
+              : 'border-line-strong text-ink-2 hover:bg-surface-sub'
           "
           @click="handleFilterChange(f.id)"
         >
@@ -213,7 +213,7 @@ onMounted(loadTangrams)
     <!-- 에러 알림 -->
     <div
       v-if="error"
-      class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm"
+      class="mb-6 p-4 bg-red-50 border border-red-200 rounded-control text-red-700 text-sm"
     >
       {{ error }}
     </div>
@@ -221,25 +221,25 @@ onMounted(loadTangrams)
     <!-- 로딩 상태 -->
     <div v-if="isLoading" class="text-center py-12">
       <div
-        class="inline-flex h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-600 mb-4"
+        class="inline-flex h-8 w-8 animate-spin rounded-full border-4 border-line-strong border-t-blue-600 mb-4"
       ></div>
-      <p class="text-gray-600">로딩 중...</p>
+      <p class="text-ink-2">로딩 중...</p>
     </div>
 
     <!-- 테이블 -->
     <div
       v-else-if="tangrams.length > 0"
-      class="overflow-hidden rounded-xl border border-gray-200 bg-white"
+      class="overflow-hidden rounded-card border border-line bg-white"
     >
       <table class="min-w-full">
         <thead>
           <tr
-            class="bg-gray-50 text-left text-xs font-semibold uppercase tracking-wider text-gray-600"
+            class="bg-surface-sub text-left text-xs font-semibold uppercase tracking-wider text-ink-2"
           >
             <th class="table-header w-10">
               <input
                 type="checkbox"
-                class="w-4 h-4 rounded border-gray-300 cursor-pointer"
+                class="w-4 h-4 rounded border-line-strong cursor-pointer"
                 aria-label="현재 페이지 전체 선택"
                 :checked="isAllSelected"
                 :indeterminate="selectedIds.length > 0 && !isAllSelected"
@@ -259,27 +259,27 @@ onMounted(loadTangrams)
           <tr
             v-for="tangram in tangrams"
             :key="tangram.id"
-            class="border-b border-gray-200 hover:bg-gray-50"
+            class="border-b border-line hover:bg-surface-sub"
           >
             <td class="table-cell w-10">
               <input
                 v-model="selectedIds"
                 type="checkbox"
-                class="w-4 h-4 rounded border-gray-300 cursor-pointer"
+                class="w-4 h-4 rounded border-line-strong cursor-pointer"
                 :value="tangram.id"
                 :aria-label="`${tangram.key || tangram.title || tangram.id} 선택`"
                 :disabled="isBulkDeleting"
               />
             </td>
             <td class="table-cell w-24 p-2">
-              <div class="h-16 w-24 overflow-hidden rounded-lg bg-gray-100">
+              <div class="h-16 w-24 overflow-hidden rounded-control bg-surface-muted">
                 <img
                   v-if="tangram.thumbnail_url"
                   :src="getResourceUrl(tangram.thumbnail_url)"
                   :alt="tangram.key ?? '칠교놀이 도안'"
                   class="h-full w-full object-cover"
                 />
-                <div v-else class="flex h-full items-center justify-center text-gray-400 text-xs">
+                <div v-else class="flex h-full items-center justify-center text-ink-3 text-xs">
                   없음
                 </div>
               </div>
@@ -288,26 +288,28 @@ onMounted(loadTangrams)
               <span
                 class="inline-block rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap"
                 :class="
-                  tangram.is_official ? 'bg-blue-50 text-blue-700' : 'bg-gray-100 text-gray-600'
+                  tangram.is_official
+                    ? 'bg-primary-soft text-primary-strong'
+                    : 'bg-surface-muted text-ink-2'
                 "
               >
                 {{ tangram.is_official ? '추천' : '모두의' }}
               </span>
             </td>
             <td class="table-cell">
-              <div class="text-sm font-medium text-gray-900 truncate max-w-[180px]">
+              <div class="text-sm font-medium text-ink truncate max-w-[180px]">
                 {{ tangram.key || tangram.title || '-' }}
               </div>
-              <div class="text-caption text-gray-500">{{ String(tangram.id).slice(0, 8) }}...</div>
+              <div class="text-caption text-ink-3">{{ String(tangram.id).slice(0, 8) }}...</div>
             </td>
 
-            <td class="table-cell text-sm text-gray-700">
+            <td class="table-cell text-sm text-ink-2">
               <div class="flex flex-col gap-1">
                 <span>조회 {{ tangram.view_count }}</span>
                 <span>다운 {{ tangram.download_count }}</span>
               </div>
             </td>
-            <td class="table-cell text-sm text-gray-700">
+            <td class="table-cell text-sm text-ink-2">
               {{ new Date(tangram.created_at).toLocaleDateString('ko-KR') }}
             </td>
             <td class="table-cell py-3">
@@ -326,8 +328,8 @@ onMounted(loadTangrams)
     </div>
 
     <!-- 빈 상태 -->
-    <div v-else class="text-center py-12 bg-gray-50 border border-gray-200 rounded-lg">
-      <p class="text-gray-600">칠교놀이가 없습니다</p>
+    <div v-else class="text-center py-12 bg-surface-sub border border-line rounded-control">
+      <p class="text-ink-2">칠교놀이가 없습니다</p>
     </div>
 
     <div v-if="!isLoading && totalPages > 1" class="mt-6">

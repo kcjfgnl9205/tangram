@@ -24,12 +24,12 @@ const isLoginPage = computed(() => route.name === ROUTE_NAME.LOGIN)
   </AppLayout>
 
   <!-- 로딩 또는 미인증 상태 -->
-  <div v-else class="h-screen flex items-center justify-center bg-gray-50">
+  <div v-else class="h-screen flex items-center justify-center bg-surface-sub">
     <div class="text-center">
       <div
-        class="inline-flex h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-600 mb-4"
+        class="inline-flex h-8 w-8 animate-spin rounded-full border-4 border-line-strong border-t-blue-600 mb-4"
       ></div>
-      <p class="text-gray-600">로딩 중...</p>
+      <p class="text-ink-2">로딩 중...</p>
     </div>
   </div>
 

@@ -156,7 +156,7 @@ async function remove(image: SlidingImage) {
 
 <template>
   <div class="space-y-6">
-    <p class="text-sm text-gray-500">
+    <p class="text-sm text-ink-3">
       노출 중 {{ activeCount }}장. 사용자는 여기 올린 그림 중에서 골라 풀 수 있습니다. 올린 사진은
       가운데를 기준으로 <strong>정사각으로 잘려</strong> 저장되므로, 중요한 부분이 가운데 오도록
       준비해 주세요. 짧은 변이 {{ MIN_SOURCE }}px 이상이어야 합니다 — 6×6 에서 한 칸이 그 1/6 로
@@ -165,20 +165,20 @@ async function remove(image: SlidingImage) {
 
     <div
       v-if="error"
-      class="p-3 bg-red-50 border border-red-200 rounded text-red-700 text-sm whitespace-pre-line"
+      class="p-3 bg-red-50 border border-red-200 rounded-control text-red-700 text-sm whitespace-pre-line"
       role="alert"
     >
       {{ error }}
     </div>
 
     <!-- 새 그림 -->
-    <section class="p-4 border border-gray-200 rounded-lg">
+    <section class="p-4 border border-line rounded-control">
       <div class="flex items-center justify-between gap-3 flex-wrap">
-        <h2 class="text-heading-md text-gray-900">그림 추가</h2>
+        <h2 class="text-heading-md text-ink">그림 추가</h2>
         <div class="flex gap-2">
           <button
             type="button"
-            class="px-3 py-2 text-sm font-medium text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50"
+            class="px-3 py-2 text-sm font-medium text-ink-2 border border-line-strong rounded-control hover:bg-surface-sub disabled:opacity-50"
             :disabled="uploading"
             @click="fileInput?.click()"
           >
@@ -186,7 +186,7 @@ async function remove(image: SlidingImage) {
           </button>
           <button
             type="button"
-            class="px-3 py-2 text-sm font-medium text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50"
+            class="px-3 py-2 text-sm font-medium text-ink-2 border border-line-strong rounded-control hover:bg-surface-sub disabled:opacity-50"
             :disabled="uploading"
             @click="openPixabay()"
           >
@@ -194,7 +194,7 @@ async function remove(image: SlidingImage) {
           </button>
           <button
             type="button"
-            class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors"
+            class="px-4 py-2 text-sm font-medium text-white bg-primary rounded-control hover:bg-primary-hover disabled:opacity-50 transition-colors"
             :disabled="picked.length === 0 || uploading"
             @click="save"
           >
@@ -203,7 +203,7 @@ async function remove(image: SlidingImage) {
           <button
             v-if="picked.length"
             type="button"
-            class="px-3 py-2 text-sm font-medium text-gray-500 rounded-lg hover:bg-gray-50"
+            class="px-3 py-2 text-sm font-medium text-ink-3 rounded-control hover:bg-surface-sub"
             :disabled="uploading"
             @click="clearForm"
           >
@@ -229,32 +229,32 @@ async function remove(image: SlidingImage) {
           <img
             :src="url"
             :alt="`고른 사진 ${i + 1} 미리보기`"
-            class="w-full aspect-square object-cover rounded-lg border border-gray-200 bg-gray-50"
+            class="w-full aspect-square object-cover rounded-control border border-line bg-surface-sub"
           />
         </li>
       </ul>
-      <p v-else class="mt-3 text-sm text-gray-400">
+      <p v-else class="mt-3 text-sm text-ink-3">
         여러 장을 한 번에 고를 수 있습니다. 가운데를 기준으로 정사각으로 잘립니다.
       </p>
     </section>
 
     <!-- 목록 -->
     <section>
-      <p v-if="isLoading" class="py-16 text-center text-gray-500">불러오는 중…</p>
-      <p v-else-if="images.length === 0" class="py-16 text-center text-gray-500">
+      <p v-if="isLoading" class="py-16 text-center text-ink-3">불러오는 중…</p>
+      <p v-else-if="images.length === 0" class="py-16 text-center text-ink-3">
         등록된 그림이 없습니다.
       </p>
       <ul v-else class="grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-3 list-none p-0">
         <li
           v-for="image in images"
           :key="image.id"
-          class="border border-gray-200 rounded-lg overflow-hidden"
+          class="border border-line rounded-control overflow-hidden"
           :class="image.is_active ? '' : 'opacity-50'"
         >
           <img
             :src="slidingImageSrc(image.thumbnail_url)"
             :alt="`퍼즐 그림 ${image.id}`"
-            class="w-full aspect-square object-cover bg-gray-50"
+            class="w-full aspect-square object-cover bg-surface-sub"
             loading="lazy"
           />
           <div class="p-2">
@@ -262,7 +262,7 @@ async function remove(image: SlidingImage) {
               <button
                 type="button"
                 class="text-xs font-medium"
-                :class="image.is_active ? 'text-green-600' : 'text-gray-400'"
+                :class="image.is_active ? 'text-green-600' : 'text-ink-3'"
                 :aria-pressed="image.is_active"
                 @click="toggle(image)"
               >
@@ -271,7 +271,7 @@ async function remove(image: SlidingImage) {
               <div class="flex items-center gap-2">
                 <button
                   type="button"
-                  class="text-xs font-medium text-blue-600"
+                  class="text-xs font-medium text-primary"
                   @click="openRanking(image)"
                 >
                   랭킹

@@ -16,13 +16,13 @@ const active = ref<TabKey>('calendar')
 
 <template>
   <div class="p-6">
-    <h1 class="text-heading-lg text-gray-900">그림 맞추기 관리</h1>
-    <p class="mt-1 text-sm text-gray-500">
+    <h1 class="text-heading-lg text-ink">그림 맞추기 관리</h1>
+    <p class="mt-1 text-sm text-ink-3">
       날짜별 오늘의 이미지와 슬라이딩 퍼즐의 그림 · 판 크기를 관리합니다. 랭킹은 '퍼즐 그림' 탭의 각
       그림에서 봅니다 — 그림마다 따로 세기 때문입니다.
     </p>
 
-    <div class="mt-6 flex gap-1 border-b border-gray-200" role="tablist">
+    <div class="mt-6 flex gap-1 border-b border-line" role="tablist">
       <button
         v-for="tab in TABS"
         :id="`sliding-tab-${tab.key}`"
@@ -34,8 +34,8 @@ const active = ref<TabKey>('calendar')
         class="px-4 py-2 -mb-px text-sm font-medium border-b-2 transition-colors"
         :class="
           active === tab.key
-            ? 'border-blue-600 text-blue-600'
-            : 'border-transparent text-gray-500 hover:text-gray-700'
+            ? 'border-primary text-primary'
+            : 'border-transparent text-ink-3 hover:text-ink-2'
         "
         @click="active = tab.key"
       >

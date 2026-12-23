@@ -42,13 +42,13 @@ const isSelected = computed(() => props.modelValue !== null && props.modelValue 
     <template #trigger>
       <button
         type="button"
-        class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm min-w-32 hover:border-gray-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        class="flex items-center justify-between gap-2 px-3 py-2 rounded-control border border-line-strong bg-white text-sm min-w-32 hover:border-line-strong transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         :disabled="disabled"
       >
-        <span :class="isSelected ? 'text-gray-800' : 'text-gray-400'">{{ selectedLabel }}</span>
+        <span :class="isSelected ? 'text-ink' : 'text-ink-3'">{{ selectedLabel }}</span>
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          class="w-4 h-4 text-gray-400 shrink-0"
+          class="w-4 h-4 text-ink-3 shrink-0"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -60,15 +60,15 @@ const isSelected = computed(() => props.modelValue !== null && props.modelValue 
     </template>
 
     <template #content="{ close }">
-      <ul class="bg-white rounded-lg shadow-lg border border-gray-100 py-1 min-w-32">
+      <ul class="bg-white rounded-control shadow-dropdown border border-line py-1 min-w-32">
         <li v-for="option in options" :key="option.value">
           <button
             type="button"
             class="w-full flex items-center justify-between gap-4 px-4 py-2 text-sm transition-colors"
             :class="
               option.value === modelValue
-                ? 'text-blue-600 bg-blue-50'
-                : 'text-gray-700 hover:bg-gray-50'
+                ? 'text-primary bg-primary-soft'
+                : 'text-ink-2 hover:bg-surface-sub'
             "
             @click="
               () => {

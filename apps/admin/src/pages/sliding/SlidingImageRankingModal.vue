@@ -85,36 +85,36 @@ async function clearAll() {
 
 <template>
   <div
-    class="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-xl bg-white shadow-xl"
+    class="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-panel bg-white shadow-modal"
     role="dialog"
     aria-modal="true"
     aria-labelledby="sliding-image-ranking-title"
   >
-    <div class="flex items-center gap-3 border-b border-gray-200 px-5 py-4">
+    <div class="flex items-center gap-3 border-b border-line px-5 py-4">
       <img
         :src="slidingImageSrc(image.thumbnail_url)"
         alt=""
-        class="h-10 w-10 shrink-0 rounded object-cover"
+        class="h-10 w-10 shrink-0 rounded-control object-cover"
       />
       <div class="min-w-0 flex-1">
-        <h3 id="sliding-image-ranking-title" class="truncate text-base font-semibold text-gray-900">
+        <h3 id="sliding-image-ranking-title" class="truncate text-base font-semibold text-ink">
           #{{ image.id }} 랭킹
         </h3>
-        <p v-if="image.author" class="truncate text-xs text-gray-500">{{ image.author }}</p>
+        <p v-if="image.author" class="truncate text-xs text-ink-3">{{ image.author }}</p>
       </div>
-      <button type="button" class="text-sm text-gray-500" @click="emit('close')">닫기</button>
+      <button type="button" class="text-sm text-ink-3" @click="emit('close')">닫기</button>
     </div>
 
     <div class="min-h-0 flex-1 overflow-y-auto px-5 py-4">
       <div
         v-if="error"
-        class="mb-3 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+        class="mb-3 rounded-control border border-red-200 bg-red-50 p-3 text-sm text-red-700"
         role="alert"
       >
         {{ error }}
       </div>
 
-      <p v-if="levels.length === 0" class="py-12 text-center text-gray-500">
+      <p v-if="levels.length === 0" class="py-12 text-center text-ink-3">
         먼저 '판 크기' 탭을 채우세요.
       </p>
 
@@ -127,11 +127,11 @@ async function clearAll() {
               type="button"
               role="tab"
               :aria-selected="levelId === l.id"
-              class="rounded-lg px-3 py-1.5 text-sm font-medium transition-colors"
+              class="rounded-control px-3 py-1.5 text-sm font-medium transition-colors"
               :class="
                 levelId === l.id
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  ? 'bg-primary text-white'
+                  : 'bg-surface-muted text-ink-2 hover:bg-line'
               "
               @click="levelId = l.id"
             >
@@ -148,14 +148,14 @@ async function clearAll() {
           </button>
         </div>
 
-        <p v-if="isLoading" class="py-12 text-center text-gray-500">불러오는 중…</p>
-        <p v-else-if="rankings.length === 0" class="py-12 text-center text-gray-500">
+        <p v-if="isLoading" class="py-12 text-center text-ink-3">불러오는 중…</p>
+        <p v-else-if="rankings.length === 0" class="py-12 text-center text-ink-3">
           등록된 기록이 없습니다.
         </p>
 
         <table v-else class="mt-3 w-full border-collapse">
           <thead>
-            <tr class="border-b border-gray-200 bg-gray-50">
+            <tr class="border-b border-line bg-surface-sub">
               <th scope="col" class="table-header w-14">순위</th>
               <th scope="col" class="table-header text-left">닉네임</th>
               <th scope="col" class="table-header">시간</th>
@@ -165,14 +165,14 @@ async function clearAll() {
             </tr>
           </thead>
           <tbody>
-            <tr v-for="(row, i) in rankings" :key="row.id" class="border-b border-gray-200">
+            <tr v-for="(row, i) in rankings" :key="row.id" class="border-b border-line">
               <td class="table-cell text-center tabular-nums">{{ i + 1 }}</td>
               <td class="table-cell font-medium">{{ row.nickname }}</td>
               <td class="table-cell text-center tabular-nums">
                 {{ formatElapsed(row.elapsed_ms) }}
               </td>
               <td class="table-cell text-center tabular-nums">{{ row.moves }}</td>
-              <td class="table-cell text-center text-xs text-gray-500">
+              <td class="table-cell text-center text-xs text-ink-3">
                 {{ new Date(row.created_at).toLocaleDateString('ko-KR') }}
               </td>
               <td class="table-cell text-center">
@@ -186,7 +186,7 @@ async function clearAll() {
       </template>
     </div>
 
-    <p class="border-t border-gray-200 px-5 py-3 text-xs text-gray-500">
+    <p class="border-t border-line px-5 py-3 text-xs text-ink-3">
       상위 10위까지만 보관됩니다. 기록은 '오늘의 이미지' 로 푼 것만 올라갑니다.
     </p>
   </div>

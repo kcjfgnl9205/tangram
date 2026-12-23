@@ -16,12 +16,10 @@ const active = ref<TabKey>('images')
 
 <template>
   <div class="p-6">
-    <h1 class="text-heading-lg text-gray-900">카드게임 관리</h1>
-    <p class="mt-1 text-sm text-gray-500">
-      카드 뒤집기 게임의 이미지 · 판 크기 · 랭킹을 관리합니다.
-    </p>
+    <h1 class="text-heading-lg text-ink">카드게임 관리</h1>
+    <p class="mt-1 text-sm text-ink-3">카드 뒤집기 게임의 이미지 · 판 크기 · 랭킹을 관리합니다.</p>
 
-    <div class="mt-6 flex gap-1 border-b border-gray-200" role="tablist">
+    <div class="mt-6 flex gap-1 border-b border-line" role="tablist">
       <button
         v-for="tab in TABS"
         :id="`memory-tab-${tab.key}`"
@@ -33,8 +31,8 @@ const active = ref<TabKey>('images')
         class="px-4 py-2 -mb-px text-sm font-medium border-b-2 transition-colors"
         :class="
           active === tab.key
-            ? 'border-blue-600 text-blue-600'
-            : 'border-transparent text-gray-500 hover:text-gray-700'
+            ? 'border-primary text-primary'
+            : 'border-transparent text-ink-3 hover:text-ink-2'
         "
         @click="active = tab.key"
       >

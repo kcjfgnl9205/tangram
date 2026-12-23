@@ -71,13 +71,13 @@ const handleClose = () => {
 
 <template>
   <div class="flex justify-center gap-2 min-w-96 min-h-96">
-    <div class="bg-white rounded-lg shadow-lg max-w-md w-full max-h-[90vh] overflow-y-auto">
+    <div class="bg-white rounded-panel shadow-modal max-w-md w-full max-h-[90vh] overflow-y-auto">
       <!-- 헤더 -->
       <div
-        class="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex justify-between items-center"
+        class="sticky top-0 bg-white border-b border-line px-6 py-4 flex justify-between items-center"
       >
-        <h2 class="text-heading-md text-gray-900">칠교놀이 편집</h2>
-        <button @click="handleClose" class="text-gray-500 hover:text-gray-700 transition-colors">
+        <h2 class="text-heading-md text-ink">칠교놀이 편집</h2>
+        <button @click="handleClose" class="text-ink-3 hover:text-ink-2 transition-colors">
           ✕
         </button>
       </div>
@@ -85,14 +85,17 @@ const handleClose = () => {
       <!-- 내용 -->
       <div class="p-6 space-y-4">
         <!-- 에러 -->
-        <div v-if="error" class="p-3 bg-red-50 border border-red-200 rounded text-red-700 text-sm">
+        <div
+          v-if="error"
+          class="p-3 bg-red-50 border border-red-200 rounded-control text-red-700 text-sm"
+        >
           {{ error }}
         </div>
 
         <!-- 작성자 원문 제목 (모두의 도안) -->
         <div v-if="tangram.title">
-          <span class="block text-sm font-medium text-gray-700 mb-1">작성자 제목</span>
-          <p class="text-sm text-gray-900">{{ tangram.title }}</p>
+          <span class="block text-sm font-medium text-ink-2 mb-1">작성자 제목</span>
+          <p class="text-sm text-ink">{{ tangram.title }}</p>
         </div>
 
         <!-- 추천 도안 여부 -->
@@ -101,17 +104,17 @@ const handleClose = () => {
             v-model="isOfficial"
             type="checkbox"
             id="isOfficial"
-            class="w-4 h-4 rounded border-gray-300 cursor-pointer"
+            class="w-4 h-4 rounded border-line-strong cursor-pointer"
             :disabled="isLoading"
           />
-          <label for="isOfficial" class="ml-2 text-sm font-medium text-gray-700 cursor-pointer">
+          <label for="isOfficial" class="ml-2 text-sm font-medium text-ink-2 cursor-pointer">
             추천 도안으로 노출
           </label>
         </div>
 
         <!-- Key -->
         <div>
-          <label for="tangramKey" class="block text-sm font-medium text-gray-700 mb-1">
+          <label for="tangramKey" class="block text-sm font-medium text-ink-2 mb-1">
             Key <span v-if="isOfficial" class="text-red-600">*</span>
           </label>
           <input
@@ -122,7 +125,7 @@ const handleClose = () => {
             :disabled="isLoading"
             aria-describedby="tangramKeyHint"
           />
-          <p id="tangramKeyHint" class="mt-1 text-caption text-gray-500">
+          <p id="tangramKeyHint" class="mt-1 text-caption text-ink-3">
             메타데이터 메뉴에 등록한 번역 key. 추천 도안은 필수, 모두의 도안은 비워 두면 작성자
             제목이 그대로 보입니다.
           </p>
@@ -130,7 +133,7 @@ const handleClose = () => {
 
         <!-- 난이도 -->
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">난이도</label>
+          <label class="block text-sm font-medium text-ink-2 mb-1">난이도</label>
           <select v-model.number="difficulty" class="input-base" :disabled="isLoading">
             <option :value="1">1 - 매우 쉬움</option>
             <option :value="2">2 - 쉬움</option>
@@ -146,33 +149,28 @@ const handleClose = () => {
             v-model="showAnswerPreview"
             type="checkbox"
             id="showAnswerPreview"
-            class="w-4 h-4 rounded border-gray-300 cursor-pointer"
+            class="w-4 h-4 rounded border-line-strong cursor-pointer"
             :disabled="isLoading"
           />
-          <label
-            for="showAnswerPreview"
-            class="ml-2 text-sm font-medium text-gray-700 cursor-pointer"
-          >
+          <label for="showAnswerPreview" class="ml-2 text-sm font-medium text-ink-2 cursor-pointer">
             답변 미리보기 표시
           </label>
         </div>
       </div>
 
       <!-- 푸터 -->
-      <div
-        class="sticky bottom-0 bg-white border-t border-gray-200 px-6 py-4 flex gap-3 justify-end"
-      >
+      <div class="sticky bottom-0 bg-white border-t border-line px-6 py-4 flex gap-3 justify-end">
         <button
           @click="handleClose"
           :disabled="isLoading"
-          class="px-4 py-2 text-sm font-medium text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 transition-colors"
+          class="px-4 py-2 text-sm font-medium text-ink-2 border border-line-strong rounded-control hover:bg-surface-sub disabled:opacity-50 transition-colors"
         >
           취소
         </button>
         <button
           @click="handleSave"
           :disabled="isLoading || !isDirty"
-          class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          class="px-4 py-2 text-sm font-medium text-white bg-primary rounded-control hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           {{ isLoading ? '저장 중...' : '저장' }}
         </button>

@@ -43,7 +43,7 @@ const navigateToGroup = (direction: 'prev' | 'next') => {
     <!-- 첫 그룹으로 -->
     <!-- <button
       v-if="currentGroup > 0"
-      class="flex items-center justify-center w-8 h-8 rounded-md hover:bg-vslideGray-86 cursor-pointer"
+      class="flex items-center justify-center w-8 h-8 rounded-control hover:bg-vslideGray-86 cursor-pointer"
       @click="navigateToGroup('prev')"
     >
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -59,7 +59,7 @@ const navigateToGroup = (direction: 'prev' | 'next') => {
 
     <!-- 이전 페이지 -->
     <button
-      class="flex items-center justify-center w-8 h-8 rounded-md"
+      class="flex items-center justify-center w-8 h-8 rounded-control"
       :class="
         currentGroup === 0
           ? 'opacity-40 cursor-not-allowed'
@@ -75,10 +75,10 @@ const navigateToGroup = (direction: 'prev' | 'next') => {
     <button
       v-for="page in pageNumbers"
       :key="page"
-      class="flex items-center justify-center w-8 h-8 border rounded-md cursor-pointer text-body-sm-normal"
+      class="flex items-center justify-center w-8 h-8 border rounded-control cursor-pointer text-body-sm-normal"
       :class="
         currentPage === page
-          ? 'bg-[#E8F4FF] text-mathblue-500 border-vslideGray-86 font-medium'
+          ? 'bg-primary-soft text-mathblue-500 border-vslideGray-86 font-medium'
           : 'bg-white text-vslideGray-30 border-vslideGray-86 hover:bg-vslideGray-86 font-normal'
       "
       @click="changePage(page)"
@@ -88,7 +88,7 @@ const navigateToGroup = (direction: 'prev' | 'next') => {
 
     <!-- 다음 페이지 -->
     <button
-      class="flex items-center justify-center w-8 h-8 rounded-md"
+      class="flex items-center justify-center w-8 h-8 rounded-control"
       :class="
         currentGroup === lastGroup
           ? 'opacity-40 cursor-not-allowed'
@@ -103,7 +103,7 @@ const navigateToGroup = (direction: 'prev' | 'next') => {
     <!-- 다음 그룹으로 -->
     <!-- <button
       v-if="lastGroup > currentGroup"
-      class="flex items-center justify-center w-8 h-8 rounded-md hover:bg-vslideGray-86 cursor-pointer"
+      class="flex items-center justify-center w-8 h-8 rounded-control hover:bg-vslideGray-86 cursor-pointer"
       @click="navigateToGroup('next')"
     >
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none">

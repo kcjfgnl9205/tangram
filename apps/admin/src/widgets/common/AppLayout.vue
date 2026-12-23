@@ -26,7 +26,7 @@ const activeNav = computed(() => allNavLinks.value.find((item) => isNavLinkActiv
 </script>
 
 <template>
-  <div class="flex h-screen overflow-hidden bg-gray-50">
+  <div class="flex h-screen overflow-hidden bg-surface-sub">
     <!-- 데스크탑: 고정 사이드바 -->
     <div class="hidden md:flex">
       <AppSidebar />
@@ -51,7 +51,7 @@ const activeNav = computed(() => allNavLinks.value.find((item) => isNavLinkActiv
     <!-- 오른쪽: 헤더 + 콘텐츠 -->
     <div class="flex flex-col flex-1 min-w-0 overflow-hidden">
       <AppHeader :active-nav="activeNav" />
-      <main class="flex-1 overflow-y-auto p-6">
+      <main class="flex-1 overflow-y-auto px-8 py-7">
         <RouterView />
       </main>
     </div>

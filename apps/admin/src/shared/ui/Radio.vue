@@ -23,9 +23,9 @@ const emit = defineEmits<{
       :checked="modelValue === value"
       :name="name"
       :disabled="disabled"
-      class="w-4 h-4 border-gray-300 text-blue-600 focus:ring-blue-500 focus:ring-offset-0 cursor-pointer disabled:cursor-not-allowed"
+      class="w-4 h-4 border-line-strong text-primary focus:ring-primary focus:ring-offset-0 cursor-pointer disabled:cursor-not-allowed"
       @change="emit('update:modelValue', value)"
     />
-    <span v-if="label" class="text-sm text-gray-700">{{ label }}</span>
+    <span v-if="label" class="text-sm text-ink-2">{{ label }}</span>
   </label>
 </template>

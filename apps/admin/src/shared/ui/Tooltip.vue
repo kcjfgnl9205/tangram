@@ -26,7 +26,7 @@ const show = ref(false)
       <div
         v-show="show"
         role="tooltip"
-        class="absolute z-50 px-2.5 py-1.5 text-xs font-medium text-white bg-gray-900 rounded-md whitespace-nowrap pointer-events-none"
+        class="absolute z-50 px-2.5 py-1.5 text-xs font-medium text-white bg-ink rounded-control whitespace-nowrap pointer-events-none"
         :class="{
           'bottom-full left-1/2 -translate-x-1/2 mb-2': placement === 'top',
           'top-full left-1/2 -translate-x-1/2 mt-2': placement === 'bottom',

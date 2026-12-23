@@ -56,8 +56,8 @@ const borderOf = (index: number) => {
   const row = Math.floor(index / p.size)
   const col = index % p.size
   return [
-    col % p.boxCols === p.boxCols - 1 && col !== p.size - 1 ? 'border-r-2 border-r-gray-500' : '',
-    row % p.boxRows === p.boxRows - 1 && row !== p.size - 1 ? 'border-b-2 border-b-gray-500' : '',
+    col % p.boxCols === p.boxCols - 1 && col !== p.size - 1 ? 'border-r-2 border-r-ink-3' : '',
+    row % p.boxRows === p.boxRows - 1 && row !== p.size - 1 ? 'border-b-2 border-b-ink-3' : '',
   ].join(' ')
 }
 
@@ -116,77 +116,77 @@ async function remove(row: SudokuRankingRow) {
 
 <template>
   <div
-    class="flex max-h-[92vh] w-full max-w-6xl flex-col rounded-xl bg-white shadow-xl"
+    class="flex max-h-[92vh] w-full max-w-6xl flex-col rounded-panel bg-white shadow-modal"
     role="dialog"
     aria-modal="true"
     aria-labelledby="sudoku-puzzle-title"
   >
-    <div class="flex items-center justify-between gap-3 border-b border-gray-200 px-5 py-4">
-      <h3 id="sudoku-puzzle-title" class="text-base font-semibold text-gray-900">{{ title }}</h3>
-      <button type="button" class="text-sm text-gray-500" @click="emit('close')">닫기</button>
+    <div class="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+      <h3 id="sudoku-puzzle-title" class="text-base font-semibold text-ink">{{ title }}</h3>
+      <button type="button" class="text-sm text-ink-3" @click="emit('close')">닫기</button>
     </div>
 
     <div class="min-h-0 flex-1 overflow-y-auto px-5 py-4">
       <div
         v-if="error"
-        class="mb-3 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+        class="mb-3 rounded-control border border-red-200 bg-red-50 p-3 text-sm text-red-700"
         role="alert"
       >
         {{ error }}
       </div>
 
-      <p v-if="isLoading" class="py-12 text-center text-gray-500">불러오는 중…</p>
+      <p v-if="isLoading" class="py-12 text-center text-ink-3">불러오는 중…</p>
 
-      <p v-else-if="!puzzle" class="py-12 text-center text-gray-500">문제를 찾을 수 없습니다.</p>
+      <p v-else-if="!puzzle" class="py-12 text-center text-ink-3">문제를 찾을 수 없습니다.</p>
 
       <div v-else class="flex flex-wrap gap-6">
         <!-- 문제 -->
         <section class="shrink-0">
           <div class="mb-2 flex items-center justify-between gap-3">
-            <h4 class="text-sm font-semibold text-gray-700">
+            <h4 class="text-sm font-semibold text-ink-2">
               문제 #{{ puzzle.puzzleId }}
-              <span class="font-normal text-gray-500">· 주어진 칸 {{ givenCount }}개</span>
+              <span class="font-normal text-ink-3">· 주어진 칸 {{ givenCount }}개</span>
             </h4>
-            <label class="flex cursor-pointer items-center gap-1.5 text-xs text-gray-600">
+            <label class="flex cursor-pointer items-center gap-1.5 text-xs text-ink-2">
               <input v-model="showSolution" type="checkbox" class="h-3.5 w-3.5" />
               정답 보기
             </label>
           </div>
           <div
-            class="grid w-fit border-2 border-gray-500"
+            class="grid w-fit border-2 border-ink-3"
             :style="{ gridTemplateColumns: `repeat(${puzzle.size}, 2.75rem)` }"
           >
             <span
               v-for="(cell, i) in cells"
               :key="i"
-              class="grid h-11 w-11 place-items-center border-r border-b border-gray-200 text-base tabular-nums last:border-r-0"
-              :class="[borderOf(i), cell.given ? 'font-semibold text-gray-900' : 'text-blue-500']"
+              class="grid h-11 w-11 place-items-center border-r border-b border-line text-base tabular-nums last:border-r-0"
+              :class="[borderOf(i), cell.given ? 'font-semibold text-ink' : 'text-primary']"
             >
               {{ cell.value }}
             </span>
           </div>
-          <p class="mt-2 text-xs text-gray-400">
+          <p class="mt-2 text-xs text-ink-3">
             사용자 화면에서는 {{ puzzle.symbolSet === 'shape' ? '도형' : '숫자' }}으로 나옵니다.
           </p>
         </section>
 
         <!-- 랭킹 -->
         <section class="min-w-0 flex-1">
-          <h4 class="mb-2 text-sm font-semibold text-gray-700">
+          <h4 class="mb-2 text-sm font-semibold text-ink-2">
             이 문제의 기록
-            <span class="font-normal text-gray-500">{{ rankings.length }}건</span>
+            <span class="font-normal text-ink-3">{{ rankings.length }}건</span>
           </h4>
-          <p v-if="rankings.length === 0" class="py-10 text-center text-sm text-gray-400">
+          <p v-if="rankings.length === 0" class="py-10 text-center text-sm text-ink-3">
             아직 등록된 기록이 없습니다.
           </p>
           <!--
             순위표는 좁고 촘촘한 편이 읽기 쉽다 — 공용 table-cell(px-4 py-3)은
             이 폭에서 줄 사이가 너무 벌어져 눈이 가로로 흩어진다.
           -->
-          <div v-else class="overflow-hidden rounded-lg border border-gray-200">
+          <div v-else class="overflow-hidden rounded-control border border-line">
             <table class="w-full border-collapse text-sm">
               <thead>
-                <tr class="bg-gray-50 text-xs text-gray-500">
+                <tr class="bg-surface-sub text-xs text-ink-3">
                   <th scope="col" class="w-10 px-2 py-2 text-center font-medium">#</th>
                   <th scope="col" class="px-2 py-2 text-left font-medium">닉네임</th>
                   <th scope="col" class="w-20 px-2 py-2 text-right font-medium">시간</th>
@@ -198,33 +198,33 @@ async function remove(row: SudokuRankingRow) {
                 <tr
                   v-for="(row, i) in rankings"
                   :key="row.id"
-                  class="border-t border-gray-100 transition-colors hover:bg-gray-50"
+                  class="border-t border-line transition-colors hover:bg-surface-sub"
                 >
                   <td class="px-2 py-1.5 text-center tabular-nums">
                     <span
                       v-if="i < 3"
                       class="inline-grid h-5 w-5 place-items-center rounded-full text-xs font-bold text-white"
-                      :class="['bg-amber-400', 'bg-gray-400', 'bg-amber-700'][i]"
+                      :class="['bg-amber-400', 'bg-ink-3', 'bg-amber-700'][i]"
                     >
                       {{ i + 1 }}
                     </span>
-                    <span v-else class="text-gray-400">{{ i + 1 }}</span>
+                    <span v-else class="text-ink-3">{{ i + 1 }}</span>
                   </td>
-                  <td class="truncate px-2 py-1.5 font-medium text-gray-900">
+                  <td class="truncate px-2 py-1.5 font-medium text-ink">
                     {{ row.nickname }}
                   </td>
                   <td class="px-2 py-1.5 text-right tabular-nums">
                     {{ formatElapsed(row.elapsed_ms) }}
                   </td>
                   <td
-                    class="px-2 py-1.5 text-right text-xs whitespace-nowrap text-gray-400 tabular-nums"
+                    class="px-2 py-1.5 text-right text-xs whitespace-nowrap text-ink-3 tabular-nums"
                   >
                     {{ formatWhen(row.created_at) }}
                   </td>
                   <td class="px-2 py-1.5 text-right">
                     <button
                       type="button"
-                      class="cursor-pointer text-xs text-gray-400 transition-colors hover:text-red-600"
+                      class="cursor-pointer text-xs text-ink-3 transition-colors hover:text-red-600"
                       :aria-label="`${row.nickname} 기록 삭제`"
                       @click="remove(row)"
                     >

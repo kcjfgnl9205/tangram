@@ -89,7 +89,7 @@ async function remove(level: MemoryLevel) {
 
 <template>
   <div class="space-y-4">
-    <p class="text-sm text-gray-500">
+    <p class="text-sm text-ink-3">
       사용자 화면에 보이는 판 목록입니다. 가로·세로를 각각 {{ MIN_SIDE }}~{{ MAX_SIDE }} 로
       등록하며, 가로와 세로가 달라도 됩니다(예: 3 × 4). 카드가 짝을 이뤄야 하므로 전체 칸 수는
       짝수여야 합니다. 이미지가 부족한 판은 사용자 화면에서 선택할 수 없습니다.
@@ -97,7 +97,7 @@ async function remove(level: MemoryLevel) {
 
     <div
       v-if="error"
-      class="p-3 bg-red-50 border border-red-200 rounded text-red-700 text-sm"
+      class="p-3 bg-red-50 border border-red-200 rounded-control text-red-700 text-sm"
       role="alert"
     >
       {{ error }}
@@ -105,24 +105,24 @@ async function remove(level: MemoryLevel) {
 
     <form class="flex items-end gap-2 flex-wrap" @submit.prevent="add">
       <div>
-        <label for="memory-row" class="block text-sm font-medium text-gray-700 mb-1">세로</label>
+        <label for="memory-row" class="block text-sm font-medium text-ink-2 mb-1">세로</label>
         <select id="memory-row" v-model.number="newRow" class="input-base !w-24">
           <option v-for="n in SIDES" :key="n" :value="n">{{ n }}</option>
         </select>
       </div>
-      <span class="pb-2 text-gray-400">×</span>
+      <span class="pb-2 text-ink-3">×</span>
       <div>
-        <label for="memory-col" class="block text-sm font-medium text-gray-700 mb-1">가로</label>
+        <label for="memory-col" class="block text-sm font-medium text-ink-2 mb-1">가로</label>
         <select id="memory-col" v-model.number="newCol" class="input-base !w-24">
           <option v-for="n in SIDES" :key="n" :value="n">{{ n }}</option>
         </select>
       </div>
-      <div class="pb-2 text-sm text-gray-500 tabular-nums">
+      <div class="pb-2 text-sm text-ink-3 tabular-nums">
         = 카드 {{ cellCount }}장 · 이미지 {{ cellCount / 2 }}장 필요
       </div>
       <button
         type="submit"
-        class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors"
+        class="px-4 py-2 text-sm font-medium text-white bg-primary rounded-control hover:bg-primary-hover disabled:opacity-50 transition-colors"
         :disabled="Boolean(invalidReason)"
       >
         + 추가
@@ -131,14 +131,14 @@ async function remove(level: MemoryLevel) {
 
     <p v-if="invalidReason" class="text-sm text-amber-700" role="status">{{ invalidReason }}</p>
 
-    <p v-if="isLoading" class="py-16 text-center text-gray-500">불러오는 중…</p>
-    <p v-else-if="levels.length === 0" class="py-16 text-center text-gray-500">
+    <p v-if="isLoading" class="py-16 text-center text-ink-3">불러오는 중…</p>
+    <p v-else-if="levels.length === 0" class="py-16 text-center text-ink-3">
       등록된 판이 없습니다.
     </p>
 
     <table v-else class="w-full border-collapse">
       <thead>
-        <tr class="border-b border-gray-200 bg-gray-50">
+        <tr class="border-b border-line bg-surface-sub">
           <th scope="col" class="table-header text-left">판 크기 (세로 × 가로)</th>
           <th scope="col" class="table-header">필요한 이미지</th>
           <th scope="col" class="table-header w-24">노출</th>
@@ -149,7 +149,7 @@ async function remove(level: MemoryLevel) {
         <tr
           v-for="level in levels"
           :key="level.id"
-          class="border-b border-gray-200"
+          class="border-b border-line"
           :class="level.is_active ? '' : 'opacity-50'"
         >
           <td class="table-cell font-medium tabular-nums">
@@ -169,7 +169,7 @@ async function remove(level: MemoryLevel) {
             <button
               type="button"
               class="text-sm font-medium"
-              :class="level.is_active ? 'text-green-600' : 'text-gray-400'"
+              :class="level.is_active ? 'text-green-600' : 'text-ink-3'"
               :aria-pressed="level.is_active"
               @click="toggle(level)"
             >

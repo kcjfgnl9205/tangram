@@ -123,15 +123,18 @@ onMounted(loadMetadata)
   <div>
     <div class="mb-6 flex justify-between items-start">
       <div>
-        <h1 class="text-display-md text-gray-900 mb-2">메타데이터 관리</h1>
-        <p class="text-body-md text-gray-600">다국어 메타데이터를 관리합니다</p>
+        <h1 class="text-heading-lg text-ink mb-2">메타데이터 관리</h1>
+        <p class="text-body-md text-ink-2">다국어 메타데이터를 관리합니다</p>
       </div>
       <button @click="showAddForm = !showAddForm" class="btn-primary">+ 새 항목</button>
     </div>
 
     <!-- 새 항목 추가 폼 -->
-    <div v-if="showAddForm" class="mb-6 p-6 bg-blue-50 border border-blue-200 rounded-lg">
-      <h3 class="text-heading-sm text-blue-900 mb-4">새 항목 추가</h3>
+    <div
+      v-if="showAddForm"
+      class="mb-6 p-6 bg-primary-soft border border-primary/25 rounded-control"
+    >
+      <h3 class="text-heading-sm text-primary-strong mb-4">새 항목 추가</h3>
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
         <input
           v-model="newKey"
@@ -165,7 +168,7 @@ onMounted(loadMetadata)
       <div class="flex gap-3 justify-end">
         <button
           @click="showAddForm = false"
-          class="px-4 py-2 text-sm font-medium border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+          class="px-4 py-2 text-sm font-medium border border-line-strong rounded-control hover:bg-surface-sub transition-colors"
         >
           취소
         </button>
@@ -178,7 +181,7 @@ onMounted(loadMetadata)
     <!-- 에러 알림 -->
     <div
       v-if="error"
-      class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm"
+      class="mb-6 p-4 bg-red-50 border border-red-200 rounded-control text-red-700 text-sm"
     >
       {{ error }}
     </div>
@@ -186,19 +189,19 @@ onMounted(loadMetadata)
     <!-- 로딩 상태 -->
     <div v-if="isLoading" class="text-center py-12">
       <div
-        class="inline-flex h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-600 mb-4"
+        class="inline-flex h-8 w-8 animate-spin rounded-full border-4 border-line-strong border-t-blue-600 mb-4"
       ></div>
-      <p class="text-gray-600">로딩 중...</p>
+      <p class="text-ink-2">로딩 중...</p>
     </div>
 
     <!-- 테이블 -->
     <div
       v-else-if="metadata.length > 0"
-      class="bg-white border border-gray-200 rounded-lg overflow-hidden"
+      class="bg-white border border-line rounded-control overflow-hidden"
     >
       <table class="w-full">
         <thead>
-          <tr class="border-b border-gray-200 bg-gray-50">
+          <tr class="border-b border-line bg-surface-sub">
             <th class="table-header">Key</th>
             <th class="table-header">한국어 (ko)</th>
             <th class="table-header">English (en)</th>
@@ -210,7 +213,7 @@ onMounted(loadMetadata)
           <tr
             v-for="item in metadata"
             :key="item.id"
-            class="border-b border-gray-200 hover:bg-gray-50"
+            class="border-b border-line hover:bg-surface-sub"
           >
             <td class="table-cell font-mono text-xs">{{ item.key }}</td>
             <td class="table-cell">
@@ -251,8 +254,8 @@ onMounted(loadMetadata)
     </div>
 
     <!-- 빈 상태 -->
-    <div v-else class="text-center py-12 bg-gray-50 border border-gray-200 rounded-lg">
-      <p class="text-gray-600">메타데이터가 없습니다</p>
+    <div v-else class="text-center py-12 bg-surface-sub border border-line rounded-control">
+      <p class="text-ink-2">메타데이터가 없습니다</p>
     </div>
   </div>
 </template>

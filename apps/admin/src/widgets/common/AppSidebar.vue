@@ -44,14 +44,14 @@ watch(
 </script>
 
 <template>
-  <aside class="flex flex-col w-64 h-full bg-gray-900 text-white">
+  <aside class="flex flex-col w-64 h-full bg-ink text-white">
     <!-- Logo -->
-    <div class="flex items-center justify-between h-16 px-5 border-b border-gray-700 shrink-0">
-      <span class="text-lg font-bold tracking-tight">로고</span>
+    <div class="flex items-center justify-between h-16 px-5 border-b border-white/10 shrink-0">
+      <span class="text-lg font-bold tracking-tight">PUZMU</span>
 
       <!-- 모바일 닫기 버튼 -->
       <button
-        class="md:hidden p-1.5 rounded hover:bg-gray-700 transition-colors"
+        class="md:hidden p-1.5 rounded-control hover:bg-white/10 transition-colors"
         aria-label="사이드바 닫기"
         @click="layoutStore.closeSidebar()"
       >
@@ -79,23 +79,23 @@ watch(
           <template v-if="'divider' in item">
             <div class="px-1 pt-3 pb-1">
               <div v-if="item.label" class="flex items-center gap-2">
-                <span class="text-[10px] font-semibold tracking-widest text-gray-500 uppercase">
+                <span class="text-[10px] font-semibold tracking-widest text-white/40 uppercase">
                   {{ item.label }}
                 </span>
-                <div class="flex-1 h-px bg-gray-700" />
+                <div class="flex-1 h-px bg-white/10" />
               </div>
-              <hr v-else class="border-gray-700" />
+              <hr v-else class="border-white/10" />
             </div>
           </template>
 
           <!-- children이 있는 경우: 아코디언 -->
           <template v-else-if="item.children?.length">
             <button
-              class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
+              class="w-full flex items-center justify-between px-3 py-2.5 rounded-control text-sm font-medium transition-colors"
               :class="
                 hasActiveChild(item)
-                  ? 'text-white bg-gray-700'
-                  : 'text-gray-400 hover:bg-gray-800 hover:text-white'
+                  ? 'text-white bg-white/10'
+                  : 'text-white/60 hover:bg-white/10 hover:text-white'
               "
               @click="toggleItem(item.name)"
             >
@@ -120,16 +120,16 @@ watch(
             <Transition name="accordion">
               <ul
                 v-if="openItems.has(item.name)"
-                class="mt-0.5 ml-2 pl-3 border-l border-gray-700 space-y-0.5"
+                class="mt-0.5 ml-2 pl-3 border-l border-white/10 space-y-0.5"
               >
                 <li v-for="child in item.children" :key="child.name">
                   <RouterLink
                     :to="{ name: child.name }"
-                    class="flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors"
+                    class="flex items-center px-3 py-2 rounded-control text-sm font-medium transition-colors"
                     :class="
                       isActive(child)
-                        ? 'bg-blue-600 text-white'
-                        : 'text-gray-400 hover:bg-gray-800 hover:text-white'
+                        ? 'bg-primary text-white'
+                        : 'text-white/60 hover:bg-white/10 hover:text-white'
                     "
                     @click="layoutStore.closeSidebar()"
                   >
@@ -144,11 +144,11 @@ watch(
           <RouterLink
             v-else
             :to="{ name: item.name }"
-            class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
+            class="flex items-center gap-2.5 px-3 py-2.5 rounded-control text-sm font-medium transition-colors"
             :class="
               isActive(item)
-                ? 'bg-blue-600 text-white'
-                : 'text-gray-400 hover:bg-gray-800 hover:text-white'
+                ? 'bg-primary text-white'
+                : 'text-white/60 hover:bg-white/10 hover:text-white'
             "
             @click="layoutStore.closeSidebar()"
           >
@@ -160,16 +160,16 @@ watch(
     </nav>
 
     <!-- Bottom Navigation -->
-    <div class="border-t border-gray-700 py-3 shrink-0">
+    <div class="border-t border-white/10 py-3 shrink-0">
       <ul class="space-y-0.5 px-2">
         <li v-for="item in bottomNavigation" :key="item.name">
           <RouterLink
             :to="{ name: item.name }"
-            class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
+            class="flex items-center gap-2.5 px-3 py-2.5 rounded-control text-sm font-medium transition-colors"
             :class="
               isActive(item)
-                ? 'bg-blue-600 text-white'
-                : 'text-gray-400 hover:bg-gray-800 hover:text-white'
+                ? 'bg-primary text-white'
+                : 'text-white/60 hover:bg-white/10 hover:text-white'
             "
             @click="layoutStore.closeSidebar()"
           >

@@ -100,11 +100,11 @@ function showToast(type: ToastType, duration?: number) {
 <template>
   <div class="space-y-6 max-w-3xl">
     <!-- Button -->
-    <section class="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
-      <h2 class="text-base font-semibold text-gray-800 border-b border-gray-100 pb-3">Button</h2>
+    <section class="bg-white rounded-card border border-line p-6 space-y-4">
+      <h2 class="text-base font-semibold text-ink border-b border-line pb-3">Button</h2>
 
       <div class="space-y-3">
-        <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">Variants</p>
+        <p class="text-xs text-ink-3 font-medium uppercase tracking-wide">Variants</p>
         <div class="flex flex-wrap gap-2">
           <Button>Primary</Button>
           <Button variant="secondary">Secondary</Button>
@@ -114,7 +114,7 @@ function showToast(type: ToastType, duration?: number) {
       </div>
 
       <div class="space-y-3">
-        <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">Sizes</p>
+        <p class="text-xs text-ink-3 font-medium uppercase tracking-wide">Sizes</p>
         <div class="flex flex-wrap items-center gap-2">
           <Button size="sm">Small</Button>
           <Button size="md">Medium</Button>
@@ -123,7 +123,7 @@ function showToast(type: ToastType, duration?: number) {
       </div>
 
       <div class="space-y-3">
-        <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">States</p>
+        <p class="text-xs text-ink-3 font-medium uppercase tracking-wide">States</p>
         <div class="flex flex-wrap items-center gap-2">
           <Button disabled>Disabled</Button>
           <Button variant="secondary" disabled>Disabled</Button>
@@ -135,8 +135,8 @@ function showToast(type: ToastType, duration?: number) {
     </section>
 
     <!-- Input -->
-    <section class="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
-      <h2 class="text-base font-semibold text-gray-800 border-b border-gray-100 pb-3">Input</h2>
+    <section class="bg-white rounded-card border border-line p-6 space-y-4">
+      <h2 class="text-base font-semibold text-ink border-b border-line pb-3">Input</h2>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Input
@@ -152,8 +152,8 @@ function showToast(type: ToastType, duration?: number) {
     </section>
 
     <!-- Checkbox -->
-    <section class="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
-      <h2 class="text-base font-semibold text-gray-800 border-b border-gray-100 pb-3">Checkbox</h2>
+    <section class="bg-white rounded-card border border-line p-6 space-y-4">
+      <h2 class="text-base font-semibold text-ink border-b border-line pb-3">Checkbox</h2>
 
       <div class="flex flex-wrap gap-6">
         <Checkbox v-model="check1" label="동의합니다" />
@@ -161,12 +161,12 @@ function showToast(type: ToastType, duration?: number) {
         <Checkbox :model-value="false" label="비활성" disabled />
         <Checkbox :model-value="true" label="비활성 선택됨" disabled />
       </div>
-      <p class="text-xs text-gray-400">check1: {{ check1 }} / check2: {{ check2 }}</p>
+      <p class="text-xs text-ink-3">check1: {{ check1 }} / check2: {{ check2 }}</p>
     </section>
 
     <!-- Radio -->
-    <section class="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
-      <h2 class="text-base font-semibold text-gray-800 border-b border-gray-100 pb-3">Radio</h2>
+    <section class="bg-white rounded-card border border-line p-6 space-y-4">
+      <h2 class="text-base font-semibold text-ink border-b border-line pb-3">Radio</h2>
 
       <div class="flex flex-wrap gap-6">
         <Radio
@@ -179,12 +179,12 @@ function showToast(type: ToastType, duration?: number) {
         />
         <Radio :model-value="''" value="disabled" label="비활성" name="sample-radio" disabled />
       </div>
-      <p class="text-xs text-gray-400">선택됨: {{ radioValue }}</p>
+      <p class="text-xs text-ink-3">선택됨: {{ radioValue }}</p>
     </section>
 
     <!-- Select -->
-    <section class="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
-      <h2 class="text-base font-semibold text-gray-800 border-b border-gray-100 pb-3">Select</h2>
+    <section class="bg-white rounded-card border border-line p-6 space-y-4">
+      <h2 class="text-base font-semibold text-ink border-b border-line pb-3">Select</h2>
 
       <div class="flex flex-wrap items-center gap-4">
         <SelectDropdown
@@ -200,12 +200,12 @@ function showToast(type: ToastType, duration?: number) {
           disabled
         />
       </div>
-      <p class="text-xs text-gray-400">선택됨: {{ selectValue ?? '없음' }}</p>
+      <p class="text-xs text-ink-3">선택됨: {{ selectValue ?? '없음' }}</p>
     </section>
 
     <!-- Textarea -->
-    <section class="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
-      <h2 class="text-base font-semibold text-gray-800 border-b border-gray-100 pb-3">Textarea</h2>
+    <section class="bg-white rounded-card border border-line p-6 space-y-4">
+      <h2 class="text-base font-semibold text-ink border-b border-line pb-3">Textarea</h2>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Textarea v-model="textareaValue" label="내용" placeholder="내용을 입력하세요" :rows="3" />
@@ -220,8 +220,8 @@ function showToast(type: ToastType, duration?: number) {
     </section>
 
     <!-- Tooltip -->
-    <section class="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
-      <h2 class="text-base font-semibold text-gray-800 border-b border-gray-100 pb-3">Tooltip</h2>
+    <section class="bg-white rounded-card border border-line p-6 space-y-4">
+      <h2 class="text-base font-semibold text-ink border-b border-line pb-3">Tooltip</h2>
 
       <div class="flex flex-wrap gap-4 py-4">
         <Tooltip content="위쪽 툴팁" placement="top">
@@ -240,8 +240,8 @@ function showToast(type: ToastType, duration?: number) {
     </section>
 
     <!-- Modal -->
-    <section class="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
-      <h2 class="text-base font-semibold text-gray-800 border-b border-gray-100 pb-3">Modal</h2>
+    <section class="bg-white rounded-card border border-line p-6 space-y-4">
+      <h2 class="text-base font-semibold text-ink border-b border-line pb-3">Modal</h2>
 
       <div class="flex flex-wrap gap-2">
         <Button @click="openStacked">모달 스택 테스트</Button>
@@ -249,8 +249,8 @@ function showToast(type: ToastType, duration?: number) {
     </section>
 
     <!-- Toast -->
-    <section class="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
-      <h2 class="text-base font-semibold text-gray-800 border-b border-gray-100 pb-3">Toast</h2>
+    <section class="bg-white rounded-card border border-line p-6 space-y-4">
+      <h2 class="text-base font-semibold text-ink border-b border-line pb-3">Toast</h2>
 
       <div class="flex flex-wrap items-end gap-4">
         <SelectDropdown
@@ -262,7 +262,7 @@ function showToast(type: ToastType, duration?: number) {
       </div>
 
       <div class="space-y-3">
-        <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">Types</p>
+        <p class="text-xs text-ink-3 font-medium uppercase tracking-wide">Types</p>
         <div class="flex flex-wrap gap-2">
           <Button variant="secondary" size="sm" @click="showToast('info')">Info</Button>
           <Button variant="secondary" size="sm" @click="showToast('success')">Success</Button>

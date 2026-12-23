@@ -123,14 +123,14 @@ async function handleSave() {
   <div class="p-6">
     <div class="flex items-start justify-between gap-4">
       <div>
-        <h1 class="text-heading-lg text-gray-900">펜토미노 도안 만들기</h1>
-        <p class="mt-1 text-sm text-gray-500">
+        <h1 class="text-heading-lg text-ink">펜토미노 도안 만들기</h1>
+        <p class="mt-1 text-sm text-ink-3">
           오른쪽에서 조각을 누르면 캔버스에 하나씩 올라갑니다. 같은 조각을 여러 번 써도 됩니다.
         </p>
       </div>
       <RouterLink
         :to="{ name: ROUTE_NAME.PENTOMINO }"
-        class="shrink-0 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+        class="shrink-0 rounded-control border border-line-strong px-4 py-2 text-sm font-medium text-ink-2 hover:bg-surface-sub"
       >
         목록으로
       </RouterLink>
@@ -139,7 +139,7 @@ async function handleSave() {
     <div class="mt-6 flex flex-col gap-6 xl:flex-row">
       <div class="min-w-0 flex-1">
         <PentominoCanvas ref="canvas" :editor="editor" />
-        <p class="mt-3 text-xs text-gray-400">
+        <p class="mt-3 text-xs text-ink-3">
           <kbd class="font-sans font-semibold">R</kbd>/<kbd class="font-sans font-semibold">E</kbd>
           회전 · <kbd class="font-sans font-semibold">F</kbd> 좌우반전 ·
           <kbd class="font-sans font-semibold">G</kbd> 상하반전 ·
@@ -147,13 +147,13 @@ async function handleSave() {
         </p>
       </div>
 
-      <aside class="w-full shrink-0 rounded-xl border border-gray-200 bg-white p-5 xl:w-72">
+      <aside class="w-full shrink-0 rounded-card border border-line bg-white p-5 xl:w-72">
         <div class="mb-4 flex items-baseline justify-between">
-          <p class="text-sm font-medium text-gray-500">조각</p>
+          <p class="text-sm font-medium text-ink-3">조각</p>
           <button
             v-if="editor.pieces.value.length"
             type="button"
-            class="text-xs text-gray-400 hover:text-gray-600"
+            class="text-xs text-ink-3 hover:text-ink-2"
             @click="editor.clear()"
           >
             전부 빼기
@@ -164,28 +164,28 @@ async function handleSave() {
           <div v-for="piece in PIECE_NAMES" :key="piece" class="relative">
             <button
               type="button"
-              class="flex h-20 w-full flex-col items-center justify-center gap-1 rounded-lg border transition-colors hover:border-blue-400"
+              class="flex h-20 w-full flex-col items-center justify-center gap-1 rounded-control border transition-colors hover:border-primary"
               :class="
                 editor.countOf(piece)
-                  ? 'border-gray-200 bg-white'
-                  : 'border-dashed border-gray-300 bg-gray-50'
+                  ? 'border-line bg-white'
+                  : 'border-dashed border-line-strong bg-surface-sub'
               "
               :aria-label="`${piece} 조각 추가`"
               @click="editor.add(piece)"
             >
               <PiecePreview :piece="piece" :class="editor.countOf(piece) ? '' : 'opacity-30'" />
-              <span class="text-[10px] font-bold text-gray-400">{{ piece }}</span>
+              <span class="text-[10px] font-bold text-ink-3">{{ piece }}</span>
             </button>
 
             <template v-if="editor.countOf(piece)">
               <span
-                class="pointer-events-none absolute bottom-1 left-1 rounded bg-gray-900/80 px-1 text-[10px] font-bold text-white"
+                class="pointer-events-none absolute bottom-1 left-1 rounded-control bg-ink/80 px-1 text-[10px] font-bold text-white"
               >
                 ×{{ editor.countOf(piece) }}
               </span>
               <button
                 type="button"
-                class="absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-gray-900 text-xs leading-none font-bold text-white hover:bg-red-600"
+                class="absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-ink text-xs leading-none font-bold text-white hover:bg-red-600"
                 :aria-label="`${piece} 조각 하나 빼기`"
                 @click="editor.removeLast(piece)"
               >
@@ -195,21 +195,21 @@ async function handleSave() {
           </div>
         </div>
 
-        <p class="mt-4 text-xs text-gray-400">
+        <p class="mt-4 text-xs text-ink-3">
           올린 조각 {{ editor.pieces.value.length }}개 · {{ editor.pieces.value.length * 5 }}칸
         </p>
 
         <!-- 저장 — 칠교놀이와 같은 항목을 받는다 -->
-        <div class="mt-6 space-y-3 border-t border-gray-200 pt-5">
+        <div class="mt-6 space-y-3 border-t border-line pt-5">
           <div
             v-if="error"
-            class="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+            class="rounded-control border border-red-200 bg-red-50 p-3 text-sm text-red-700"
           >
             {{ error }}
           </div>
 
           <div>
-            <label for="pentominoTitle" class="mb-1 block text-sm font-medium text-gray-700">
+            <label for="pentominoTitle" class="mb-1 block text-sm font-medium text-ink-2">
               제목 <span class="text-red-600">*</span>
             </label>
             <input
@@ -223,7 +223,7 @@ async function handleSave() {
           </div>
 
           <div>
-            <label for="pentominoTitleLang" class="mb-1 block text-sm font-medium text-gray-700">
+            <label for="pentominoTitleLang" class="mb-1 block text-sm font-medium text-ink-2">
               제목 언어
             </label>
             <select
@@ -239,10 +239,7 @@ async function handleSave() {
           </div>
 
           <div>
-            <label
-              for="pentominoNewDifficulty"
-              class="mb-1 block text-sm font-medium text-gray-700"
-            >
+            <label for="pentominoNewDifficulty" class="mb-1 block text-sm font-medium text-ink-2">
               난이도
             </label>
             <select
@@ -264,19 +261,19 @@ async function handleSave() {
               id="pentominoNewOfficial"
               v-model="isOfficial"
               type="checkbox"
-              class="h-4 w-4 cursor-pointer rounded border-gray-300"
+              class="h-4 w-4 cursor-pointer rounded border-line-strong"
               :disabled="isSaving"
             />
             <label
               for="pentominoNewOfficial"
-              class="ml-2 cursor-pointer text-sm font-medium text-gray-700"
+              class="ml-2 cursor-pointer text-sm font-medium text-ink-2"
             >
               추천 도안으로 노출
             </label>
           </div>
 
           <div>
-            <label for="pentominoNewKey" class="mb-1 block text-sm font-medium text-gray-700">
+            <label for="pentominoNewKey" class="mb-1 block text-sm font-medium text-ink-2">
               Key <span v-if="isOfficial" class="text-red-600">*</span>
             </label>
             <input

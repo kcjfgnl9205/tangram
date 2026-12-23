@@ -72,26 +72,26 @@ async function clearAll() {
 
 <template>
   <div class="space-y-4">
-    <p class="text-sm text-gray-500">
+    <p class="text-sm text-ink-3">
       판 크기별 상위 10위까지만 보관됩니다. 11위 이하는 새 기록이 등록될 때 자동으로 삭제됩니다.
     </p>
 
     <div
       v-if="error"
-      class="p-3 bg-red-50 border border-red-200 rounded text-red-700 text-sm"
+      class="p-3 bg-red-50 border border-red-200 rounded-control text-red-700 text-sm"
       role="alert"
     >
       {{ error }}
     </div>
 
-    <p v-if="levels.length === 0" class="py-16 text-center text-gray-500">
+    <p v-if="levels.length === 0" class="py-16 text-center text-ink-3">
       먼저 '판 크기' 탭에서 판 크기를 등록하세요.
     </p>
 
     <template v-else>
       <div class="flex items-end justify-between gap-2 flex-wrap">
         <div>
-          <label for="memory-rank-level" class="block text-sm font-medium text-gray-700 mb-1">
+          <label for="memory-rank-level" class="block text-sm font-medium text-ink-2 mb-1">
             판 크기
           </label>
           <select id="memory-rank-level" v-model.number="levelId" class="input-base">
@@ -110,14 +110,14 @@ async function clearAll() {
         </button>
       </div>
 
-      <p v-if="isLoading" class="py-16 text-center text-gray-500">불러오는 중…</p>
-      <p v-else-if="rankings.length === 0" class="py-16 text-center text-gray-500">
+      <p v-if="isLoading" class="py-16 text-center text-ink-3">불러오는 중…</p>
+      <p v-else-if="rankings.length === 0" class="py-16 text-center text-ink-3">
         등록된 기록이 없습니다.
       </p>
 
       <table v-else class="w-full border-collapse">
         <thead>
-          <tr class="border-b border-gray-200 bg-gray-50">
+          <tr class="border-b border-line bg-surface-sub">
             <th scope="col" class="table-header w-16">순위</th>
             <th scope="col" class="table-header text-left">닉네임</th>
             <th scope="col" class="table-header">시간</th>
@@ -127,12 +127,12 @@ async function clearAll() {
           </tr>
         </thead>
         <tbody>
-          <tr v-for="(row, i) in rankings" :key="row.id" class="border-b border-gray-200">
+          <tr v-for="(row, i) in rankings" :key="row.id" class="border-b border-line">
             <td class="table-cell text-center tabular-nums">{{ i + 1 }}</td>
             <td class="table-cell font-medium">{{ row.nickname }}</td>
             <td class="table-cell text-center tabular-nums">{{ formatElapsed(row.elapsed_ms) }}</td>
             <td class="table-cell text-center tabular-nums">{{ row.moves }}</td>
-            <td class="table-cell text-center text-xs text-gray-500">
+            <td class="table-cell text-center text-xs text-ink-3">
               {{ new Date(row.created_at).toLocaleDateString('ko-KR') }}
             </td>
             <td class="table-cell text-center">

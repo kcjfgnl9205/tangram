@@ -20,10 +20,10 @@ const emit = defineEmits<{
         type="checkbox"
         :checked="modelValue"
         :disabled="disabled"
-        class="peer w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 focus:ring-offset-0 cursor-pointer disabled:cursor-not-allowed"
+        class="peer w-4 h-4 rounded border-line-strong text-primary focus:ring-primary focus:ring-offset-0 cursor-pointer disabled:cursor-not-allowed"
         @change="emit('update:modelValue', ($event.target as HTMLInputElement).checked)"
       />
     </div>
-    <span v-if="label" class="text-sm text-gray-700">{{ label }}</span>
+    <span v-if="label" class="text-sm text-ink-2">{{ label }}</span>
   </label>
 </template>

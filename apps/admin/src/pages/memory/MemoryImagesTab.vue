@@ -123,7 +123,7 @@ async function remove(image: MemoryCardImage) {
   <div class="space-y-8">
     <div
       v-if="error"
-      class="p-3 bg-red-50 border border-red-200 rounded text-red-700 text-sm whitespace-pre-line"
+      class="p-3 bg-red-50 border border-red-200 rounded-control text-red-700 text-sm whitespace-pre-line"
       role="alert"
     >
       {{ error }}
@@ -131,13 +131,13 @@ async function remove(image: MemoryCardImage) {
 
     <!-- 뒷면 -->
     <section>
-      <h2 class="text-heading-md text-gray-900">기본 카드 뒷면</h2>
-      <p class="mt-1 text-xs text-gray-500">
+      <h2 class="text-heading-md text-ink">기본 카드 뒷면</h2>
+      <p class="mt-1 text-xs text-ink-3">
         모든 카드의 뒷면입니다. 비우면 기본 디자인이 표시됩니다.
       </p>
       <div class="mt-3 flex items-center gap-4">
         <span
-          class="grid place-items-center w-20 h-20 border border-gray-200 rounded-lg bg-gray-50 overflow-hidden"
+          class="grid place-items-center w-20 h-20 border border-line rounded-control bg-surface-sub overflow-hidden"
         >
           <img
             v-if="backUrl"
@@ -145,12 +145,12 @@ async function remove(image: MemoryCardImage) {
             alt="카드 뒷면 미리보기"
             class="w-full h-full object-cover"
           />
-          <span v-else class="text-xs text-gray-400">기본</span>
+          <span v-else class="text-xs text-ink-3">기본</span>
         </span>
         <div class="flex gap-2">
           <button
             type="button"
-            class="px-3 py-2 text-sm font-medium text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50"
+            class="px-3 py-2 text-sm font-medium text-ink-2 border border-line-strong rounded-control hover:bg-surface-sub disabled:opacity-50"
             :disabled="uploading"
             @click="backInput?.click()"
           >
@@ -159,7 +159,7 @@ async function remove(image: MemoryCardImage) {
           <button
             v-if="backUrl"
             type="button"
-            class="px-3 py-2 text-sm font-medium text-gray-500 rounded-lg hover:bg-gray-50"
+            class="px-3 py-2 text-sm font-medium text-ink-3 rounded-control hover:bg-surface-sub"
             :disabled="uploading"
             @click="resetBack"
           >
@@ -181,8 +181,8 @@ async function remove(image: MemoryCardImage) {
     <section>
       <div class="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <h2 class="text-heading-md text-gray-900">카드 앞면 이미지</h2>
-          <p class="mt-1 text-xs text-gray-500">
+          <h2 class="text-heading-md text-ink">카드 앞면 이미지</h2>
+          <p class="mt-1 text-xs text-ink-3">
             노출 중 {{ activeCount }}장. 게임 시작 시 이 중에서 필요한 만큼 무작위로 뽑습니다. PNG ·
             JPG · WEBP · SVG, 파일당 최대 2MB, 여러 장 한 번에 선택할 수 있습니다.
           </p>
@@ -190,7 +190,7 @@ async function remove(image: MemoryCardImage) {
         <div class="flex items-end gap-2">
           <button
             type="button"
-            class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors"
+            class="px-4 py-2 text-sm font-medium text-white bg-primary rounded-control hover:bg-primary-hover disabled:opacity-50 transition-colors"
             :disabled="uploading"
             @click="cardInput?.click()"
           >
@@ -208,8 +208,8 @@ async function remove(image: MemoryCardImage) {
         />
       </div>
 
-      <p v-if="isLoading" class="py-16 text-center text-gray-500">불러오는 중…</p>
-      <p v-else-if="images.length === 0" class="py-16 text-center text-gray-500">
+      <p v-if="isLoading" class="py-16 text-center text-ink-3">불러오는 중…</p>
+      <p v-else-if="images.length === 0" class="py-16 text-center text-ink-3">
         등록된 카드 이미지가 없습니다.
       </p>
       <ul
@@ -219,20 +219,20 @@ async function remove(image: MemoryCardImage) {
         <li
           v-for="image in images"
           :key="image.id"
-          class="border border-gray-200 rounded-lg overflow-hidden"
+          class="border border-line rounded-control overflow-hidden"
           :class="image.is_active ? '' : 'opacity-50'"
         >
           <img
             :src="memoryImageSrc(image.image_url)"
             :alt="`카드 이미지 ${image.id}`"
-            class="w-full aspect-square object-cover bg-gray-50"
+            class="w-full aspect-square object-cover bg-surface-sub"
             loading="lazy"
           />
           <div class="flex items-center justify-between gap-1 p-2">
             <button
               type="button"
               class="text-xs font-medium"
-              :class="image.is_active ? 'text-green-600' : 'text-gray-400'"
+              :class="image.is_active ? 'text-green-600' : 'text-ink-3'"
               :aria-pressed="image.is_active"
               @click="toggle(image)"
             >

@@ -169,8 +169,8 @@ onMounted(loadPentominos)
   <div>
     <div class="mb-6 flex items-start justify-between gap-4">
       <div>
-        <h1 class="text-display-md text-gray-900 mb-2">펜토미노 관리</h1>
-        <p class="text-body-md text-gray-600">펜토미노 도안을 관리하고 편집합니다</p>
+        <h1 class="text-heading-lg text-ink mb-2">펜토미노 관리</h1>
+        <p class="text-body-md text-ink-2">펜토미노 도안을 관리하고 편집합니다</p>
       </div>
       <RouterLink :to="{ name: ROUTE_NAME.PENTOMINO_CREATE }" class="btn-primary shrink-0 text-sm">
         만들기
@@ -198,11 +198,11 @@ onMounted(loadPentominos)
           :key="f.id"
           type="button"
           :aria-pressed="filter === f.id"
-          class="rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors"
+          class="rounded-control border px-3 py-1.5 text-sm font-medium transition-colors"
           :class="
             filter === f.id
-              ? 'border-blue-600 bg-blue-600 text-white'
-              : 'border-gray-300 text-gray-700 hover:bg-gray-50'
+              ? 'border-primary bg-primary text-white'
+              : 'border-line-strong text-ink-2 hover:bg-surface-sub'
           "
           @click="handleFilterChange(f.id)"
         >
@@ -231,7 +231,7 @@ onMounted(loadPentominos)
     <!-- 에러 알림 -->
     <div
       v-if="error"
-      class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm"
+      class="mb-6 p-4 bg-red-50 border border-red-200 rounded-control text-red-700 text-sm"
     >
       {{ error }}
     </div>
@@ -239,25 +239,25 @@ onMounted(loadPentominos)
     <!-- 로딩 상태 -->
     <div v-if="isLoading" class="text-center py-12">
       <div
-        class="inline-flex h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-600 mb-4"
+        class="inline-flex h-8 w-8 animate-spin rounded-full border-4 border-line-strong border-t-blue-600 mb-4"
       ></div>
-      <p class="text-gray-600">로딩 중...</p>
+      <p class="text-ink-2">로딩 중...</p>
     </div>
 
     <!-- 테이블 -->
     <div
       v-else-if="pentominos.length > 0"
-      class="overflow-hidden rounded-xl border border-gray-200 bg-white"
+      class="overflow-hidden rounded-card border border-line bg-white"
     >
       <table class="min-w-full">
         <thead>
           <tr
-            class="bg-gray-50 text-left text-xs font-semibold uppercase tracking-wider text-gray-600"
+            class="bg-surface-sub text-left text-xs font-semibold uppercase tracking-wider text-ink-2"
           >
             <th class="table-header w-10">
               <input
                 type="checkbox"
-                class="w-4 h-4 rounded border-gray-300 cursor-pointer"
+                class="w-4 h-4 rounded border-line-strong cursor-pointer"
                 aria-label="현재 페이지 전체 선택"
                 :checked="isAllSelected"
                 :indeterminate="selectedIds.length > 0 && !isAllSelected"
@@ -278,27 +278,27 @@ onMounted(loadPentominos)
           <tr
             v-for="pentomino in pentominos"
             :key="pentomino.id"
-            class="border-b border-gray-200 hover:bg-gray-50"
+            class="border-b border-line hover:bg-surface-sub"
           >
             <td class="table-cell w-10">
               <input
                 v-model="selectedIds"
                 type="checkbox"
-                class="w-4 h-4 rounded border-gray-300 cursor-pointer"
+                class="w-4 h-4 rounded border-line-strong cursor-pointer"
                 :value="pentomino.id"
                 :aria-label="`${pentomino.key || pentomino.title || pentomino.id} 선택`"
                 :disabled="isBulkDeleting"
               />
             </td>
             <td class="table-cell w-24 p-2">
-              <div class="h-16 w-24 overflow-hidden rounded-lg bg-gray-100">
+              <div class="h-16 w-24 overflow-hidden rounded-control bg-surface-muted">
                 <img
                   v-if="pentomino.thumbnail_url"
                   :src="getResourceUrl(pentomino.thumbnail_url)"
                   :alt="pentomino.key ?? '펜토미노 도안'"
                   class="h-full w-full object-contain"
                 />
-                <div v-else class="flex h-full items-center justify-center text-gray-400 text-xs">
+                <div v-else class="flex h-full items-center justify-center text-ink-3 text-xs">
                   없음
                 </div>
               </div>
@@ -307,33 +307,35 @@ onMounted(loadPentominos)
               <span
                 class="inline-block rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap"
                 :class="
-                  pentomino.is_official ? 'bg-blue-50 text-blue-700' : 'bg-gray-100 text-gray-600'
+                  pentomino.is_official
+                    ? 'bg-primary-soft text-primary-strong'
+                    : 'bg-surface-muted text-ink-2'
                 "
               >
                 {{ pentomino.is_official ? '추천' : '모두의' }}
               </span>
             </td>
             <td class="table-cell">
-              <div class="text-sm font-medium text-gray-900 truncate max-w-[180px]">
+              <div class="text-sm font-medium text-ink truncate max-w-[180px]">
                 {{ pentomino.key || pentomino.title || '-' }}
               </div>
-              <div class="text-caption text-gray-500">#{{ pentomino.id }}</div>
+              <div class="text-caption text-ink-3">#{{ pentomino.id }}</div>
             </td>
             <td class="table-cell">
-              <div class="text-sm text-gray-700 truncate max-w-[200px]">
+              <div class="text-sm text-ink-2 truncate max-w-[200px]">
                 {{ piecesSummary(pentomino.pieces) }}
               </div>
-              <div class="text-caption text-gray-500">
+              <div class="text-caption text-ink-3">
                 {{ pieceTotal(pentomino.pieces) }}조각 · {{ pieceTotal(pentomino.pieces) * 5 }}칸
               </div>
             </td>
-            <td class="table-cell text-sm text-gray-700">
+            <td class="table-cell text-sm text-ink-2">
               <div class="flex flex-col gap-1">
                 <span>조회 {{ pentomino.view_count }}</span>
                 <span>다운 {{ pentomino.download_count }}</span>
               </div>
             </td>
-            <td class="table-cell text-sm text-gray-700">
+            <td class="table-cell text-sm text-ink-2">
               {{ new Date(pentomino.created_at).toLocaleDateString('ko-KR') }}
             </td>
             <td class="table-cell py-3">
@@ -352,8 +354,8 @@ onMounted(loadPentominos)
     </div>
 
     <!-- 빈 상태 -->
-    <div v-else class="text-center py-12 bg-gray-50 border border-gray-200 rounded-lg">
-      <p class="text-gray-600">펜토미노 도안이 없습니다</p>
+    <div v-else class="text-center py-12 bg-surface-sub border border-line rounded-control">
+      <p class="text-ink-2">펜토미노 도안이 없습니다</p>
     </div>
 
     <div v-if="!isLoading && totalPages > 1" class="mt-6">

@@ -30,7 +30,7 @@ onUnmounted(() => document.removeEventListener('keydown', handleKeydown))
         <div
           v-if="modalStore.isOpen"
           class="fixed inset-0 z-[100]"
-          :class="modalStore.isDark ? 'bg-black/50' : 'bg-[#29292933]'"
+          :class="modalStore.isDark ? 'bg-black/50' : 'bg-ink/20'"
           @click="handleBackdropClick"
         />
       </Transition>

@@ -33,12 +33,12 @@ function handleConfirm() {
 </script>
 
 <template>
-  <div class="w-full max-w-sm bg-white rounded-2xl shadow-xl overflow-hidden">
+  <div class="w-full max-w-sm bg-white rounded-panel shadow-modal overflow-hidden">
     <!-- 헤더 -->
-    <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-      <h2 class="text-base font-semibold text-gray-800">{{ title }}</h2>
+    <div class="flex items-center justify-between px-6 py-4 border-b border-line">
+      <h2 class="text-base font-semibold text-ink">{{ title }}</h2>
       <button
-        class="p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+        class="p-1 rounded-control text-ink-3 hover:text-ink-2 hover:bg-surface-muted transition-colors"
         @click="emit('close')"
       >
         <svg
@@ -56,14 +56,14 @@ function handleConfirm() {
 
     <!-- 본문 -->
     <div class="px-6 py-5">
-      <p v-if="description" class="text-sm text-gray-600 leading-relaxed">{{ description }}</p>
+      <p v-if="description" class="text-sm text-ink-2 leading-relaxed">{{ description }}</p>
       <slot />
     </div>
 
     <!-- 푸터 -->
-    <div class="flex justify-end gap-2 px-6 py-4 border-t border-gray-100">
-      <Button variant="secondary" size="sm" @click="emit('close')">{{ cancelText }}</Button>
-      <Button :variant="variant" size="sm" @click="handleConfirm">{{ confirmText }}</Button>
+    <div class="flex justify-end gap-2 px-6 py-4 border-t border-line">
+      <Button variant="secondary" @click="emit('close')">{{ cancelText }}</Button>
+      <Button :variant="variant" @click="handleConfirm">{{ confirmText }}</Button>
     </div>
   </div>
 </template>

@@ -21,8 +21,8 @@ defineEmits<{
 
 const iconConfig = {
   info: {
-    bg: 'bg-blue-50',
-    text: 'text-blue-500',
+    bg: 'bg-primary-soft',
+    text: 'text-primary',
     path: 'M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
   },
   success: {
@@ -44,12 +44,12 @@ const iconConfig = {
 </script>
 
 <template>
-  <div class="w-full max-w-sm bg-white rounded-2xl shadow-xl overflow-hidden">
+  <div class="w-full max-w-sm bg-white rounded-panel shadow-modal overflow-hidden">
     <!-- 헤더 -->
-    <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-      <h2 class="text-base font-semibold text-gray-800">{{ title }}</h2>
+    <div class="flex items-center justify-between px-6 py-4 border-b border-line">
+      <h2 class="text-base font-semibold text-ink">{{ title }}</h2>
       <button
-        class="p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+        class="p-1 rounded-control text-ink-3 hover:text-ink-2 hover:bg-surface-muted transition-colors"
         @click="$emit('close')"
       >
         <svg
@@ -81,14 +81,14 @@ const iconConfig = {
             <path stroke-linecap="round" stroke-linejoin="round" :d="iconConfig[type].path" />
           </svg>
         </div>
-        <p v-if="message" class="text-sm text-gray-600 leading-relaxed">{{ message }}</p>
+        <p v-if="message" class="text-sm text-ink-2 leading-relaxed">{{ message }}</p>
         <slot />
       </div>
     </div>
 
     <!-- 푸터 -->
-    <div class="flex justify-end gap-2 px-6 py-4 border-t border-gray-100">
-      <Button class="w-full" size="sm" @click="$emit('close')">{{ confirmText }}</Button>
+    <div class="flex justify-end gap-2 px-6 py-4 border-t border-line">
+      <Button class="w-full" @click="$emit('close')">{{ confirmText }}</Button>
     </div>
   </div>
 </template>

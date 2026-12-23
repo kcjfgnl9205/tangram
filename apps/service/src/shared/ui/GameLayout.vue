@@ -70,7 +70,7 @@ const copyLink = () => {
         <span
           v-for="stat in stats"
           :key="stat.key"
-          class="rounded-lg border border-line bg-white px-3 py-1.5 text-body-sm text-ink-2"
+          class="rounded-control border border-line bg-white px-3 py-1.5 text-body-sm text-ink-2"
         >
           {{ stat.label }}
           <strong class="ml-1 font-semibold text-ink tabular-nums">{{ stat.value }}</strong>
@@ -90,7 +90,7 @@ const copyLink = () => {
       <div v-if="!open" class="hidden shrink-0 justify-center py-3 lg:flex">
         <button
           type="button"
-          class="grid h-8 w-8 cursor-pointer place-items-center rounded-lg text-ink-3 transition-colors hover:bg-surface-sub hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          class="grid h-8 w-8 cursor-pointer place-items-center rounded-control text-ink-3 transition-colors hover:bg-surface-sub hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           :aria-label="t('common.panel.expand')"
           aria-expanded="false"
           @click="open = true"
@@ -116,7 +116,7 @@ const copyLink = () => {
 
         <button
           type="button"
-          class="ml-auto grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-lg text-ink-3 transition-colors hover:bg-surface-sub hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          class="ml-auto grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-control text-ink-3 transition-colors hover:bg-surface-sub hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           :aria-label="open ? t('common.panel.collapse') : t('common.panel.expand')"
           :aria-expanded="open"
           @click="open = !open"
@@ -144,7 +144,7 @@ const copyLink = () => {
       <div v-show="open" class="flex shrink-0 justify-end border-b border-line px-5 py-2">
         <button
           type="button"
-          class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1.5 text-body-sm text-ink-3 transition-colors hover:bg-surface-sub hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-control px-2 py-1.5 text-body-sm text-ink-3 transition-colors hover:bg-surface-sub hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           @click="copyLink"
         >
           <svg viewBox="0 0 20 20" fill="none" class="h-4 w-4 shrink-0" aria-hidden="true">

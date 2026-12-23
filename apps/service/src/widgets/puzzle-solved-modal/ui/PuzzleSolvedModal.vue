@@ -37,7 +37,7 @@ const handleConfirm = () => {
 
 <template>
   <div
-    class="bg-white rounded-2xl shadow-modal w-[min(90vw,400px)] overflow-hidden flex flex-col"
+    class="bg-white rounded-panel shadow-modal w-[min(90vw,400px)] overflow-hidden flex flex-col"
     role="dialog"
     aria-labelledby="solved-title"
   >
@@ -48,13 +48,13 @@ const handleConfirm = () => {
       </h2>
 
       <div class="grid grid-cols-2 gap-3">
-        <div class="rounded-xl bg-surface-muted py-4">
+        <div class="rounded-card bg-surface-muted py-4">
           <p class="text-caption text-ink-3 mb-1">
             {{ t('tangram.detail.solved.duration') }}
           </p>
           <p class="text-heading-sm text-ink tabular-nums">{{ durationLabel }}</p>
         </div>
-        <div class="rounded-xl bg-surface-muted py-4">
+        <div class="rounded-card bg-surface-muted py-4">
           <p class="text-caption text-ink-3 mb-1">{{ t('tangram.detail.accuracy') }}</p>
           <p class="text-heading-sm text-emerald-600 tabular-nums">{{ finalScore }}%</p>
         </div>

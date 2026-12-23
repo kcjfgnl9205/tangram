@@ -54,9 +54,13 @@
     0 2px 6px -2px rgba(22, 24, 29, 0.06), 0 12px 28px -8px rgba(22, 24, 29, 0.12),
     0 32px 64px -24px rgba(22, 24, 29, 0.2);
 
-  /* === 모서리 === */
-  --radius-card: 12px;
-  --radius-panel: 16px;
+  /* === 모서리 ===
+     역할마다 하나씩만 둔다. 버튼과 입력이 한 줄에 놓였을 때 모서리가 어긋나지
+     않게 둘 다 control 을 쓴다. 알약·원형은 rounded-full 그대로.
+     게임 판·조각은 이 체계 밖이다 — UI 크롬이 아니라 게임 그림이다 */
+  --radius-control: 8px; /* 버튼 · 입력 · 셀렉트 · 칩 */
+  --radius-card: 12px; /* 카드 · 목록 항목 · 모달 안 구획 */
+  --radius-panel: 16px; /* 모달 · 드로어 · 큰 패널 */
 
   /* === 타이포그래피 토큰 ===
      사용 예: text-display-lg / text-heading-md / text-body-sm / text-caption

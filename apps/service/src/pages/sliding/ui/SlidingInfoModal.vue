@@ -11,7 +11,7 @@ const STEP_KEYS = ['step1', 'step2', 'step3', 'step4'] as const
 
 <template>
   <div
-    class="max-h-[85dvh] w-[min(92vw,420px)] overflow-y-auto rounded-2xl bg-white shadow-modal"
+    class="max-h-[85dvh] w-[min(92vw,420px)] overflow-y-auto rounded-panel bg-white shadow-modal"
     role="dialog"
     aria-modal="true"
     aria-labelledby="sliding-info-title"
@@ -40,7 +40,7 @@ const STEP_KEYS = ['step1', 'step2', 'step3', 'step4'] as const
       <!-- 설명만으로 부족한 사람을 위한 출구 — 규칙·역사·요령을 모아 둔 쪽으로 보낸다 -->
       <RouterLink
         :to="{ name: RouteNames.GUIDE_SLIDING }"
-        class="mb-3 block rounded-lg py-1 text-center text-body-sm font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        class="mb-3 block rounded-control py-1 text-center text-body-sm font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         @click="emit('close')"
       >
         {{ t('guide.sliding.more') }} &rsaquo;

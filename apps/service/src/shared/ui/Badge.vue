@@ -15,7 +15,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 <template>
   <span
-    class="inline-flex items-center px-2 py-0.5 rounded-2xl text-xs font-medium w-fit gap-1"
+    class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium w-fit gap-1"
     :class="{
       'bg-green-100 text-green-800': props.type === 'green',
       'bg-yellow-100 text-yellow-800': props.type === 'yellow',

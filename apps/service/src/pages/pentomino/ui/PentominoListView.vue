@@ -233,7 +233,7 @@ const handleCardClick = (item: Pentomino) => {
       </div>
 
       <div
-        class="inline-flex gap-0.5 rounded-lg border border-line bg-surface-sub p-[3px]"
+        class="inline-flex gap-0.5 rounded-control border border-line bg-surface-sub p-[3px]"
         role="group"
         :aria-label="t('pentomino.list.modeLabel')"
       >
@@ -242,7 +242,7 @@ const handleCardClick = (item: Pentomino) => {
           :key="id"
           type="button"
           :aria-pressed="mode === id"
-          class="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-md px-3 text-body-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
+          class="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-control px-3 text-body-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
           :class="mode === id ? 'bg-white text-ink shadow-sm' : 'text-ink-3 hover:text-ink-2'"
           @click="mode = id"
         >
@@ -322,7 +322,7 @@ const handleCardClick = (item: Pentomino) => {
         <div class="flex flex-wrap gap-2">
           <button
             type="button"
-            class="cursor-pointer rounded-lg px-3 py-2 text-body-sm text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+            class="cursor-pointer rounded-control px-3 py-2 text-body-sm text-white/80 transition-colors hover:bg-white/10 hover:text-white"
             @click="clearSelection"
           >
             {{ t('pentomino.list.clearSelection') }}

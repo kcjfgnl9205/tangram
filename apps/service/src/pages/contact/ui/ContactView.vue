@@ -50,7 +50,7 @@ const handleSubmit = async () => {
 
     <p
       v-if="sent"
-      class="mt-6 rounded-lg bg-surface-sub px-4 py-3 text-body-md font-semibold text-ink"
+      class="mt-6 rounded-control bg-surface-sub px-4 py-3 text-body-md font-semibold text-ink"
       role="status"
     >
       {{ t('contact.successMessage.success') }}

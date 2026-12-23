@@ -72,7 +72,7 @@ const liveRole = (type: ToastType) => (type === 'error' || type === 'warning' ? 
           :key="toast.id"
           :role="liveRole(toast.type)"
           :aria-live="toast.type === 'error' || toast.type === 'warning' ? 'assertive' : 'polite'"
-          class="pointer-events-auto flex min-w-[17.5rem] max-w-[min(92vw,26rem)] items-center gap-3 rounded-xl bg-ink/92 px-4 py-3 shadow-dropdown backdrop-blur-sm"
+          class="pointer-events-auto flex min-w-[17.5rem] max-w-[min(92vw,26rem)] items-center gap-3 rounded-card bg-ink/92 px-4 py-3 shadow-dropdown backdrop-blur-sm"
         >
           <Icon
             :icon="typeConfig[toast.type].icon"
@@ -90,7 +90,7 @@ const liveRole = (type: ToastType) => (type === 'error' || type === 'warning' ? 
 
           <button
             type="button"
-            class="-mr-1 grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-lg text-white/60 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            class="-mr-1 grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-control text-white/60 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             :class="toast.description ? 'self-start' : ''"
             :aria-label="t('common.toast.close')"
             @click="store.remove(toast.id)"

@@ -28,7 +28,7 @@ const changeLocale = () => {
 </script>
 
 <template>
-  <div class="p-1 border-[1px] border-line-strong bg-white text-sm rounded-lg">
+  <div class="p-1 border-[1px] border-line-strong bg-white text-sm rounded-control">
     <select v-model="currentLocale" aria-label="Language / 언어 / 言語" @change="changeLocale">
       <option v-for="lang in availableLocales" :key="lang.value" :value="lang.value">
         {{ lang.label }}

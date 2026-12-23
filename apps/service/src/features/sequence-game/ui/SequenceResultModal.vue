@@ -62,7 +62,7 @@ const handleRetry = () => {
 
 <template>
   <div
-    class="max-h-[90dvh] w-[min(92vw,420px)] overflow-y-auto rounded-2xl bg-white shadow-modal"
+    class="max-h-[90dvh] w-[min(92vw,420px)] overflow-y-auto rounded-panel bg-white shadow-modal"
     role="dialog"
     aria-modal="true"
     aria-labelledby="sequence-result-title"
@@ -70,7 +70,7 @@ const handleRetry = () => {
     <div class="relative px-6 pt-7 pb-5">
       <button
         type="button"
-        class="absolute top-4 right-4 grid h-8 w-8 cursor-pointer place-items-center rounded-lg text-ink-3 transition-colors hover:bg-surface-sub hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        class="absolute top-4 right-4 grid h-8 w-8 cursor-pointer place-items-center rounded-control text-ink-3 transition-colors hover:bg-surface-sub hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         :aria-label="t('common.close')"
         @click="emit('close')"
       >
@@ -82,11 +82,11 @@ const handleRetry = () => {
       </h2>
 
       <div class="mt-5 grid grid-cols-2 gap-3 text-center">
-        <div class="rounded-xl border border-line bg-surface-sub py-4">
+        <div class="rounded-card border border-line bg-surface-sub py-4">
           <p class="mb-1 text-body-sm text-ink-3">{{ t('sequence.ranking.steps') }}</p>
           <p class="text-heading-sm font-semibold text-ink tabular-nums">{{ steps }}</p>
         </div>
-        <div class="rounded-xl border border-line bg-surface-sub py-4">
+        <div class="rounded-card border border-line bg-surface-sub py-4">
           <p class="mb-1 text-body-sm text-ink-3">{{ t('sequence.ranking.time') }}</p>
           <p class="text-heading-sm font-semibold text-ink tabular-nums">
             {{ t('sequence.seconds', { value: formatSequenceElapsed(result.elapsedMs) }) }}
@@ -107,7 +107,7 @@ const handleRetry = () => {
             v-model="nickname"
             type="text"
             :maxlength="NICKNAME_MAX"
-            class="h-10 w-full rounded-lg border border-line-strong bg-white px-3 text-body-md text-ink outline-none transition-colors focus:border-primary disabled:bg-surface-muted disabled:text-ink-3"
+            class="h-10 w-full rounded-control border border-line-strong bg-white px-3 text-body-md text-ink outline-none transition-colors focus:border-primary disabled:bg-surface-muted disabled:text-ink-3"
             :disabled="submitting"
             :aria-invalid="error ? 'true' : undefined"
             :aria-describedby="error ? 'sequence-nickname-error' : undefined"

@@ -64,7 +64,7 @@ const variantClasses = computed(() => {
     :type="props.type"
     class="disabled:bg-ink-3 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center gap-2 leading-none"
     :class="[
-      'transition-colors rounded-xl',
+      'transition-colors rounded-control',
       props.block ? 'w-full' : 'w-fit',
       sizeClasses[props.size],
       variantClasses,

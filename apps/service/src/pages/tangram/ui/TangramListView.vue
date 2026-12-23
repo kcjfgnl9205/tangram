@@ -294,7 +294,7 @@ const goPlayground = () => {
       </div>
 
       <div
-        class="inline-flex p-[3px] gap-0.5 rounded-lg bg-surface-sub border border-line"
+        class="inline-flex p-[3px] gap-0.5 rounded-control bg-surface-sub border border-line"
         role="group"
         :aria-label="t('tangram.list.modeLabel')"
       >
@@ -303,7 +303,7 @@ const goPlayground = () => {
           :key="id"
           type="button"
           :aria-pressed="mode === id"
-          class="inline-flex items-center min-h-[34px] px-3.5 rounded-md text-body-sm font-semibold cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
+          class="inline-flex items-center min-h-[34px] px-3.5 rounded-control text-body-sm font-semibold cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
           :class="mode === id ? 'bg-white text-ink shadow-sm' : 'text-ink-3 hover:text-ink-2'"
           @click="mode = id"
         >
@@ -398,7 +398,7 @@ const goPlayground = () => {
         <div class="flex gap-2 flex-wrap">
           <button
             type="button"
-            class="px-3 py-2 rounded-lg text-body-sm text-white/80 hover:bg-white/10 hover:text-white cursor-pointer transition-colors"
+            class="px-3 py-2 rounded-control text-body-sm text-white/80 hover:bg-white/10 hover:text-white cursor-pointer transition-colors"
             @click="clearSelection"
           >
             {{ t('tangram.list.clearSelection') }}

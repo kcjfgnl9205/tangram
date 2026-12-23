@@ -56,7 +56,7 @@ const hide = () => {
     <Teleport v-if="isVisible" to="body">
       <div
         ref="tooltipRef"
-        class="min-w-11 fixed bg-ink text-white text-caption rounded-lg p-2 z-[9999] whitespace-nowrap pointer-events-none text-center"
+        class="min-w-11 fixed bg-ink text-white text-caption rounded-control p-2 z-[9999] whitespace-nowrap pointer-events-none text-center"
         :style="{ top: pos.top, left: pos.left }"
       >
         <svg

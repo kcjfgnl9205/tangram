@@ -166,7 +166,7 @@ const openRanking = () => {
         v-else-if="activeImageUrl"
         :src="getSlidingImageUrl(activeImageUrl)"
         :alt="t('sliding.image.preview')"
-        class="aspect-square w-full rounded-xl object-cover"
+        class="aspect-square w-full rounded-card object-cover"
       />
     </div>
 
@@ -229,7 +229,7 @@ const openRanking = () => {
               v-if="activeThumbnailUrl"
               :src="getSlidingImageUrl(activeThumbnailUrl)"
               :alt="t('sliding.image.preview')"
-              class="h-14 w-14 shrink-0 rounded-lg object-cover"
+              class="h-14 w-14 shrink-0 rounded-control object-cover"
             />
             <!-- 오늘의 그림은 서버가 정한다 — 고를 수 있으면 랭킹이 뜻을 잃는다 -->
             <Button

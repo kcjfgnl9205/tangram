@@ -20,7 +20,7 @@ const { t } = useI18n()
     <slot />
     <button
       type="button"
-      class="ml-auto grid h-8 w-8 shrink-0 cursor-pointer place-items-center self-center rounded-lg text-ink-3 transition-colors hover:bg-surface-sub hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      class="ml-auto grid h-8 w-8 shrink-0 cursor-pointer place-items-center self-center rounded-control text-ink-3 transition-colors hover:bg-surface-sub hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       :aria-label="t('common.close')"
       @click="emit('close')"
     >

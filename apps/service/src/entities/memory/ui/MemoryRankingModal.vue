@@ -33,7 +33,7 @@ onMounted(async () => {
 
 <template>
   <div
-    class="flex max-h-[85dvh] w-[min(92vw,440px)] flex-col overflow-hidden rounded-2xl bg-white shadow-modal"
+    class="flex max-h-[85dvh] w-[min(92vw,440px)] flex-col overflow-hidden rounded-panel bg-white shadow-modal"
     role="dialog"
     aria-modal="true"
     aria-labelledby="memory-ranking-modal-title"

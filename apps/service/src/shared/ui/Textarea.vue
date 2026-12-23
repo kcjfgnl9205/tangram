@@ -26,7 +26,7 @@ const handleInput = (event: Event) => {
 
 const textareaClass = computed(() => {
   return [
-    'w-full px-4 py-2 rounded-md outline-none border transition-colors duration-200 resize-none',
+    'w-full px-4 py-2 rounded-control outline-none border transition-colors duration-200 resize-none',
     props.disabled
       ? 'bg-surface-muted text-ink-3 border-line cursor-not-allowed'
       : 'bg-white border-line-strong focus:border-primary',

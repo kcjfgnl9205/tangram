@@ -29,7 +29,7 @@ function pick(id: number) {
 
 <template>
   <div
-    class="flex max-h-[85dvh] w-[min(92vw,560px)] flex-col overflow-hidden rounded-2xl bg-white shadow-modal"
+    class="flex max-h-[85dvh] w-[min(92vw,560px)] flex-col overflow-hidden rounded-panel bg-white shadow-modal"
     role="dialog"
     aria-modal="true"
     aria-labelledby="sliding-picker-title"
@@ -44,7 +44,7 @@ function pick(id: number) {
       <li v-for="image in images" :key="image.id">
         <button
           type="button"
-          class="block w-full cursor-pointer overflow-hidden rounded-xl border-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          class="block w-full cursor-pointer overflow-hidden rounded-card border-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           :class="
             image.id === selectedId
               ? 'border-primary'

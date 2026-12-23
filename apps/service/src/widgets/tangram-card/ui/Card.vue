@@ -75,7 +75,7 @@ const downloadCount = computed(() => (item.download_count ?? 0).toLocaleString()
     <!-- 선택 체크박스 — 링크 안에 넣으면 클릭이 서로 잡아먹는다 -->
     <span
       v-if="selectable"
-      class="absolute z-[2] top-2 left-2 flex h-6 w-6 items-center justify-center rounded-md border-2 bg-white/90"
+      class="absolute z-[2] top-2 left-2 flex h-6 w-6 items-center justify-center rounded-control border-2 bg-white/90"
       :class="selected ? 'border-primary bg-primary text-white' : 'border-line-strong'"
       aria-hidden="true"
     >
@@ -91,7 +91,7 @@ const downloadCount = computed(() => (item.download_count ?? 0).toLocaleString()
       type="button"
       :disabled="printing"
       :aria-busy="printing || undefined"
-      class="absolute z-[2] top-2 right-2 grid place-items-center w-8 h-8 rounded-lg border border-line bg-white/92 text-ink-2 transition-colors hover:bg-white hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer disabled:cursor-wait disabled:text-ink-3"
+      class="absolute z-[2] top-2 right-2 grid place-items-center w-8 h-8 rounded-control border border-line bg-white/92 text-ink-2 transition-colors hover:bg-white hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer disabled:cursor-wait disabled:text-ink-3"
       :aria-label="t('tangram.card.print', { name: displayTitle })"
       @click.stop="emit('print')"
     >

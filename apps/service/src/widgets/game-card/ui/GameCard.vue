@@ -28,7 +28,7 @@ defineProps<Props>()
       <div class="mt-auto pt-4">
         <router-link
           :to="to"
-          class="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-6 text-body-md font-semibold text-white transition-colors hover:bg-primary-hover after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          class="inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-6 text-body-md font-semibold text-white transition-colors hover:bg-primary-hover after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           {{ cta }}
         </router-link>

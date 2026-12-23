@@ -127,7 +127,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', handleResize))
     <!-- 트리거 -->
     <div
       ref="triggerRef"
-      class="w-full py-[0.6875rem] h-[2.5rem] px-3 border rounded-lg transition-all flex justify-between items-center text-body-sm"
+      class="w-full py-[0.6875rem] h-[2.5rem] px-3 border rounded-control transition-all flex justify-between items-center text-body-sm"
       :class="[
         props.disabled
           ? 'bg-surface-muted text-ink-3 cursor-not-allowed border-line-strong'
@@ -166,7 +166,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', handleResize))
           <li
             v-for="option in props.options"
             :key="option.value"
-            class="flex justify-between p-2 cursor-pointer text-ink-3 text-sm hover:bg-surface-muted rounded-md"
+            class="flex justify-between p-2 cursor-pointer text-ink-3 text-sm hover:bg-surface-muted rounded-control"
             @click="handleSelect(option)"
           >
             <span>{{ option.label }}</span>

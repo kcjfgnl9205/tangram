@@ -60,44 +60,44 @@ const close = () => (open.value = false)
         <nav class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
           <router-link
             :to="{ name: RouteNames.TANGRAM_LIST }"
-            class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
+            class="w-full text-body-md px-3 py-3 rounded-control cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
           >
             {{ t('header.nav.puzzles') }}
           </router-link>
           <router-link
             :to="{ name: RouteNames.PENTOMINO_LIST }"
-            class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
+            class="w-full text-body-md px-3 py-3 rounded-control cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
           >
             {{ t('header.nav.pentomino') }}
           </router-link>
           <router-link
             :to="{ name: RouteNames.MEMORY }"
-            class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
+            class="w-full text-body-md px-3 py-3 rounded-control cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
           >
             {{ t('header.nav.memory') }}
           </router-link>
           <router-link
             :to="{ name: RouteNames.SEQUENCE }"
-            class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
+            class="w-full text-body-md px-3 py-3 rounded-control cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
           >
             {{ t('header.nav.sequence') }}
           </router-link>
           <router-link
             :to="{ name: RouteNames.SLIDING }"
-            class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
+            class="w-full text-body-md px-3 py-3 rounded-control cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
           >
             {{ t('header.nav.sliding') }}
           </router-link>
           <router-link
             :to="{ name: RouteNames.SUDOKU }"
-            class="w-full text-body-md px-3 py-3 rounded-lg cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
+            class="w-full text-body-md px-3 py-3 rounded-control cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
           >
             {{ t('header.nav.sudoku') }}
           </router-link>
 
           <router-link
             :to="{ name: RouteNames.CONTACT }"
-            class="mt-auto w-full text-left text-body-md font-medium px-3 py-3 rounded-lg cursor-pointer hover:bg-surface-muted transition-colors [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
+            class="mt-auto w-full text-left text-body-md font-medium px-3 py-3 rounded-control cursor-pointer hover:bg-surface-muted transition-colors [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
           >
             {{ t('footer.creator.contact') }}
           </router-link>

@@ -73,7 +73,7 @@ const speedText = computed(() => t('sliding.replay.speedValue', { value: props.s
     <div class="flex flex-col gap-3">
       <button
         type="button"
-        class="h-11 w-full cursor-pointer rounded-lg border text-body-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-default disabled:opacity-50"
+        class="h-11 w-full cursor-pointer rounded-control border text-body-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-default disabled:opacity-50"
         :class="
           confirming || replaying
             ? 'border-danger bg-danger/10 text-danger'

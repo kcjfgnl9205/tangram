@@ -30,7 +30,7 @@ const checked = computed(() => props.modelValue === props.value)
       @change="emit('update:modelValue', value)"
     />
     <span
-      class="flex h-10 items-center justify-center rounded-lg border px-3 text-body-sm transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary"
+      class="flex h-10 items-center justify-center rounded-control border px-3 text-body-sm transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary"
       :class="
         checked
           ? 'border-primary bg-primary font-semibold text-white'

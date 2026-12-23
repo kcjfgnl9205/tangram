@@ -18,12 +18,20 @@ import SudokuInfoModal from './SudokuInfoModal.vue'
 const { t } = useI18n()
 const modalStore = useModalStore()
 
+/**
+ * 처음 열렸을 때 고를 단계. 4×4 는 모양 넷뿐이라 규칙을 익히는 용도에 가깝고,
+ * 9×9 는 숫자 스도쿠를 아는 사람 몫이다 — 그 사이인 6×6 으로 연다.
+ * 크기나 난이도가 DB 에서 빠져도 열려야 하므로 아래에서 단계씩 물러난다.
+ */
+const DEFAULT_SIZE = 6
+const DEFAULT_DIFFICULTY: SudokuDifficulty = 'normal'
+
 const levels = ref<SudokuLevel[]>([])
 const loading = ref(true)
 const failed = ref(false)
 
 const selectedSize = ref<number | null>(null)
-const selectedDifficulty = ref<SudokuDifficulty>('normal')
+const selectedDifficulty = ref<SudokuDifficulty>(DEFAULT_DIFFICULTY)
 const mode = ref<SudokuMode>('daily')
 // 판을 새로 받기 위한 키 — 올릴 때마다 SudokuBoard 가 다시 마운트된다
 const round = ref(0)
@@ -53,9 +61,12 @@ const ready = computed(() => !loading.value && !failed.value && levels.value.len
 onMounted(async () => {
   try {
     levels.value = await fetchSudokuLevels()
-    const first = levels.value.find((l) => l.difficulty === 'normal') ?? levels.value[0]
+    const first =
+      levels.value.find((l) => l.size === DEFAULT_SIZE && l.difficulty === DEFAULT_DIFFICULTY) ??
+      levels.value.find((l) => l.difficulty === DEFAULT_DIFFICULTY) ??
+      levels.value[0]
     selectedSize.value = first?.size ?? null
-    selectedDifficulty.value = first?.difficulty ?? 'normal'
+    selectedDifficulty.value = first?.difficulty ?? DEFAULT_DIFFICULTY
   } catch (e) {
     console.error(e)
     failed.value = true
@@ -68,7 +79,7 @@ onMounted(async () => {
 watch(selectedSize, () => {
   const available = difficulties.value
   if (!available.includes(selectedDifficulty.value)) {
-    selectedDifficulty.value = available[0] ?? 'normal'
+    selectedDifficulty.value = available[0] ?? DEFAULT_DIFFICULTY
   }
 })
 

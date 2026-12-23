@@ -21,6 +21,15 @@ import type { SlidingImage, SlidingLevel } from '@/shared/types'
 const { t } = useI18n()
 const modalStore = useModalStore()
 
+/**
+ * 처음 열렸을 때 고를 판 크기(한 변의 칸 수).
+ *
+ * 3×3 은 몇 수면 끝나서 "밀어서 맞춘다"는 감이 오기 전에 끝나고, 5×5 부터는 처음
+ * 온 사람이 버거워한다. 그 사이인 4×4 로 연다.
+ * 단계 id 는 DB 가 정하므로(지금은 4×4 가 id 1, 3×3 이 id 4) id 로 박지 않고 크기로 찾는다.
+ */
+const DEFAULT_LEVEL_SIZE = 4
+
 const levels = ref<SlidingLevel[]>([])
 const images = ref<SlidingImage[]>([])
 const loading = ref(true)
@@ -79,7 +88,8 @@ onMounted(async () => {
       // 오늘의 그림이 비어 있어도 연습은 돌아가야 한다 — 실패를 전체 실패로 보지 않는다
       fetchSlidingDailyInfo().catch(() => null),
     ])
-    selectedLevelId.value = levels.value[0]?.id ?? null
+    selectedLevelId.value =
+      (levels.value.find((l) => l.size === DEFAULT_LEVEL_SIZE) ?? levels.value[0])?.id ?? null
     selectedImageId.value = images.value[0]?.id ?? null
     if (!daily.value) mode.value = 'practice'
   } catch (e) {

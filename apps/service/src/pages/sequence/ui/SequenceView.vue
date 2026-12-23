@@ -18,7 +18,9 @@ const LEVELS = [
   { id: 'hard', buttons: 9 },
 ] as const
 
-const selectedId = ref<(typeof LEVELS)[number]['id']>('easy')
+// 버튼 4개는 순서가 길어져도 헷갈릴 일이 적어 기억 게임이 되기 전에 지루해진다.
+// 6개를 기본으로 열고, 어려우면 '쉬움' 으로 내려가게 한다
+const selectedId = ref<(typeof LEVELS)[number]['id']>('normal')
 const selected = computed(() => LEVELS.find((l) => l.id === selectedId.value) ?? LEVELS[0])
 const speed = ref<Speed>('normal')
 const SPEED_IDS = Object.keys(SPEEDS) as Speed[]

@@ -33,11 +33,14 @@ const stage = ref<HTMLElement | null>(null)
 
 const src = computed(() => getSlidingImageUrl(props.imageUrl))
 
-// 빈 칸은 그리지 않는다 — 그 자리가 비어 보이는 것이 곧 퍼즐이다
+// 빈 칸은 그리지 않는다 — 그 자리가 비어 보이는 것이 곧 퍼즐이다.
+// 놓인 순서가 아니라 조각 번호 순으로 그린다. 순서가 바뀌면 Vue 가 DOM 을 옮겨 끼우면서
+// 미끄러지는 전환이 끊겨, 위아래로 민 조각이 순간이동한다.
 const tiles = computed(() =>
   game.board.value
     .map((value, index) => ({ value, index }))
-    .filter(({ value }) => value !== emptyValueOf(props.size)),
+    .filter(({ value }) => value !== emptyValueOf(props.size))
+    .sort((a, b) => a.value - b.value),
 )
 const movable = computed(() => movableIndexes(game.board.value, props.size))
 
@@ -146,6 +149,7 @@ watchEffect(() => {
         :size="size"
         :image-url="src"
         :movable="movable.includes(tile.index)"
+        :replaying="game.replaying.value"
         :label="t('sliding.board.tile', { number: tile.value + 1 })"
         @push="push(tile.index)"
       />

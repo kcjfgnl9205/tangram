@@ -10,6 +10,8 @@ interface Props {
   imageUrl: string
   /** 빈 칸과 맞닿아 있어 밀 수 있는가 */
   movable: boolean
+  /** 정답 재생 중 — 한 수의 간격(150ms)에 맞춰 더 빨리 미끄러진다 */
+  replaying: boolean
   /** 스크린리더가 읽을 이름 — 몇 번 조각인지 */
   label: string
 }
@@ -48,8 +50,8 @@ const placement = computed(() => ({
     type="button"
     tabindex="-1"
     :aria-label="label"
-    class="absolute left-0 top-0 p-[2px] transition-transform duration-150 ease-soft focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary disabled:cursor-default"
-    :class="movable ? 'cursor-pointer' : ''"
+    class="absolute left-0 top-0 p-[2px] transition-transform ease-out focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary disabled:cursor-default"
+    :class="[movable && 'cursor-pointer', replaying ? 'duration-150' : 'duration-200']"
     :style="placement"
     :disabled="!movable"
     @click="$emit('push')"

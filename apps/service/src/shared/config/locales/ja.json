@@ -113,14 +113,9 @@
       "deleteConfirm": "選択した{count}個のタングラムを削除しますか？",
       "deleteSuccess": "{count}個のタングラムを削除しました。",
       "deleteFail": "削除に失敗しました。",
-      "title": "図案一覧",
-      "tabsLabel": "図案の種類",
+      "title": "タングラム図案集",
       "modeLabel": "表示モード",
       "levelLabel": "難易度",
-      "tab": {
-        "official": "おすすめ",
-        "community": "みんなの図案"
-      },
       "mode": {
         "play": "解く",
         "print": "印刷"
@@ -129,7 +124,6 @@
       "selectedCount": "{count}個選択",
       "clearSelection": "選択解除",
       "printSelected": "PDFにまとめて印刷",
-      "create": "図案を作る",
       "printFilename": "タングラム集.pdf",
       "printSuccess": "{count}枚をPDFに保存しました。",
       "printPartial": "{count}枚を保存しました。{failed}枚は失敗しました。",
@@ -212,14 +206,8 @@
     "untitled": "名前のない図案",
     "list": {
       "title": "ペントミノの図案",
-      "tabsLabel": "図案の種類",
-      "tab": {
-        "official": "おすすめ",
-        "community": "みんなの図案"
-      },
       "levelLabel": "難易度",
       "empty": "まだ図案がありません。",
-      "create": "作る",
       "modeLabel": "表示モード",
       "mode": {
         "play": "遊ぶ",
@@ -485,10 +473,6 @@
           "a": "やさしい難易度なら5〜6歳からできます。輪郭がはっきりしていて、ピースの切れ目が大きい図案から始めてみてください。"
         },
         "5": {
-          "q": "自分で図案を作れますか？",
-          "a": "はい。ピースを好きに並べて保存すると、みんなの図案に載ります。よい図案はおすすめに選ばれることもあります。"
-        },
-        "6": {
           "q": "行き詰まったときは？",
           "a": "設定で「正解プレビュー」をオンにすると、ピースの切れ目が見えます。どれだけ合っているかは画面上の正答率で分かります。"
         }

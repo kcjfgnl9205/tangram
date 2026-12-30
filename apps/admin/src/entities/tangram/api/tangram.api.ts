@@ -5,8 +5,6 @@ import type { Tangram, TangramInsert, TangramUpdate } from '@/shared/types/types
  * 칠교놀이 목록 조회 (삭제되지 않은 것만)
  */
 export interface TangramListFilter {
-  /** undefined = 전체. true/false 는 서비스의 '추천 도안'/'모두의 도안' 탭과 같은 기준 */
-  official?: boolean
   /** key(추천 도안) 또는 title(작성자 원문) 부분 일치 */
   search?: string
 }
@@ -19,9 +17,12 @@ export const fetchTangramList = async (
   const from = (page - 1) * limit
   const to = from + limit - 1
 
-  let query = supabase.from('tangrams').select('*', { count: 'exact' }).is('deleted_at', null)
-
-  if (filter.official !== undefined) query = query.eq('is_official', filter.official)
+  let query = supabase
+    .from('tangrams')
+    .select('*', { count: 'exact' })
+    .is('deleted_at', null)
+    // 사용자 도안은 서비스와 어드민 모두에서 감춘다 (행은 DB 에 남아 있다)
+    .eq('is_official', true)
 
   // PostgREST or() 문법을 깨는 문자(, ( ))와 와일드카드(% _ *)는 검색어에서 뺀다
   const search = filter.search?.replace(/[,()%_*\\]/g, '').trim()

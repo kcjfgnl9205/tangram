@@ -113,14 +113,9 @@
       "deleteConfirm": "Delete the {count} selected tangram puzzle(s)?",
       "deleteSuccess": "Deleted {count} tangram puzzle(s).",
       "deleteFail": "Failed to delete.",
-      "title": "Puzzles",
-      "tabsLabel": "Puzzle type",
+      "title": "Tangram puzzles",
       "modeLabel": "View mode",
       "levelLabel": "Difficulty",
-      "tab": {
-        "official": "Featured",
-        "community": "Everyone's"
-      },
       "mode": {
         "play": "Solve",
         "print": "Print"
@@ -129,7 +124,6 @@
       "selectedCount": "{count} selected",
       "clearSelection": "Clear",
       "printSelected": "Print as one PDF",
-      "create": "Create puzzle",
       "printFilename": "tangram-worksheets.pdf",
       "printSuccess": "Saved {count} sheet(s) as PDF.",
       "printPartial": "Saved {count} sheet(s); {failed} failed.",
@@ -212,14 +206,8 @@
     "untitled": "Untitled puzzle",
     "list": {
       "title": "Pentomino puzzles",
-      "tabsLabel": "Puzzle type",
-      "tab": {
-        "official": "Featured",
-        "community": "Community"
-      },
       "levelLabel": "Difficulty",
       "empty": "No puzzles yet.",
-      "create": "Create",
       "modeLabel": "View mode",
       "mode": {
         "play": "Play",
@@ -485,10 +473,6 @@
           "a": "The easy level suits children from about five or six. Start with shapes that have a clear outline and large, obvious pieces."
         },
         "5": {
-          "q": "Can I design my own puzzle?",
-          "a": "Yes. Arrange the pieces however you like and save, and it joins the community puzzles. Good ones may be promoted to the featured list."
-        },
-        "6": {
           "q": "What if I get stuck?",
           "a": "Turn on the answer preview in the settings to see the lines where the pieces divide. The accuracy figure above the board shows how much you have right."
         }

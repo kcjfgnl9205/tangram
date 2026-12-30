@@ -23,13 +23,6 @@ const pageSize = ref<number>(PAGE_SIZES[0])
 const totalPentominos = ref(0)
 const totalPages = computed(() => Math.ceil(totalPentominos.value / pageSize.value))
 
-type FilterId = 'all' | 'official' | 'community'
-const FILTERS: { id: FilterId; label: string; official?: boolean }[] = [
-  { id: 'all', label: '전체' },
-  { id: 'official', label: '추천 도안', official: true },
-  { id: 'community', label: '모두의 도안', official: false },
-]
-const filter = ref<FilterId>('all')
 // 입력 중에는 조회하지 않고, 제출(Enter/버튼) 시점의 값으로만 조회한다
 const searchInput = ref('')
 const search = ref('')
@@ -65,9 +58,7 @@ async function loadPentominos() {
   error.value = null
   selectedIds.value = []
   try {
-    const official = FILTERS.find((f) => f.id === filter.value)?.official
     const result = await fetchPentominos(currentPage.value, pageSize.value, {
-      official,
       search: search.value,
     })
     if (result.error) {
@@ -146,12 +137,6 @@ const handleBulkDelete = async () => {
   loadPentominos()
 }
 
-// 필터와 페이지를 한 번에 바꿔도 watch 가 한 틱에 묶여 한 번만 조회한다
-const handleFilterChange = (id: FilterId) => {
-  filter.value = id
-  currentPage.value = 1
-}
-
 const handleSearch = () => {
   search.value = searchInput.value.trim()
   currentPage.value = 1
@@ -161,7 +146,7 @@ const handlePageSizeChange = () => {
   currentPage.value = 1
 }
 
-watch([currentPage, filter, search, pageSize], loadPentominos)
+watch([currentPage, search, pageSize], loadPentominos)
 onMounted(loadPentominos)
 </script>
 
@@ -190,25 +175,8 @@ onMounted(loadPentominos)
       <button type="submit" class="btn-primary text-sm">검색</button>
     </form>
 
-    <!-- 추천/모두의 도안 필터 + 선택 삭제 -->
+    <!-- 페이지당 개수 + 선택 삭제 -->
     <div class="mb-4 flex flex-wrap items-center gap-2">
-      <div class="flex gap-2" role="group" aria-label="도안 구분 필터">
-        <button
-          v-for="f in FILTERS"
-          :key="f.id"
-          type="button"
-          :aria-pressed="filter === f.id"
-          class="rounded-control border px-3 py-1.5 text-sm font-medium transition-colors"
-          :class="
-            filter === f.id
-              ? 'border-primary bg-primary text-white'
-              : 'border-line-strong text-ink-2 hover:bg-surface-sub'
-          "
-          @click="handleFilterChange(f.id)"
-        >
-          {{ f.label }}
-        </button>
-      </div>
       <label for="pentominoPageSize" class="sr-only">페이지당 개수</label>
       <select
         id="pentominoPageSize"
@@ -266,7 +234,6 @@ onMounted(loadPentominos)
               />
             </th>
             <th class="table-header">썸네일</th>
-            <th class="table-header">구분</th>
             <th class="table-header">Key / 제목</th>
             <th class="table-header">조각 구성</th>
             <th class="table-header">조회/다운로드</th>
@@ -302,18 +269,6 @@ onMounted(loadPentominos)
                   없음
                 </div>
               </div>
-            </td>
-            <td class="table-cell">
-              <span
-                class="inline-block rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap"
-                :class="
-                  pentomino.is_official
-                    ? 'bg-primary-soft text-primary-strong'
-                    : 'bg-surface-muted text-ink-2'
-                "
-              >
-                {{ pentomino.is_official ? '추천' : '모두의' }}
-              </span>
             </td>
             <td class="table-cell">
               <div class="text-sm font-medium text-ink truncate max-w-[180px]">

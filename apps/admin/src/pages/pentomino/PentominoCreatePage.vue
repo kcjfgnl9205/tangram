@@ -52,7 +52,6 @@ const canvas = useTemplateRef<{ toSilhouettePng: () => Promise<Blob> }>('canvas'
 const title = ref('')
 const titleLang = ref<'ko' | 'en' | 'ja'>('ko')
 const difficulty = ref(3)
-const isOfficial = ref(true)
 const key = ref('')
 const isSaving = ref(false)
 const error = ref<string | null>(null)
@@ -74,8 +73,8 @@ async function handleSave() {
     return
   }
   // 추천 도안은 key 로 translation_meta 의 다국어 제목을 찾는다
-  if (isOfficial.value && !key.value.trim()) {
-    error.value = '추천 도안은 key를 입력해야 합니다 (메타데이터에 번역 등록 후 입력)'
+  if (!key.value.trim()) {
+    error.value = 'key를 입력해야 합니다 (메타데이터에 번역 등록 후 입력)'
     return
   }
 
@@ -97,10 +96,10 @@ async function handleSave() {
     if (!jsonResponse.fileName || !imgResponse.fileName) throw new Error('upload failed')
 
     const result = await createPentomino({
-      key: key.value.trim() || null,
+      key: key.value.trim(),
       title: title.value.trim(),
       title_lang: titleLang.value,
-      is_official: isOfficial.value,
+      is_official: true,
       difficulty: difficulty.value,
       show_answer_preview: true,
       pieces: design.pieces,
@@ -256,25 +255,9 @@ async function handleSave() {
             </select>
           </div>
 
-          <div class="flex items-center">
-            <input
-              id="pentominoNewOfficial"
-              v-model="isOfficial"
-              type="checkbox"
-              class="h-4 w-4 cursor-pointer rounded border-line-strong"
-              :disabled="isSaving"
-            />
-            <label
-              for="pentominoNewOfficial"
-              class="ml-2 cursor-pointer text-sm font-medium text-ink-2"
-            >
-              추천 도안으로 노출
-            </label>
-          </div>
-
           <div>
             <label for="pentominoNewKey" class="mb-1 block text-sm font-medium text-ink-2">
-              Key <span v-if="isOfficial" class="text-red-600">*</span>
+              Key <span class="text-red-600">*</span>
             </label>
             <input
               id="pentominoNewKey"

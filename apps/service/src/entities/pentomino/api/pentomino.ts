@@ -4,8 +4,6 @@ import type { Locale, Pentomino, PentominoPieceCounts } from '@/shared/types'
 import { getResourceUrl } from '@/shared/lib'
 
 export interface PentominoListFilter {
-  /** true = 운영자가 올린 추천 도안, false = 사용자 작품 */
-  official?: boolean
   /** 1~5. 세 단계(쉬움 1~2 / 보통 3 / 어려움 4~5)로 묶어 넘긴다 */
   difficulty?: [number, number]
 }
@@ -19,9 +17,12 @@ export const fetchPentominoList = async (
   const from = (page - 1) * limit
   const to = from + limit - 1
 
-  let query = supabase.from('pentominos').select('*', { count: 'exact' }).is('deleted_at', null)
+  let query = supabase
+    .from('pentominos')
+    .select('*', { count: 'exact' })
+    .is('deleted_at', null)
+    .eq('is_official', true)
 
-  if (filter.official !== undefined) query = query.eq('is_official', filter.official)
   if (filter.difficulty) {
     const [min, max] = filter.difficulty
     query = query.gte('difficulty', min).lte('difficulty', max)
@@ -36,41 +37,18 @@ export const fetchPentominoList = async (
   return { list: (data ?? []) as unknown as Pentomino[], totalCount: count ?? 0 }
 }
 
-/** 탭별 개수 — 두 탭 모두 개수를 항상 보여주려고 따로 센다 */
-export const fetchPentominoCounts = async (
-  filter: Omit<PentominoListFilter, 'official'> = {},
-): Promise<{ official: number; community: number }> => {
-  const countFor = async (official: boolean) => {
-    let query = supabase
-      .from('pentominos')
-      .select('id', { count: 'exact', head: true })
-      .is('deleted_at', null)
-      .eq('is_official', official)
-
-    if (filter.difficulty) {
-      const [min, max] = filter.difficulty
-      query = query.gte('difficulty', min).lte('difficulty', max)
-    }
-
-    const { count, error } = await query
-    if (error) throw new Error(`펜토미노 개수 조회 실패: ${error.message}`)
-    return count ?? 0
-  }
-
-  const [official, community] = await Promise.all([countFor(true), countFor(false)])
-  return { official, community }
-}
-
+/** 사용자 도안은 공개하지 않는다 — 주소로 직접 들어와도 없는 도안(null)으로 다룬다 */
 export const fetchPentominoDetail = async (id: number) => {
   const { data, error } = await supabase
     .from('pentominos')
     .select('*')
     .eq('id', id)
     .is('deleted_at', null)
-    .single()
+    .eq('is_official', true)
+    .maybeSingle()
 
   if (error) throw new Error(`펜토미노 상세 조회 실패: ${error.message}`)
-  return data as unknown as Pentomino
+  return data as unknown as Pentomino | null
 }
 
 /** 도안 본문 — 어드민의 `buildDesign()` 이 올린 JSON 그대로다 */
@@ -90,10 +68,7 @@ const DOWNLOAD_THROTTLE_MS = 60 * 60 * 1000
  * 마이그레이션 `20261216000001_add_pentomino_counters` 를 적용하고 `pnpm gen:types` 를
  * 돌리면 이 우회를 지우고 `supabase.rpc(...)` 를 그대로 쓸 수 있다.
  */
-type UntypedRpc = (
-  name: string,
-  params: Record<string, unknown>,
-) => PromiseLike<{ error: unknown }>
+type UntypedRpc = (name: string, params: Record<string, unknown>) => PromiseLike<{ error: unknown }>
 // rpc 는 내부에서 this.rest 를 쓰는 메서드라 꺼내 쓰려면 bind 해야 한다
 const callRpc = supabase.rpc.bind(supabase) as unknown as UntypedRpc
 

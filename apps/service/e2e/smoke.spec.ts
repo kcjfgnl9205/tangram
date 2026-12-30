@@ -48,6 +48,14 @@ test.describe('라우팅', () => {
     })
   }
 
+  for (const game of ['tangram', 'pentomino']) {
+    test(`/ko/${game}/playground 는 도안 목록으로 보낸다`, async ({ page }) => {
+      await page.goto(`/ko/${game}/playground`)
+      await expect(page).toHaveURL(new RegExp(`/ko/${game}/?$`))
+      await expectRendered(page)
+    })
+  }
+
   test('없는 주소는 404 화면으로 떨어진다 (에러로 죽지 않는다)', async ({ page }) => {
     await page.goto('/ko/이런-경로는-없다')
     await expectRendered(page)

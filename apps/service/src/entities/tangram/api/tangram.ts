@@ -2,8 +2,6 @@ import { supabase } from '@/shared/lib/supabase/supabaseClient'
 import type { Tangram, TangramPayload } from '@/shared/types'
 
 export interface TangramListFilter {
-  /** true = 운영자가 승격한 추천 도안, false = 사용자 작품 */
-  official?: boolean
   /** 1~5. 세 단계(쉬움 1~2 / 보통 3 / 어려움 4~5)로 묶어 넘긴다 */
   difficulty?: [number, number]
   /** animal | thing | people | number | shape */
@@ -19,9 +17,11 @@ export const fetchTangramList = async (
   const from = (page - 1) * limit
   const to = from + limit - 1
 
-  let query = supabase.from('tangrams').select('*', { count: 'exact' }).is('deleted_at', null)
-
-  if (filter.official !== undefined) query = query.eq('is_official', filter.official)
+  let query = supabase
+    .from('tangrams')
+    .select('*', { count: 'exact' })
+    .is('deleted_at', null)
+    .eq('is_official', true)
 
   if (filter.difficulty) {
     const [min, max] = filter.difficulty
@@ -41,47 +41,18 @@ export const fetchTangramList = async (
   return { list: (data ?? []) as Tangram[], totalCount: count ?? 0 }
 }
 
-/**
- * 탭별 개수 — 두 탭 모두 개수를 항상 보여주기 위해 따로 센다.
- * head: true 라 행은 받지 않고 count 만 받는다.
- * 난이도·주제 필터는 그대로 반영해서, 보고 있는 조건의 개수를 보여준다.
- */
-export const fetchTangramCounts = async (
-  filter: Omit<TangramListFilter, 'official'> = {},
-): Promise<{ official: number; community: number }> => {
-  const countFor = async (official: boolean) => {
-    let query = supabase
-      .from('tangrams')
-      .select('id', { count: 'exact', head: true })
-      .is('deleted_at', null)
-      .eq('is_official', official)
-
-    if (filter.difficulty) {
-      const [min, max] = filter.difficulty
-      query = query.gte('difficulty', min).lte('difficulty', max)
-    }
-    if (filter.category) query = query.eq('category', filter.category)
-
-    const { count, error } = await query
-    if (error) throw new Error(`Tangram 개수 조회 실패: ${error.message}`)
-    return count ?? 0
-  }
-
-  const [official, community] = await Promise.all([countFor(true), countFor(false)])
-  return { official, community }
-}
-
-// Tangram 상세 조회
+/** 사용자 도안은 공개하지 않는다 — 주소로 직접 들어와도 없는 도안(null)으로 다룬다 */
 export const fetchTangramDetail = async (id: number) => {
   const { data, error } = await supabase
     .from('tangrams')
     .select('*')
     .eq('id', id)
     .is('deleted_at', null)
-    .single()
+    .eq('is_official', true)
+    .maybeSingle()
 
   if (error) throw new Error(`Tangram 상세 조회 실패: ${error.message}`)
-  return data as Tangram
+  return data as Tangram | null
 }
 
 // 조회수 증가 (localStorage 기반 1시간 throttle)

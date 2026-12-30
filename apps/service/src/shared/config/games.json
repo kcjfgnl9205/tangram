@@ -4,42 +4,42 @@
     "tangram": {
       "category": "shape",
       "route": "tangramList",
-      "playground": true,
+      "designs": true,
       "updated": "2025-10-03",
       "guideUpdated": "2026-12-17"
     },
     "pentomino": {
       "category": "shape",
       "route": "pentominoList",
-      "playground": true,
+      "designs": true,
       "updated": "2026-12-16",
       "guideUpdated": "2026-12-17"
     },
     "memory": {
       "category": "memory",
       "route": "memory",
-      "playground": false,
+      "designs": false,
       "updated": "2026-12-06",
       "guideUpdated": "2026-12-17"
     },
     "sequence": {
       "category": "memory",
       "route": "sequence",
-      "playground": false,
+      "designs": false,
       "updated": "2026-12-06",
       "guideUpdated": "2026-12-17"
     },
     "sliding": {
       "category": "shape",
       "route": "sliding",
-      "playground": false,
+      "designs": false,
       "updated": "2026-12-17",
       "guideUpdated": "2026-12-17"
     },
     "sudoku": {
       "category": "logic",
       "route": "sudoku",
-      "playground": false,
+      "designs": false,
       "updated": "2026-12-18",
       "guideUpdated": "2026-12-18"
     }

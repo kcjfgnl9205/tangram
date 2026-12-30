@@ -15,11 +15,9 @@ interface Props {
 const props = defineProps<Props>()
 const modalStore = useModalStore()
 
-// 사용자 생성 도안은 key 가 비어 있다 — 운영자가 추천으로 승격하며 채운다
 const key = ref(props.pentomino.key ?? '')
 const difficulty = ref(props.pentomino.difficulty)
 const showAnswerPreview = ref(props.pentomino.show_answer_preview)
-const isOfficial = ref(props.pentomino.is_official)
 const isLoading = ref(false)
 const error = ref<string | null>(null)
 
@@ -27,26 +25,24 @@ const isDirty = computed(
   () =>
     key.value !== (props.pentomino.key ?? '') ||
     difficulty.value !== props.pentomino.difficulty ||
-    showAnswerPreview.value !== props.pentomino.show_answer_preview ||
-    isOfficial.value !== props.pentomino.is_official,
+    showAnswerPreview.value !== props.pentomino.show_answer_preview,
 )
 
 const handleSave = async () => {
   error.value = null
 
-  // 추천 도안은 key 로 translation_meta 의 다국어 제목을 찾는다. 모두의 도안은 원문 title 을 쓰므로 비워도 된다.
-  if (isOfficial.value && !key.value.trim()) {
-    error.value = '추천 도안은 key를 입력해야 합니다 (메타데이터에 번역 등록 후 입력)'
+  // 추천 도안은 key 로 translation_meta 의 다국어 제목을 찾는다.
+  if (!key.value.trim()) {
+    error.value = 'key를 입력해야 합니다 (메타데이터에 번역 등록 후 입력)'
     return
   }
 
   isLoading.value = true
   try {
     const result = await updatePentomino(props.pentomino.id, {
-      key: key.value.trim() || null,
+      key: key.value.trim(),
       difficulty: difficulty.value,
       show_answer_preview: showAnswerPreview.value,
-      is_official: isOfficial.value,
     })
 
     if (result.error) {
@@ -90,31 +86,15 @@ const handleClose = () => {
           {{ error }}
         </div>
 
-        <!-- 작성자 원문 제목 (모두의 도안) -->
+        <!-- 작성자 원문 제목 -->
         <div v-if="pentomino.title">
           <span class="block text-sm font-medium text-ink-2 mb-1">작성자 제목</span>
           <p class="text-sm text-ink">{{ pentomino.title }}</p>
         </div>
 
-        <div class="flex items-center">
-          <input
-            id="pentominoIsOfficial"
-            v-model="isOfficial"
-            type="checkbox"
-            class="w-4 h-4 rounded border-line-strong cursor-pointer"
-            :disabled="isLoading"
-          />
-          <label
-            for="pentominoIsOfficial"
-            class="ml-2 text-sm font-medium text-ink-2 cursor-pointer"
-          >
-            추천 도안으로 노출
-          </label>
-        </div>
-
         <div>
           <label for="pentominoKey" class="block text-sm font-medium text-ink-2 mb-1">
-            Key <span v-if="isOfficial" class="text-red-600">*</span>
+            Key <span class="text-red-600">*</span>
           </label>
           <input
             id="pentominoKey"
@@ -125,8 +105,7 @@ const handleClose = () => {
             aria-describedby="pentominoKeyHint"
           />
           <p id="pentominoKeyHint" class="mt-1 text-caption text-ink-3">
-            메타데이터 메뉴에 등록한 번역 key. 추천 도안은 필수, 모두의 도안은 비워 두면 작성자
-            제목이 그대로 보입니다.
+            메타데이터 메뉴에 등록한 번역 key 를 입력하세요.
           </p>
         </div>
 

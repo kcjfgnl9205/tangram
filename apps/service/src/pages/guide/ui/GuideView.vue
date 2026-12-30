@@ -21,7 +21,7 @@ const COUNTS = { intro: 2, steps: 5, history: 3, tips: 4 } as const
  * 이쪽으로 옮기면서 칠교놀이·카드 뒤집기가 두 개씩 늘었다.
  */
 const FAQ_COUNT: Record<GameId, number> = {
-  tangram: 6,
+  tangram: 5,
   pentomino: 4,
   memory: 6,
   sequence: 4,

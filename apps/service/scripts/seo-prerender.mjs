@@ -51,31 +51,17 @@ const OG_LOCALE = { ko: 'ko_KR', en: 'en_US', ja: 'ja_JP' }
 /** JSON-LD offers 의 통화 — 가격은 0(무료)이지만 통화는 있어야 유효하다 */
 const CURRENCY = { ko: 'KRW', en: 'USD', ja: 'JPY' }
 
-/** 게임 첫 화면. 도안을 만드는 게임은 만들기 화면이 하나 더 있다 */
-function gamePages([id, game]) {
-  const main = {
+function gamePage([id, game]) {
+  return {
     path: id,
-    key: game.playground ? `meta.${id}.list` : `meta.${id}`,
+    key: game.designs ? `meta.${id}.list` : `meta.${id}`,
     crumb: `meta.${id}.title`,
     kind: 'game',
     game: id,
-    priority: game.playground ? '0.9' : '0.8',
+    priority: game.designs ? '0.9' : '0.8',
     freq: 'weekly',
     lastmod: game.updated,
   }
-  if (!game.playground) return [main]
-  return [
-    main,
-    {
-      path: `${id}/playground`,
-      key: `meta.${id}.create`,
-      crumb: `meta.${id}.create.title`,
-      kind: 'page',
-      priority: '0.6',
-      freq: 'monthly',
-      lastmod: game.updated,
-    },
-  ]
 }
 
 function guidePage([id, game]) {
@@ -85,7 +71,7 @@ function guidePage([id, game]) {
     crumb: `guide.${id}.name`,
     kind: 'guide',
     game: id,
-    priority: game.playground ? '0.8' : '0.7',
+    priority: game.designs ? '0.8' : '0.7',
     freq: 'monthly',
     lastmod: game.guideUpdated,
   }
@@ -107,7 +93,7 @@ const PAGES = [
     freq: 'weekly',
     lastmod: '2025-10-03',
   },
-  ...Object.entries(GAMES).flatMap(gamePages),
+  ...Object.entries(GAMES).map(gamePage),
   {
     path: 'guide',
     key: 'meta.guide.index',
@@ -205,7 +191,8 @@ async function loadDetailPages() {
         apikey,
         src.table,
         'id,key,title,thumbnail_url,created_at,updated_at',
-        '&deleted_at=is.null',
+        // 사용자 도안은 앱에서 공개하지 않으므로 검색에도 내보내지 않는다
+        '&deleted_at=is.null&is_official=is.true',
       )
       for (const row of rows) {
         // 이름이 없으면 세 언어 모두 "이름 없는 도안" 한 장이 된다. 871개 중
@@ -297,7 +284,7 @@ const jsonLd = (data) =>
 function cardOf(page) {
   if (page.kind === 'guide') return `guide-${page.game}`
   if (page.game) return page.game
-  // tangram/playground 처럼 게임에 딸린 페이지는 그 게임 카드를 같이 쓴다
+  // tangram/123 처럼 게임에 딸린 페이지는 그 게임 카드를 같이 쓴다
   const head = page.path.split('/')[0]
   return Object.hasOwn(GAMES, head) ? head : 'home'
 }

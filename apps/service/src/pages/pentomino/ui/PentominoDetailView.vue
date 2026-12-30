@@ -72,6 +72,10 @@ onMounted(async () => {
 
     const id = Number(route.params.id)
     const data = await fetchPentominoDetail(id)
+    if (!data) {
+      router.push({ name: RouteNames.NOT_FOUND })
+      return
+    }
     pentomino.value = data
 
     design.value = await fetchPentominoDesign(data.json_url)

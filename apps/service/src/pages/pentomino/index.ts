@@ -15,17 +15,8 @@ export const pentominoRoute: RouteRecordRaw = {
         keywordsKey: 'meta.pentomino.list.keywords',
       },
     },
-    {
-      path: 'playground',
-      name: RouteNames.PENTOMINO_CREATE,
-      component: () => import('./ui/PentominoPlaygroundView.vue'),
-      meta: {
-        titleKey: 'meta.pentomino.create.title',
-        descriptionKey: 'meta.pentomino.create.description',
-        keywordsKey: 'meta.pentomino.create.keywords',
-        footer: false,
-      },
-    },
+    // 사용자 도안 만들기는 닫았다 — 예전 주소로 오면 목록으로 보낸다
+    { path: 'playground', redirect: { name: RouteNames.PENTOMINO_LIST } },
     {
       path: ':id',
       name: RouteNames.PENTOMINO_DETAIL,

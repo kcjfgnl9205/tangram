@@ -3,7 +3,6 @@ import { onMounted, ref, computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import {
-  fetchPentominoCounts,
   fetchPentominoList,
   incrementPentominoDownload,
   type PentominoListFilter,
@@ -12,7 +11,7 @@ import { useTangramTitle } from '@/entities/tangram'
 import { Card } from '@/widgets/tangram-card'
 import { useInfiniteScroll } from '@/shared/composables'
 import { Button, Icon, Loading } from '@/shared/ui'
-import { canCreatePentominoToday, DAILY_CREATE_LIMIT, downloadPentominosPdf } from '@/shared/lib'
+import { downloadPentominosPdf } from '@/shared/lib'
 import { useToastStore } from '@/shared/stores/toast.store'
 import { RouteNames } from '@/app/router/router-name'
 import type { Pentomino } from '@/shared/types'
@@ -22,11 +21,9 @@ const route = useRoute()
 const { t } = useI18n()
 const toast = useToastStore()
 
-type TabId = 'official' | 'community'
 type LevelId = 'all' | 'easy' | 'normal' | 'hard'
 type ViewMode = 'play' | 'print'
 
-const TABS = ['official', 'community'] as const
 const MODES = ['play', 'print'] as const
 const LEVELS = ['all', 'easy', 'normal', 'hard'] as const
 const LEVEL_RANGE: Record<Exclude<LevelId, 'all'>, [number, number]> = {
@@ -43,48 +40,28 @@ const fromQuery = <T extends string>(key: string, allowed: readonly T[], fallbac
 }
 
 const mode = ref<ViewMode>('play')
-const tab = ref<TabId>(fromQuery('tab', TABS, 'official'))
 const level = ref<LevelId>(fromQuery('level', LEVELS, 'all'))
 
 // 새로고침해도 보던 화면이 유지되도록 주소에 적어 둔다. 기본값은 생략한다
 watch(
-  [tab, level],
+  [level],
   () => {
     const query: Record<string, string> = {}
-    if (tab.value !== 'official') query.tab = tab.value
     if (level.value !== 'all') query.level = level.value
     router.replace({ query })
   },
   { immediate: true },
 )
 
-const sharedFilter = computed<Omit<PentominoListFilter, 'official'>>(() => ({
+const filter = computed<PentominoListFilter>(() => ({
   difficulty: level.value === 'all' ? undefined : LEVEL_RANGE[level.value],
 }))
 
-const filter = computed<PentominoListFilter>(() => ({
-  official: tab.value === 'official',
-  ...sharedFilter.value,
-}))
-
-const counts = ref<{ official: number; community: number } | null>(null)
-
-const loadCounts = async () => {
-  try {
-    counts.value = await fetchPentominoCounts(sharedFilter.value)
-  } catch (e) {
-    // 개수는 보조 정보다. 실패해도 목록은 그대로 보여준다
-    console.warn('탭 개수 조회 실패:', e)
-    counts.value = null
-  }
-}
-
-watch(sharedFilter, loadCounts, { immediate: true })
-
-const { items, loading, hasMore, sentinelEl, load, reset } = useInfiniteScroll<Pentomino>({
-  fetchFn: (page, limit) => fetchPentominoList(page, limit, filter.value),
-  limit: 20,
-})
+const { items, loading, hasMore, totalCount, sentinelEl, load, reset } =
+  useInfiniteScroll<Pentomino>({
+    fetchFn: (page, limit) => fetchPentominoList(page, limit, filter.value),
+    limit: 20,
+  })
 
 onMounted(load)
 
@@ -185,14 +162,6 @@ const handleCardPrint = async (item: Pentomino) => {
 
 // GA 이벤트는 아직 붙이지 않는다 — puzzle_* 이벤트가 tangram_id 를 쓰고 있어서
 // 그대로 쓰면 칠교 퍼널 수치가 섞인다. 펜토미노용 파라미터를 따로 정한 뒤에 붙인다
-const goPlayground = () => {
-  if (!canCreatePentominoToday()) {
-    toast.add(t('pentomino.playground.save.limitReached', { limit: DAILY_CREATE_LIMIT }), 'error')
-    return
-  }
-  router.push({ name: RouteNames.PENTOMINO_CREATE })
-}
-
 const handleCardClick = (item: Pentomino) => {
   if (mode.value === 'print') {
     toggleSelect(item.id)
@@ -204,33 +173,13 @@ const handleCardClick = (item: Pentomino) => {
 
 <template>
   <div class="mx-auto w-full max-w-[1120px] px-5 pb-16">
-    <!-- 탭이 제목 역할을 대신하지만 h1 이 사라지면 SEO·스크린리더가 손해를 본다 -->
-    <h1 class="sr-only">{{ t('pentomino.list.title') }}</h1>
-
     <div class="flex flex-wrap items-center justify-between gap-4 pt-8 pb-5">
-      <div class="flex gap-1.5" role="tablist" :aria-label="t('pentomino.list.tabsLabel')">
-        <button
-          v-for="id in TABS"
-          :key="id"
-          type="button"
-          role="tab"
-          :aria-selected="tab === id"
-          class="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full px-4 text-body-lg font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          :class="
-            tab === id ? 'bg-ink text-white' : 'text-ink-3 hover:bg-surface-sub hover:text-ink'
-          "
-          @click="tab = id"
-        >
-          {{ t(`pentomino.list.tab.${id}`) }}
-          <span
-            v-if="counts"
-            class="text-body-sm font-semibold tabular-nums"
-            :class="tab === id ? 'text-white/70' : 'text-ink-3'"
-          >
-            {{ counts[id] }}
-          </span>
-        </button>
-      </div>
+      <h1 class="flex items-baseline gap-2 text-heading-sm font-bold text-ink">
+        {{ t('pentomino.list.title') }}
+        <span v-if="totalCount" class="text-body-sm font-semibold text-ink-3 tabular-nums">
+          {{ totalCount }}
+        </span>
+      </h1>
 
       <div
         class="inline-flex gap-0.5 rounded-control border border-line bg-surface-sub p-[3px]"
@@ -273,14 +222,6 @@ const handleCardClick = (item: Pentomino) => {
           <Icon v-if="id !== 'all'" :icon="`level-${id}-icon`" class="h-3.5 w-3.5" />
           {{ t(`tangram.level.${id}`) }}
         </button>
-      </div>
-
-      <!-- 만든 도안은 '모두의 도안' 으로 들어가므로 그 탭에서만 보여준다 (칠교와 같다) -->
-      <div class="ml-auto flex items-center gap-2">
-        <Button v-if="tab === 'community'" variant="btn-blue" size="sm" @click="goPlayground">
-          <Icon icon="plus-icon" class="h-4 w-4" />
-          {{ t('pentomino.list.create') }}
-        </Button>
       </div>
     </div>
 

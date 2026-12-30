@@ -5,7 +5,6 @@ import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import {
   fetchTangramList,
-  fetchTangramCounts,
   deleteTangrams,
   incrementTangramDownload,
   useTangramTitle,
@@ -16,12 +15,7 @@ import { Card } from '@/widgets/tangram-card'
 import { useInfiniteScroll } from '@/shared/composables'
 import { Button, Icon, Loading } from '@/shared/ui'
 import { useToastStore } from '@/shared/stores/toast.store'
-import {
-  trackEvent,
-  canCreateTangramToday,
-  DAILY_CREATE_LIMIT,
-  downloadTangramsPdf,
-} from '@/shared/lib'
+import { trackEvent, downloadTangramsPdf } from '@/shared/lib'
 import { RouteNames } from '@/app/router/router-name'
 import type { Tangram } from '@/shared/types'
 
@@ -34,10 +28,8 @@ const toast = useToastStore()
 
 /* ---------------- 상태 ---------------- */
 type ViewMode = 'play' | 'print'
-type TabId = 'official' | 'community'
 type LevelId = 'all' | 'easy' | 'normal' | 'hard'
 
-const TABS = ['official', 'community'] as const
 const MODES = ['play', 'print'] as const
 const LEVELS = ['all', 'easy', 'normal', 'hard'] as const
 
@@ -56,7 +48,6 @@ const fromQuery = <T extends string>(key: string, allowed: readonly T[], fallbac
   return allowed.includes(value as T) ? (value as T) : fallback
 }
 
-const tab = ref<TabId>(fromQuery('tab', TABS, 'official'))
 const level = ref<LevelId>(fromQuery('level', LEVELS, 'all'))
 
 // 모드만 예외: 쿼리에 없으면 지난 방문의 선택(localStorage)을 따른다
@@ -69,15 +60,14 @@ const mode = ref<ViewMode>(
 watch(mode, (value) => localStorage.setItem(MODE_KEY, value))
 
 /**
- * 탭·필터·모드를 주소에 적어 둔다.
+ * 필터·모드를 주소에 적어 둔다.
  * 새로고침해도 보던 화면이 유지되고, 링크를 그대로 공유할 수 있다.
  * 기본값은 주소를 지저분하게 만들지 않도록 생략한다.
  */
 watch(
-  [tab, level, mode],
+  [level, mode],
   () => {
     const query: Record<string, string> = {}
-    if (tab.value !== 'official') query.tab = tab.value
     if (level.value !== 'all') query.level = level.value
     if (mode.value !== 'play') query.mode = mode.value
 
@@ -87,30 +77,9 @@ watch(
   { immediate: true },
 )
 
-/** 탭과 무관한 조건 — 두 탭의 개수를 같은 기준으로 센다 */
-const sharedFilter = computed<Omit<TangramListFilter, 'official'>>(() => ({
+const filter = computed<TangramListFilter>(() => ({
   difficulty: level.value === 'all' ? undefined : LEVEL_RANGE[level.value],
 }))
-
-const filter = computed<TangramListFilter>(() => ({
-  official: tab.value === 'official',
-  ...sharedFilter.value,
-}))
-
-// 선택하지 않은 탭에도 개수를 보여준다 — 어느 쪽에 얼마나 있는지 먼저 알 수 있게
-const counts = ref<{ official: number; community: number } | null>(null)
-
-const loadCounts = async () => {
-  try {
-    counts.value = await fetchTangramCounts(sharedFilter.value)
-  } catch (e) {
-    // 개수는 보조 정보다. 실패해도 목록은 그대로 보여준다
-    console.warn('탭 개수 조회 실패:', e)
-    counts.value = null
-  }
-}
-
-watch(sharedFilter, loadCounts, { immediate: true })
 
 const { items, loading, hasMore, totalCount, sentinelEl, load, reset } = useInfiniteScroll<Tangram>(
   {
@@ -121,7 +90,7 @@ const { items, loading, hasMore, totalCount, sentinelEl, load, reset } = useInfi
 
 onMounted(load)
 
-// 탭이나 필터가 바뀌면 처음부터 다시 받는다
+// 필터가 바뀌면 처음부터 다시 받는다
 watch(filter, () => {
   selectedIds.value = new Set()
   reset()
@@ -202,7 +171,6 @@ const handleDelete = async () => {
     totalCount.value = Math.max(0, totalCount.value - ids.length)
     toast.add(t('tangram.list.deleteSuccess', { count: ids.length }), 'success')
     clearSelection()
-    loadCounts()
   } catch (e) {
     console.error(e)
     toast.add(t('tangram.list.deleteFail'), 'error')
@@ -251,47 +219,17 @@ const handleCardPrint = async (item: Tangram) => {
     printingId.value = null
   }
 }
-
-const goPlayground = () => {
-  if (!canCreateTangramToday()) {
-    toast.add(t('tangram.playground.save.limitReached', { limit: DAILY_CREATE_LIMIT }), 'error')
-    return
-  }
-  router.push({ name: RouteNames.TANGRAM_CREATE })
-}
 </script>
 
 <template>
   <div class="w-full max-w-[1120px] mx-auto px-5 pb-16">
-    <!-- 제목은 화면에서 감추되 마크업으로는 남긴다 —
-         탭이 제목 역할을 대신하지만 h1 이 사라지면 SEO·스크린리더가 손해를 본다 -->
-    <h1 class="sr-only">{{ t('tangram.list.title') }}</h1>
-
-    <!-- 탭이 페이지의 첫 요소다. 모드 전환과 한 줄을 나눠 쓴다 -->
     <div class="flex items-center justify-between gap-4 flex-wrap pt-8 pb-5">
-      <div class="flex gap-1.5" role="tablist" :aria-label="t('tangram.list.tabsLabel')">
-        <button
-          v-for="id in TABS"
-          :key="id"
-          type="button"
-          role="tab"
-          :aria-selected="tab === id"
-          class="inline-flex items-center gap-2 h-10 px-4 rounded-full text-body-lg font-bold cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          :class="
-            tab === id ? 'bg-ink text-white' : 'text-ink-3 hover:text-ink hover:bg-surface-sub'
-          "
-          @click="tab = id"
-        >
-          {{ t(`tangram.list.tab.${id}`) }}
-          <span
-            v-if="counts"
-            class="text-body-sm font-semibold tabular-nums"
-            :class="tab === id ? 'text-white/70' : 'text-ink-3'"
-          >
-            {{ counts[id] }}
-          </span>
-        </button>
-      </div>
+      <h1 class="flex items-baseline gap-2 text-heading-sm font-bold text-ink">
+        {{ t('tangram.list.title') }}
+        <span v-if="totalCount" class="text-body-sm font-semibold text-ink-3 tabular-nums">
+          {{ totalCount }}
+        </span>
+      </h1>
 
       <div
         class="inline-flex p-[3px] gap-0.5 rounded-control bg-surface-sub border border-line"
@@ -350,12 +288,6 @@ const goPlayground = () => {
           @click="handleDelete"
         >
           {{ t('tangram.list.delete', { count: selectedCount }) }}
-        </Button>
-        <!-- 만든 도안은 '모두의 도안' 으로 들어가므로 그 탭에서만 보여준다.
-             헤더 CTA 를 뺀 뒤로 여기가 만들기로 가는 유일한 입구라 강조색을 쓴다 -->
-        <Button v-if="tab === 'community'" variant="btn-blue" size="sm" @click="goPlayground">
-          <Icon icon="plus-icon" class="w-4 h-4" />
-          {{ t('tangram.list.create') }}
         </Button>
       </div>
     </div>

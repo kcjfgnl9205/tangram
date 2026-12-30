@@ -15,18 +15,8 @@ export const tangramRoute: RouteRecordRaw = {
         keywordsKey: 'meta.tangram.list.keywords',
       },
     },
-    {
-      path: 'playground',
-      name: RouteNames.TANGRAM_CREATE,
-      component: () => import('./ui/TangramPlaygroundView.vue'),
-      meta: {
-        titleKey: 'meta.tangram.create.title',
-        descriptionKey: 'meta.tangram.create.description',
-        keywordsKey: 'meta.tangram.create.keywords',
-        header: false,
-        footer: false,
-      },
-    },
+    // 사용자 도안 만들기는 닫았다 — 예전 주소로 오면 목록으로 보낸다
+    { path: 'playground', redirect: { name: RouteNames.TANGRAM_LIST } },
     {
       path: ':id',
       name: RouteNames.TANGRAM_DETAIL,

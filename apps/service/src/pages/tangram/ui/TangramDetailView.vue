@@ -109,6 +109,10 @@ onMounted(async () => {
 
     const id = Number(route.params.id)
     const data = await fetchTangramDetail(id)
+    if (!data) {
+      router.push({ name: RouteNames.NOT_FOUND })
+      return
+    }
     tangram.value = data
 
     const res = await fetch(getResourceUrl(data.json_url))

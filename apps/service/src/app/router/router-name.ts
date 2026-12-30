@@ -6,11 +6,9 @@ export enum RouteNames {
 
   TANGRAM_LIST = 'tangramList',
   TANGRAM_DETAIL = 'tangramDetail',
-  TANGRAM_CREATE = 'tangramCreate',
 
   PENTOMINO_LIST = 'pentominoList',
   PENTOMINO_DETAIL = 'pentominoDetail',
-  PENTOMINO_CREATE = 'pentominoCreate',
   FAQ = 'faq', // 자주 묻는 질문
   CONTACT = 'contact', // 1:1 문의
 

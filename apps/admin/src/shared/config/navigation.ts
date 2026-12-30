@@ -36,6 +36,7 @@ export const navigation: NavItem[] = [
     activeNames: [ROUTE_NAME.PENTOMINO_CREATE],
   },
   { name: ROUTE_NAME.MEMORY, label: '카드게임 관리' },
+  { name: ROUTE_NAME.SEQUENCE, label: '순서 기억 관리' },
   { name: ROUTE_NAME.SLIDING, label: '그림 맞추기 관리' },
   { name: ROUTE_NAME.SUDOKU, label: '스도쿠 관리' },
 ]

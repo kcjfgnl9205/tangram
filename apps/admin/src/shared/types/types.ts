@@ -101,6 +101,9 @@ export type MemoryThemeNames = Pick<MemoryTheme, 'name_ko' | 'name_en' | 'name_j
 export type MemoryLevel = Database['public']['Tables']['memory_levels']['Row']
 export type MemoryRanking = Database['public']['Tables']['memory_rankings']['Row']
 
+// 순서 기억
+export type SequenceRanking = Database['public']['Tables']['sequence_rankings']['Row']
+
 // 슬라이딩 퍼즐(그림 맞추기)
 // ⚠ `pnpm gen:types` 전까지는 손으로 적은 타입을 쓴다. 재생성한 뒤에는 아래 한 줄을 지우고
 //    Database['public']['Tables']['sliding_images']['Row'] 형태로 되돌린다

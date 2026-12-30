@@ -9,6 +9,7 @@ import { tangramRoutes } from '@/pages/tangram'
 import { metadataRoute } from '@/pages/metadata'
 import { contactRoutes } from '@/pages/contact'
 import { memoryRoute } from '@/pages/memory'
+import { sequenceRoute } from '@/pages/sequence'
 import { slidingRoute } from '@/pages/sliding'
 import { sudokuRoute } from '@/pages/sudoku'
 import { pentominoRoutes } from '@/pages/pentomino'
@@ -28,6 +29,7 @@ const routes: RouteRecordRaw[] = [
   metadataRoute,
   ...contactRoutes,
   memoryRoute,
+  sequenceRoute,
   slidingRoute,
   sudokuRoute,
   ...pentominoRoutes,

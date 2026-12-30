@@ -7,7 +7,7 @@ import {
   useShapeRotate,
   type ShapeCanvasExposed,
 } from '@tangram/shared/canvas'
-import { BOARD } from '../lib'
+import { BOARD, getAnswerViewBox } from '../lib'
 import type { useTangramEditor } from '../useTangramEditor'
 
 /** 칠교 도안을 만드는 판 — 끌기·회전·스냅은 서비스·펜토미노와 같은 공용 캔버스가 맡는다 */
@@ -27,14 +27,18 @@ const rotatingAngle = computed(() =>
 )
 
 /** 목록 썸네일 — 조각을 한 색으로 칠한 실루엣 */
-const toSilhouettePng = () => renderSilhouettePng(canvas.value?.svg, { areaSelector: '.pieces' })
+const toSilhouettePng = () =>
+  renderSilhouettePng(canvas.value?.svg, {
+    areaSelector: '.pieces',
+    viewBox: getAnswerViewBox(pieces.value),
+  })
 defineExpose({ toSilhouettePng })
 </script>
 
 <template>
   <ShapeCanvas
     ref="canvas"
-    class="touch-none select-none rounded-panel border-2 border-line bg-surface-sub"
+    class="w-full touch-none select-none rounded-panel border-2 border-line bg-surface-sub"
     :objects="pieces"
     :selected="selected"
     :view-box="{ x: 0, y: 0, ...BOARD }"

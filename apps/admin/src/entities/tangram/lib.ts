@@ -3,10 +3,12 @@ import { getVertices, type CanvasObject } from '@tangram/shared/canvas'
 /**
  * 칠교 도안의 모양과 저장 형식.
  *
- * 서비스는 1980×1080 판의 왼쪽 절반(990)에 정답을, 오른쪽 절반에 조각을 그린다.
- * 그래서 만드는 판도 왼쪽 절반과 같은 크기로 둔다 — 여기서 놓은 자리가 그대로 문제가 된다.
+ * 만드는 판은 펜토미노와 같은 크기로 넓게 쓴다. 다만 서비스는 이 판의 왼쪽 절반에만 정답을
+ * 그리므로, 저장할 때 모양을 `ANSWER_AREA` 가운데로 옮긴다.
  */
-export const BOARD = { width: 990, height: 1080 } as const
+export const BOARD = { width: 1980, height: 1080 } as const
+/** 풀이 화면에서 정답이 놓이는 왼쪽 절반 */
+const ANSWER_AREA = { width: 990, height: 1080 } as const
 /** 일곱 조각을 모은 정사각형의 한 변. 서비스의 자유 놀이판과 같은 크기 */
 const SIZE = 400
 /** 풀이 화면에서 조각이 놓이는 자리의 가운데 */
@@ -83,6 +85,25 @@ function intersectionArea(a: Ring, b: Ring) {
   return Math.abs(signedArea(output))
 }
 
+/** 모양 전체를 감싸는 네모의 가운데와 폭 */
+function getBounds(pieces: readonly TangramPiece[]) {
+  const points = pieces.flatMap((piece) => getVertices(piece))
+  const xs = points.map(([x]) => x)
+  const ys = points.map(([, y]) => y)
+  const [left, right] = [Math.min(...xs), Math.max(...xs)]
+  return {
+    x: (left + right) / 2,
+    y: (Math.min(...ys) + Math.max(...ys)) / 2,
+    width: right - left,
+  }
+}
+
+/** 저장되는 정답 영역이 지금 판에서 차지하는 범위 — 썸네일도 이만큼만 잘라 그린다 */
+export function getAnswerViewBox(pieces: readonly TangramPiece[]) {
+  const { x, y } = getBounds(pieces)
+  return { x: x - ANSWER_AREA.width / 2, y: y - ANSWER_AREA.height / 2, ...ANSWER_AREA }
+}
+
 /** 서비스 채점이 허용하는 겹침(1%) — 이보다 겹친 도안은 아무도 풀 수 없다 */
 const OVERLAP_LIMIT = SIZE * SIZE * 0.01
 
@@ -93,6 +114,9 @@ export function findDesignProblem(pieces: readonly TangramPiece[]): string | nul
     .flat()
     .some(([x, y]) => x < -1 || y < -1 || x > BOARD.width + 1 || y > BOARD.height + 1)
   if (isOutside) return '판 밖으로 나간 조각이 있습니다'
+  if (getBounds(pieces).width > ANSWER_AREA.width) {
+    return '모양이 너무 넓습니다. 판 너비의 절반 안에 들어와야 합니다'
+  }
 
   let overlap = 0
   rings.forEach((ring, i) =>
@@ -103,7 +127,10 @@ export function findDesignProblem(pieces: readonly TangramPiece[]): string | nul
 
 /** 저장되는 JSON — 서비스의 `createObject` 가 읽는 형식이다: 정답 하나 + 조각 일곱 */
 export function buildDesign(pieces: readonly TangramPiece[]) {
-  const coordinatesArr = pieces.map((piece) => getVertices(piece))
+  const area = getAnswerViewBox(pieces)
+  const coordinatesArr = pieces.map((piece) =>
+    getVertices(piece).map(([x, y]) => [x - area.x, y - area.y]),
+  )
   return [
     { type: 'answer', x: 0, y: 0, rotate: 0, coordinatesArr },
     ...createPieces(PUZZLE_CENTER).map(({ tangramType, x, y, rotate, coordinates, fill }) => ({

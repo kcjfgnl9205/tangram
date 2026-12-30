@@ -114,13 +114,8 @@ async function handleSave() {
 
     <div class="mt-6 flex flex-col gap-6 xl:flex-row">
       <div class="min-w-0 flex-1">
-        <TangramCanvas
-          ref="canvas"
-          :editor="editor"
-          class="mx-auto block max-h-[calc(100dvh-14rem)] max-w-full"
-          :class="{ 'pointer-events-none': isSaving }"
-        />
-        <p class="mt-3 text-center text-xs text-ink-3">
+        <TangramCanvas ref="canvas" :editor="editor" :class="{ 'pointer-events-none': isSaving }" />
+        <p class="mt-3 text-xs text-ink-3">
           <kbd class="font-sans font-semibold">E</kbd>/<kbd class="font-sans font-semibold">R</kbd>
           회전 · <kbd class="font-sans font-semibold">F</kbd> 좌우반전 ·
           <kbd class="font-sans font-semibold">G</kbd> 상하반전

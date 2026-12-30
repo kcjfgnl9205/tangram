@@ -1,3 +1,5 @@
+import type { ViewBox } from './types'
+
 /**
  * 캔버스의 도형 영역을 단색 실루엣 PNG 로 뽑는다 — 목록 썸네일용.
  *
@@ -8,6 +10,8 @@ export interface SilhouettePngOptions {
   /** 도형들을 감싼 그룹의 선택자 (`ShapeCanvas` 의 `objectsClass`) */
   areaSelector?: string
   fillColor?: string
+  /** 그릴 범위. 넘기지 않으면 캔버스 전체를 그린다 */
+  viewBox?: ViewBox
 }
 
 export async function renderSilhouettePng(
@@ -20,7 +24,7 @@ export async function renderSilhouettePng(
   const area = svg.querySelector(areaSelector)
   if (!area) throw new Error(`Area not found: ${areaSelector}`)
 
-  const [x, y, width, height] = svg.getAttribute('viewBox')?.split(' ') ?? []
+  const { x, y, width, height } = options.viewBox ?? svg.viewBox.baseVal
   if (!width || !height) throw new Error('SVG viewBox is missing')
 
   // 클론 후 모든 path 의 fill/stroke 를 단색으로 통일
@@ -41,8 +45,8 @@ export async function renderSilhouettePng(
     const img = new Image()
     img.onload = () => {
       const canvas = document.createElement('canvas')
-      canvas.width = Number(width)
-      canvas.height = Number(height)
+      canvas.width = width
+      canvas.height = height
       const ctx = canvas.getContext('2d')
       if (!ctx) {
         URL.revokeObjectURL(url)

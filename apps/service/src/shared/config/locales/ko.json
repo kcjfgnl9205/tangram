@@ -287,6 +287,7 @@
     "seconds": "{value}초",
     "theme": {
       "title": "테마",
+      "today": "{name} (오늘의 테마)",
       "all": "전체"
     },
     "level": {

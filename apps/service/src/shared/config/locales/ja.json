@@ -287,6 +287,7 @@
     "seconds": "{value}秒",
     "theme": {
       "title": "テーマ",
+      "today": "{name}(今日のテーマ)",
       "all": "すべて"
     },
     "level": {

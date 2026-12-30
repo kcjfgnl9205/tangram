@@ -9,6 +9,7 @@ import {
   MemoryCardBack,
   MemoryRankingModal,
   pairsOf,
+  pickDailyTheme,
   type MemoryCardImage,
 } from '@/entities/memory'
 import { MemoryBoard } from '@/features/memory-game'
@@ -55,9 +56,13 @@ const backImage = computed(
 // 이미지가 짝 수보다 적으면 그 판은 고를 수 없다
 const isPlayable = (level: MemoryLevel, count = pool.value.length) =>
   pairsOf(level.row_count, level.col_count) <= count
-/** 가장 작은 판도 못 채우는 테마는 고를 수 없다 */
-const isThemePlayable = (theme: MemoryTheme) =>
-  levels.value.some((level) => isPlayable(level, poolOf(theme.id).length))
+/** 가장 작은 판도 못 채우는 테마는 고를 수 없고, 오늘의 테마로도 뽑지 않는다 */
+const playableThemes = computed(() =>
+  themes.value.filter((theme) =>
+    levels.value.some((level) => isPlayable(level, poolOf(theme.id).length)),
+  ),
+)
+const todayThemeId = ref<number | null>(null)
 const selected = computed(() => levels.value.find((l) => l.id === selectedId.value) ?? null)
 const ready = computed(() => !loading.value && !failed.value && levels.value.length > 0)
 
@@ -75,6 +80,8 @@ onMounted(async () => {
       fetchMemoryCardImages(),
       fetchMemoryBackImage(),
     ])
+    todayThemeId.value = pickDailyTheme(playableThemes.value.map((theme) => theme.id))
+    themeId.value = todayThemeId.value ?? ALL
     selectedId.value =
       levels.value.find((level) => isPlayable(level))?.id ?? levels.value[0]?.id ?? null
   } catch (e) {
@@ -196,23 +203,22 @@ const placeholderGrid = computed(() =>
     <template #panel>
       <!-- 판 목록을 못 받았으면 설정도 보여 줄 게 없다 -->
       <template v-if="ready">
-        <PanelSection v-if="themes.length" :label="t('memory.theme.title')">
-          <div class="grid grid-cols-2 gap-x-3 gap-y-2.5">
-            <Radio v-model="themeId" name="memory-theme" :value="ALL">
-              {{ t('memory.theme.all') }}
-            </Radio>
-            <Radio
-              v-for="theme in themes"
-              :key="theme.id"
-              v-model="themeId"
-              class="min-w-0"
-              name="memory-theme"
-              :value="theme.id"
-              :disabled="!isThemePlayable(theme)"
-            >
-              <span class="truncate">{{ themeName(theme) }}</span>
-            </Radio>
-          </div>
+        <PanelSection v-if="playableThemes.length" :label="t('memory.theme.title')">
+          <!-- 접힌 모양은 SelectBox 와 같게 두되, 키보드로도 고를 수 있게 네이티브로 쓴다 -->
+          <select
+            v-model="themeId"
+            class="h-10 w-full cursor-pointer rounded-control border border-line-strong bg-white px-3 text-body-sm text-ink transition-colors hover:border-ink-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            :aria-label="t('memory.theme.title')"
+          >
+            <option v-for="theme in playableThemes" :key="theme.id" :value="theme.id">
+              {{
+                theme.id === todayThemeId
+                  ? t('memory.theme.today', { name: themeName(theme) })
+                  : themeName(theme)
+              }}
+            </option>
+            <option :value="ALL">{{ t('memory.theme.all') }}</option>
+          </select>
         </PanelSection>
 
         <PanelSection :label="t('memory.level.title')">

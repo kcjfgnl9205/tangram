@@ -1,4 +1,5 @@
 export * from './api/memory'
+export * from './lib/dailyTheme'
 export * from './lib/deck'
 export { default as MemoryCardBack } from './ui/MemoryCardBack.vue'
 export { default as MemoryRankingList } from './ui/MemoryRankingList.vue'

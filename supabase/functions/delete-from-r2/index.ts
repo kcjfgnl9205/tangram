@@ -1,4 +1,5 @@
 import { serve } from 'https://deno.land/std@0.208.0/http/server.ts'
+import { requireAdmin } from '../_shared/requireAdmin.ts'
 
 interface RequestBody {
   fileNames: string[]
@@ -11,10 +12,13 @@ serve(async (req: Request) => {
       headers: {
         'Access-Control-Allow-Origin': '*',
         'Access-Control-Allow-Methods': 'POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+        'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
       },
     })
   }
+
+  const denied = await requireAdmin(req, { 'Access-Control-Allow-Origin': '*' })
+  if (denied) return denied
 
   try {
     // 환경 변수 확인

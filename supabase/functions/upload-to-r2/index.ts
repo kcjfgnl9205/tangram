@@ -2,6 +2,7 @@
 // @ts-nocheck
 import { serve } from "https://deno.land/std@0.177.0/http/server.ts"
 import { AwsClient } from "npm:aws4fetch"
+import { requireAdmin } from "../_shared/requireAdmin.ts"
 
 serve(async (req: Request) => {
   const corsHeaders = {
@@ -14,6 +15,9 @@ serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders })
   }
+
+  const denied = await requireAdmin(req, corsHeaders)
+  if (denied) return denied
 
   try {
     const { fileName, contentType, fileBody } = await req.json()

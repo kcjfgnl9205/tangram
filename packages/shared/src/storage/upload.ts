@@ -8,6 +8,8 @@
 export interface UploadInput {
   supabaseUrl: string
   publishableKey: string
+  /** 로그인한 사용자의 토큰 — 함수가 이것으로 관리자인지 확인한다 */
+  accessToken?: string
   blob: Blob
   /** 버킷 안 경로 — 예: `pentomino/thumbnail/abc.png` */
   fileName: string
@@ -37,6 +39,7 @@ async function toBase64(blob: Blob) {
 export async function uploadToR2({
   supabaseUrl,
   publishableKey,
+  accessToken,
   blob,
   fileName,
   contentType,
@@ -45,7 +48,8 @@ export async function uploadToR2({
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${publishableKey}`,
+      apikey: publishableKey,
+      Authorization: `Bearer ${accessToken ?? publishableKey}`,
     },
     body: JSON.stringify({ fileName, contentType, fileBody: await toBase64(blob) }),
   })

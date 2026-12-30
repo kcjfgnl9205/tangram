@@ -1,3 +1,5 @@
+import { getAccessToken } from './supabase'
+
 /**
  * R2 업로드 — Supabase Edge Function(upload-to-r2) 을 거친다.
  * R2 시크릿은 Edge Function 환경변수에만 있고 브라우저로 내려오지 않는다.
@@ -46,7 +48,8 @@ export async function uploadToR2(file: File, dir: string): Promise<UploadResult>
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${supabaseKey}`,
+      apikey: supabaseKey,
+      Authorization: `Bearer ${await getAccessToken()}`,
     },
     body: JSON.stringify({
       fileName,

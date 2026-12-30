@@ -648,11 +648,11 @@
         "2": "Push them one at a time and the picture slowly finds its place. Not being able to lift pieces out is exactly what makes this puzzle hard and fun."
       },
       "steps": {
-        "1": "Pick a mode (today’s picture or free practice) and a board size (4×4, 5×5, 6×6) on the right. In free practice you choose the picture too.",
+        "1": "Pick a board size (4×4, 5×5, 6×6) on the right. There is a new picture to solve every day.",
         "2": "Press Start game and the pieces scramble. The clock starts here.",
         "3": "Tap a piece next to the gap and it slides in. Arrow keys work too.",
         "4": "Lost track of what goes where? Turn on “Show finished picture”.",
-        "5": "Finish today’s picture and your time and move count go on the leaderboard. Free practice is not ranked."
+        "5": "Finish the picture and your time and move count go on the leaderboard."
       },
       "history": {
         "1": "Around 1880 the “15 puzzle” swept the United States and Europe. It is said that offices and schools could barely get any work done.",
@@ -676,11 +676,11 @@
         },
         "3": {
           "q": "Can I upload my own picture?",
-          "a": "No — the pictures are added by us. You are free to choose any board size and any picture, though."
+          "a": "No — the pictures are added by us. A new one comes up every day, and you are free to choose any board size."
         },
         "4": {
           "q": "Is there a separate leaderboard per picture?",
-          "a": "Yes. Each picture and board size has its own. Only runs on today’s picture are ranked — free practice is not."
+          "a": "No. There is one leaderboard per board size, and it carries on even though the picture changes every day."
         }
       },
       "name": "Picture Slide"
@@ -743,19 +743,12 @@
     "level": {
       "title": "Board size"
     },
-    "mode": {
-      "title": "Mode",
-      "daily": "Today's picture",
-      "practice": "Free practice",
-      "dailyHint": "Everyone solves the same picture. Scores go on the ranking.",
-      "practiceHint": "Pick any picture and practice. No ranking.",
-      "dailyDate": "Picture for {date}",
-      "noDaily": "Today's picture is not ready yet."
+    "daily": {
+      "title": "Today's picture",
+      "date": "Picture for {date}",
+      "hint": "A new picture every day. Everyone solves the same one, and scores go on the ranking for that board size."
     },
     "image": {
-      "title": "Picture",
-      "pick": "Choose a picture",
-      "option": "Picture {number}",
       "preview": "The picture to solve",
       "credit": "{author} / {source}"
     },
@@ -779,7 +772,6 @@
       "register": "Submit score",
       "registered": "Registered at #{rank}!",
       "notRanked": "Not quite the top 10 this time. Give it another go!",
-      "practice": "Free practice is not ranked. Try today's picture!",
       "submitFail": "Couldn't submit. Please try again in a moment.",
       "retry": "Play again",
       "levels": "Choose a board",
@@ -800,10 +792,10 @@
       "open": "How to play",
       "title": "About Picture Slide",
       "summary": "One square stays empty. Slide the pieces into it until the scrambled picture is whole again.",
-      "step1": "Pick a mode and a board size on the right, then press Start game. In free practice you choose the picture too.",
+      "step1": "Pick a board size on the right, then press Start game. The picture changes every day.",
       "step2": "Tap any piece next to the empty square and it slides into place.",
       "step3": "Arrow keys work too. If you get stuck, check the original picture on the right.",
-      "step4": "Finish today’s picture and your time and move count go on the leaderboard."
+      "step4": "Finish the picture and your time and move count go on the leaderboard."
     },
     "replay": {
       "title": "Solution",

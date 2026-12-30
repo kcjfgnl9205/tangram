@@ -1,5 +1,5 @@
 import { slidingFrom, slidingRpc } from '@/shared/lib/supabase/slidingPending'
-import type { SlidingImage, SlidingLevel, SlidingRanking } from '@/shared/types'
+import type { SlidingLevel, SlidingRanking } from '@/shared/types'
 
 /** 노출 중인 단계 — 쉬운 것부터 */
 export const fetchSlidingLevels = async (): Promise<SlidingLevel[]> => {
@@ -10,20 +10,6 @@ export const fetchSlidingLevels = async (): Promise<SlidingLevel[]> => {
   if (error) throw new Error(`단계 목록 조회 실패: ${error.message}`)
   return data ?? []
 }
-
-/** 노출 중인 그림 — 관리자가 정한 순서대로 */
-export const fetchSlidingImages = async (): Promise<SlidingImage[]> => {
-  const { data, error } = await slidingFrom('sliding_images')
-    .select('*')
-    .is('deleted_at', null)
-    .eq('is_active', true)
-    .order('sort_order', { ascending: true })
-    .order('id', { ascending: true })
-  if (error) throw new Error(`그림 조회 실패: ${error.message}`)
-  return data ?? []
-}
-
-export type SlidingMode = 'daily' | 'practice'
 
 /** 오늘의 이미지 — 시작 전에 보여 주기 위한 것. 세션을 열지 않아 시계가 돌지 않는다 */
 export interface SlidingDailyInfo {
@@ -42,14 +28,10 @@ export const fetchSlidingDailyInfo = async (): Promise<SlidingDailyInfo | null> 
   return (data as SlidingDailyInfo | null) ?? null
 }
 
-/** 한 그림·단계의 Top 10 */
-export const fetchSlidingRankings = async (
-  imageId: number,
-  levelId: number,
-): Promise<SlidingRanking[]> => {
+/** 한 판 크기의 Top 10 — 그날그날 그림이 바뀌어도 순위표는 하나다 */
+export const fetchSlidingRankings = async (levelId: number): Promise<SlidingRanking[]> => {
   const { data, error } = await slidingFrom('sliding_rankings')
     .select('*')
-    .eq('image_id', imageId)
     .eq('level_id', levelId)
     .order('elapsed_ms', { ascending: true })
     .order('moves', { ascending: true })
@@ -68,26 +50,17 @@ export interface SlidingFinishResult {
 
 export interface SlidingStartResult {
   sessionId: string
-  /** 서버가 확정한 그림. daily 면 보낸 값과 다를 수 있다 */
+  /** 서버가 정한 오늘 그림. 자정을 넘겼으면 화면의 그림과 다를 수 있다 */
   imageId: number
   puzzleDate: string | null
 }
 
-/**
- * 첫 조각을 밀 때 — 서버 타이머가 시작된다.
- *
- * `daily` 에서는 서버가 **보낸 imageId 를 무시하고** 오늘 그림을 쓴다. 클라이언트
- * 말을 믿으면 쉬운 옛날 그림으로 풀고 오늘 것이라 우기며 기록을 올릴 수 있다.
- */
-export const startSlidingSession = async (
-  levelId: number,
-  imageId: number | null,
-  mode: SlidingMode,
-): Promise<SlidingStartResult> => {
+/** 첫 조각을 밀 때 — 서버 타이머가 시작된다. 그림은 서버가 오늘 것으로 정한다 */
+export const startSlidingSession = async (levelId: number): Promise<SlidingStartResult> => {
   const { data, error } = await slidingRpc('sliding_start', {
     p_level_id: levelId,
-    p_image_id: imageId,
-    p_mode: mode,
+    p_image_id: null,
+    p_mode: 'daily',
   })
   if (error || !data) throw new Error(error?.message ?? 'sliding_start failed')
   return data as SlidingStartResult

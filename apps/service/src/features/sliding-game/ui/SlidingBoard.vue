@@ -1,13 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
-import {
-  emptyValueOf,
-  formatElapsed,
-  getSlidingImageUrl,
-  movableIndexes,
-  type SlidingMode,
-} from '@/entities/sliding'
+import { emptyValueOf, formatElapsed, getSlidingImageUrl, movableIndexes } from '@/entities/sliding'
 import { Button, Loading, useGameStatus } from '@/shared/ui'
 import { useModalStore } from '@/shared/stores/modal.store'
 import { useSlidingGame, type SlidingDirection } from '../model/useSlidingGame'
@@ -22,8 +16,6 @@ interface Props {
   imageUrl: string
   /** 지금 푸는 그림 */
   imageId: number
-  /** daily 만 랭킹에 올라간다 */
-  mode: SlidingMode
 }
 const props = defineProps<Props>()
 const emit = defineEmits<{ retry: []; exit: [] }>()
@@ -34,7 +26,6 @@ const game = useSlidingGame({
   size: props.size,
   imageUrl: props.imageUrl,
   imageId: props.imageId,
-  mode: props.mode,
 })
 
 const modalStore = useModalStore()
@@ -85,8 +76,6 @@ function openResult() {
       result,
       moves: game.moves.value,
       levelId: props.levelId,
-      imageId: props.imageId,
-      mode: props.mode,
       size: props.size,
       registeredRank: game.submittedRank.value,
       voided: game.voided.value,

@@ -10,7 +10,6 @@ import {
   startSlidingSession,
   submitSlidingScore,
   type SlidingFinishResult,
-  type SlidingMode,
 } from '@/entities/sliding'
 import { preloadSfx, sfx } from '@/shared/lib'
 
@@ -20,10 +19,8 @@ interface Options {
   size: number
   /** 퍼즐판에 깔 정사각 원본 경로 */
   imageUrl: string
-  /** 지금 푸는 그림. 랭킹은 그림·단계 짝으로 매겨진다 */
+  /** 지금 푸는 그림 */
   imageId: number
-  /** daily 만 랭킹에 올라간다 */
-  mode: SlidingMode
 }
 
 export type SlidingDirection = 'up' | 'down' | 'left' | 'right'
@@ -60,7 +57,7 @@ const preloadImage = (url: string) =>
     new Promise<void>((resolve) => setTimeout(resolve, 5000)),
   ])
 
-export function useSlidingGame({ levelId, size, imageUrl, imageId, mode }: Options) {
+export function useSlidingGame({ levelId, size, imageUrl, imageId }: Options) {
   const board = ref<number[]>(shuffleBoard(size))
   const moves = ref(0)
   const elapsedMs = ref(0)
@@ -100,7 +97,7 @@ export function useSlidingGame({ levelId, size, imageUrl, imageId, mode }: Optio
      * 서버가 돌려준 그림이 지금 판과 다르면(자정을 넘겨 오늘 그림이 바뀐 경우)
      * 세션을 버린다. 그대로 두면 어제 그림을 푼 기록이 오늘 판에 올라간다.
      */
-    sessionId = startSlidingSession(levelId, imageId, mode)
+    sessionId = startSlidingSession(levelId)
       .then((res) => (res.imageId === imageId ? res.sessionId : null))
       .catch(() => null)
   }

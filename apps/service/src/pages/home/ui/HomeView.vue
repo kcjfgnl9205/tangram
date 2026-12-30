@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Component } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { GameCard } from '@/widgets/game-card'
 import TangramArt from './art/TangramArt.vue'
@@ -7,14 +8,21 @@ import SlidingArt from './art/SlidingArt.vue'
 import MemoryArt from './art/MemoryArt.vue'
 import SequenceArt from './art/SequenceArt.vue'
 import SudokuArt from './art/SudokuArt.vue'
-import { RouteNames } from '@/app/router/router-name'
+import { GAME_CATEGORIES, type GameId } from '@/shared/config/games'
 
 const { t } = useI18n()
 
-const CATEGORIES = ['shape', 'memory', 'logic'] as const
+const ART: Record<GameId, Component> = {
+  tangram: TangramArt,
+  pentomino: PentominoArt,
+  memory: MemoryArt,
+  sequence: SequenceArt,
+  sliding: SlidingArt,
+  sudoku: SudokuArt,
+}
 
 /** '동작 줄이기' 를 켠 사용자에게는 부드러운 스크롤도 멀미라서 즉시 이동한다 */
-const scrollTo = (id: (typeof CATEGORIES)[number]) => {
+const scrollTo = (id: string) => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   document
     .getElementById(`home-cat-${id}`)
@@ -44,126 +52,43 @@ const scrollTo = (id: (typeof CATEGORIES)[number]) => {
       <!-- 카테고리 목차 — 눌러서 해당 섹션으로 이동 -->
       <nav class="mb-10 flex flex-wrap gap-2" :aria-label="t('home.categories.nav')">
         <button
-          v-for="c in CATEGORIES"
-          :key="c"
+          v-for="c in GAME_CATEGORIES"
+          :key="c.id"
           type="button"
           class="cursor-pointer rounded-full border border-line bg-surface px-4 py-2 text-body-sm font-semibold text-ink-2 transition-colors duration-150 hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          @click="scrollTo(c)"
+          @click="scrollTo(c.id)"
         >
-          {{ t(`home.categories.${c}.title`) }}
+          {{ t(`home.categories.${c.id}.title`) }}
         </button>
       </nav>
 
       <div class="flex flex-col gap-14">
         <section
-          :id="`home-cat-shape`"
+          v-for="c in GAME_CATEGORIES"
+          :id="`home-cat-${c.id}`"
+          :key="c.id"
           class="scroll-mt-24"
-          :aria-labelledby="`home-cat-shape-title`"
+          :aria-labelledby="`home-cat-${c.id}-title`"
         >
           <h3
-            :id="`home-cat-shape-title`"
+            :id="`home-cat-${c.id}-title`"
             class="text-heading-sm font-bold tracking-[-0.03em] text-ink"
           >
-            {{ t('home.categories.shape.title') }}
+            {{ t(`home.categories.${c.id}.title`) }}
           </h3>
-          <p class="mt-1 text-body-md text-ink-3">{{ t('home.categories.shape.desc') }}</p>
+          <p class="mt-1 text-body-md text-ink-3">{{ t(`home.categories.${c.id}.desc`) }}</p>
           <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <GameCard
-              :to="{ name: RouteNames.TANGRAM_LIST }"
-              :title="t('home.tangram.title')"
-              :description="t('home.tangram.desc')"
-              :cta="t('home.tangram.cta')"
+              v-for="game in c.games"
+              :key="game.id"
+              :to="{ name: game.route }"
+              :title="t(`home.${game.id}.title`)"
+              :description="t(`home.${game.id}.desc`)"
+              :cta="t(`home.${game.id}.cta`)"
               art-class="bg-surface-sub"
             >
               <template #art>
-                <TangramArt />
-              </template>
-            </GameCard>
-            <GameCard
-              :to="{ name: RouteNames.PENTOMINO_LIST }"
-              :title="t('home.pentomino.title')"
-              :description="t('home.pentomino.desc')"
-              :cta="t('home.pentomino.cta')"
-              art-class="bg-surface-sub"
-            >
-              <template #art>
-                <PentominoArt />
-              </template>
-            </GameCard>
-            <GameCard
-              :to="{ name: RouteNames.SLIDING }"
-              :title="t('home.sliding.title')"
-              :description="t('home.sliding.desc')"
-              :cta="t('home.sliding.cta')"
-              art-class="bg-surface-sub"
-            >
-              <template #art>
-                <SlidingArt />
-              </template>
-            </GameCard>
-          </div>
-        </section>
-
-        <section
-          :id="`home-cat-memory`"
-          class="scroll-mt-24"
-          :aria-labelledby="`home-cat-memory-title`"
-        >
-          <h3
-            :id="`home-cat-memory-title`"
-            class="text-heading-sm font-bold tracking-[-0.03em] text-ink"
-          >
-            {{ t('home.categories.memory.title') }}
-          </h3>
-          <p class="mt-1 text-body-md text-ink-3">{{ t('home.categories.memory.desc') }}</p>
-          <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            <GameCard
-              :to="{ name: RouteNames.MEMORY }"
-              :title="t('home.memory.title')"
-              :description="t('home.memory.desc')"
-              :cta="t('home.memory.cta')"
-              art-class="bg-surface-sub"
-            >
-              <template #art>
-                <MemoryArt />
-              </template>
-            </GameCard>
-            <GameCard
-              :to="{ name: RouteNames.SEQUENCE }"
-              :title="t('home.sequence.title')"
-              :description="t('home.sequence.desc')"
-              :cta="t('home.sequence.cta')"
-              art-class="bg-surface-sub"
-            >
-              <template #art>
-                <SequenceArt />
-              </template>
-            </GameCard>
-          </div>
-        </section>
-
-        <section
-          :id="`home-cat-logic`"
-          class="scroll-mt-24"
-          :aria-labelledby="`home-cat-logic-title`"
-        >
-          <h3
-            :id="`home-cat-logic-title`"
-            class="text-heading-sm font-bold tracking-[-0.03em] text-ink"
-          >
-            {{ t('home.categories.logic.title') }}
-          </h3>
-          <p class="mt-1 text-body-md text-ink-3">{{ t('home.categories.logic.desc') }}</p>
-          <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            <GameCard
-              :to="{ name: RouteNames.SUDOKU }"
-              :title="t('home.sudoku.title')"
-              :description="t('home.sudoku.desc')"
-              :cta="t('home.sudoku.cta')"
-              art-class="bg-surface-sub"
-            >
-              <template #art>
-                <SudokuArt />
+                <component :is="ART[game.id]" />
               </template>
             </GameCard>
           </div>

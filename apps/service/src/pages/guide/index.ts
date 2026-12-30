@@ -1,18 +1,9 @@
 import type { RouteRecordRaw } from 'vue-router'
 import { RouteNames } from '@/app/router/router-name'
+import { GAME_IDS, type GameId } from '@/shared/config/games'
 
-/** 소개 페이지가 있는 게임과 그 라우트 이름 */
-export const GUIDE_GAMES = [
-  'tangram',
-  'pentomino',
-  'memory',
-  'sequence',
-  'sliding',
-  'sudoku',
-] as const
-export type GuideGame = (typeof GUIDE_GAMES)[number]
-
-const ROUTE_NAME: Record<GuideGame, RouteNames> = {
+/** 게임별 소개 페이지의 라우트 이름 */
+export const GUIDE_ROUTE_NAME: Record<GameId, RouteNames> = {
   tangram: RouteNames.GUIDE_TANGRAM,
   pentomino: RouteNames.GUIDE_PENTOMINO,
   memory: RouteNames.GUIDE_MEMORY,
@@ -37,9 +28,9 @@ const indexRoute: RouteRecordRaw = {
  * 게임마다 주소를 따로 둔다 — 라우터 가드가 meta 의 키로 제목·설명을 읽으므로
  * 하나의 `:game` 라우트로 묶으면 게임별 검색 결과를 만들 수 없다.
  */
-const gameRoutes: RouteRecordRaw[] = GUIDE_GAMES.map((game) => ({
+const gameRoutes: RouteRecordRaw[] = GAME_IDS.map((game) => ({
   path: `guide/${game}`,
-  name: ROUTE_NAME[game],
+  name: GUIDE_ROUTE_NAME[game],
   component: () => import('./ui/GuideView.vue'),
   props: { game },
   meta: {
@@ -50,5 +41,3 @@ const gameRoutes: RouteRecordRaw[] = GUIDE_GAMES.map((game) => ({
 }))
 
 export const guideRoutes: RouteRecordRaw[] = [indexRoute, ...gameRoutes]
-
-export const GUIDE_ROUTE_NAME = ROUTE_NAME

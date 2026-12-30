@@ -5,7 +5,7 @@
     "skipToContent": "本文へ移動",
     "openMenu": "メニューを開く",
     "nav": {
-      "puzzles": "タングラム",
+      "tangram": "タングラム",
       "pentomino": "ペントミノ",
       "memory": "神経衰弱",
       "sequence": "順番記憶",

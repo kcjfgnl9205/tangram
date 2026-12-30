@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { GUIDE_GAMES, GUIDE_ROUTE_NAME } from '@/pages/guide'
+import { GUIDE_ROUTE_NAME } from '@/pages/guide'
+import { GAME_IDS } from '@/shared/config/games'
 import { Icon } from '@/shared/ui'
 
 const { t } = useI18n()
@@ -40,7 +41,7 @@ const KEYS = ['signup', 'free', 'age', 'school'] as const
       <h2 id="faq-games" class="text-body-lg font-bold text-ink">{{ t('faq.games.title') }}</h2>
       <p class="mt-1.5 text-body-sm text-ink-2">{{ t('faq.games.lead') }}</p>
       <ul class="mt-4 flex flex-wrap gap-2">
-        <li v-for="game in GUIDE_GAMES" :key="game">
+        <li v-for="game in GAME_IDS" :key="game">
           <RouterLink
             :to="{ name: GUIDE_ROUTE_NAME[game] }"
             class="inline-flex min-h-[34px] items-center rounded-full border border-line bg-surface px-3.5 text-body-sm font-medium text-ink-2 transition-colors hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"

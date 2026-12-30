@@ -10,7 +10,8 @@
  * 본문(body)은 여전히 비어 있고 JS 가 그린다 — 여기서 바꾸는 것은 head 뿐이다.
  * 대신 글이 있는 페이지(소개·FAQ)는 JSON-LD 로 본문 텍스트를 함께 실어 보낸다.
  *
- * 라우트를 추가하면 아래 PAGES 에 한 줄 넣는다. 사이트맵도 같은 표에서 만들므로
+ * 게임은 src/shared/config/games.json 에서 읽는다. 그 밖의 라우트를 추가하면
+ * 아래 PAGES 에 한 줄 넣는다. 사이트맵도 같은 표에서 만들므로
  * 둘이 어긋나지 않는다.
  */
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs'
@@ -40,13 +41,55 @@ const SITE_NAME = 'PUZMU'
  */
 const OG_CARD = { width: '1200', height: '630', type: 'image/png' }
 
-/** 미리보기 카드를 가진 게임 — public/og/<이름>-<locale>.png */
-const CARD_GAMES = new Set(['tangram', 'pentomino', 'memory', 'sequence', 'sliding', 'sudoku'])
+/** 게임 목록 — 앱과 같은 파일을 읽는다. 미리보기 카드는 public/og/<id>-<locale>.png */
+const { games: GAMES } = JSON.parse(
+  readFileSync(join(ROOT, 'src/shared/config/games.json'), 'utf8'),
+)
 
 /** og:locale 은 언어 코드가 아니라 로케일 코드를 받는다 */
 const OG_LOCALE = { ko: 'ko_KR', en: 'en_US', ja: 'ja_JP' }
 /** JSON-LD offers 의 통화 — 가격은 0(무료)이지만 통화는 있어야 유효하다 */
 const CURRENCY = { ko: 'KRW', en: 'USD', ja: 'JPY' }
+
+/** 게임 첫 화면. 도안을 만드는 게임은 만들기 화면이 하나 더 있다 */
+function gamePages([id, game]) {
+  const main = {
+    path: id,
+    key: game.playground ? `meta.${id}.list` : `meta.${id}`,
+    crumb: `meta.${id}.title`,
+    kind: 'game',
+    game: id,
+    priority: game.playground ? '0.9' : '0.8',
+    freq: 'weekly',
+    lastmod: game.updated,
+  }
+  if (!game.playground) return [main]
+  return [
+    main,
+    {
+      path: `${id}/playground`,
+      key: `meta.${id}.create`,
+      crumb: `meta.${id}.create.title`,
+      kind: 'page',
+      priority: '0.6',
+      freq: 'monthly',
+      lastmod: game.updated,
+    },
+  ]
+}
+
+function guidePage([id, game]) {
+  return {
+    path: `guide/${id}`,
+    key: `meta.guide.${id}`,
+    crumb: `guide.${id}.name`,
+    kind: 'guide',
+    game: id,
+    priority: game.playground ? '0.8' : '0.7',
+    freq: 'monthly',
+    lastmod: game.guideUpdated,
+  }
+}
 
 /**
  * 미리 그려 둘 고정 라우트.
@@ -64,84 +107,7 @@ const PAGES = [
     freq: 'weekly',
     lastmod: '2025-10-03',
   },
-  {
-    path: 'tangram',
-    key: 'meta.tangram.list',
-    crumb: 'meta.tangram.title',
-    kind: 'game',
-    game: 'tangram',
-    priority: '0.9',
-    freq: 'weekly',
-    lastmod: '2025-10-03',
-  },
-  {
-    path: 'tangram/playground',
-    key: 'meta.tangram.create',
-    crumb: 'meta.tangram.create.title',
-    kind: 'page',
-    priority: '0.6',
-    freq: 'monthly',
-    lastmod: '2025-10-03',
-  },
-  {
-    path: 'pentomino',
-    key: 'meta.pentomino.list',
-    crumb: 'meta.pentomino.title',
-    kind: 'game',
-    game: 'pentomino',
-    priority: '0.9',
-    freq: 'weekly',
-    lastmod: '2026-12-16',
-  },
-  {
-    path: 'pentomino/playground',
-    key: 'meta.pentomino.create',
-    crumb: 'meta.pentomino.create.title',
-    kind: 'page',
-    priority: '0.6',
-    freq: 'monthly',
-    lastmod: '2026-12-16',
-  },
-  {
-    path: 'memory',
-    key: 'meta.memory',
-    crumb: 'meta.memory.title',
-    kind: 'game',
-    game: 'memory',
-    priority: '0.8',
-    freq: 'weekly',
-    lastmod: '2026-12-06',
-  },
-  {
-    path: 'sequence',
-    key: 'meta.sequence',
-    crumb: 'meta.sequence.title',
-    kind: 'game',
-    game: 'sequence',
-    priority: '0.8',
-    freq: 'weekly',
-    lastmod: '2026-12-06',
-  },
-  {
-    path: 'sliding',
-    key: 'meta.sliding',
-    crumb: 'meta.sliding.title',
-    kind: 'game',
-    game: 'sliding',
-    priority: '0.8',
-    freq: 'weekly',
-    lastmod: '2026-12-17',
-  },
-  {
-    path: 'sudoku',
-    key: 'meta.sudoku',
-    crumb: 'meta.sudoku.title',
-    kind: 'game',
-    game: 'sudoku',
-    priority: '0.8',
-    freq: 'weekly',
-    lastmod: '2026-12-18',
-  },
+  ...Object.entries(GAMES).flatMap(gamePages),
   {
     path: 'guide',
     key: 'meta.guide.index',
@@ -151,66 +117,7 @@ const PAGES = [
     freq: 'monthly',
     lastmod: '2026-12-17',
   },
-  {
-    path: 'guide/tangram',
-    key: 'meta.guide.tangram',
-    crumb: 'guide.tangram.name',
-    kind: 'guide',
-    game: 'tangram',
-    priority: '0.8',
-    freq: 'monthly',
-    lastmod: '2026-12-17',
-  },
-  {
-    path: 'guide/pentomino',
-    key: 'meta.guide.pentomino',
-    crumb: 'guide.pentomino.name',
-    kind: 'guide',
-    game: 'pentomino',
-    priority: '0.8',
-    freq: 'monthly',
-    lastmod: '2026-12-17',
-  },
-  {
-    path: 'guide/memory',
-    key: 'meta.guide.memory',
-    crumb: 'guide.memory.name',
-    kind: 'guide',
-    game: 'memory',
-    priority: '0.7',
-    freq: 'monthly',
-    lastmod: '2026-12-17',
-  },
-  {
-    path: 'guide/sequence',
-    key: 'meta.guide.sequence',
-    crumb: 'guide.sequence.name',
-    kind: 'guide',
-    game: 'sequence',
-    priority: '0.7',
-    freq: 'monthly',
-    lastmod: '2026-12-17',
-  },
-  {
-    path: 'guide/sliding',
-    key: 'meta.guide.sliding',
-    crumb: 'guide.sliding.name',
-    kind: 'guide',
-    game: 'sliding',
-    priority: '0.7',
-    freq: 'monthly',
-    lastmod: '2026-12-17',
-  },
-  {
-    path: 'guide/sudoku',
-    key: 'meta.guide.sudoku',
-    crumb: 'guide.sudoku.name',
-    kind: 'guide',
-    game: 'sudoku',
-    priority: '0.7',
-    freq: 'monthly',
-    lastmod: '2026-12-18',
-  },
+  ...Object.entries(GAMES).map(guidePage),
   {
     path: 'faq',
     key: 'meta.faq',
@@ -392,7 +299,7 @@ function cardOf(page) {
   if (page.game) return page.game
   // tangram/playground 처럼 게임에 딸린 페이지는 그 게임 카드를 같이 쓴다
   const head = page.path.split('/')[0]
-  return CARD_GAMES.has(head) ? head : 'home'
+  return Object.hasOwn(GAMES, head) ? head : 'home'
 }
 
 /**

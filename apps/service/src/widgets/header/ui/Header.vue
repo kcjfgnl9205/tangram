@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { RouteNames } from '@/app/router/router-name'
+import { GAMES } from '@/shared/config/games'
 import { Button, ButtonIcon, BrandMark, SelectBox } from '@/shared/ui'
 import { useAuthStore } from '@/entities/user'
 import type { Locale } from '@/shared/types'
@@ -56,40 +57,12 @@ const handleLocaleChange = (value: string | number) => {
       <!-- 데스크톱 메뉴 (md 이상) — 지금 보고 있는 화면은 진하게 -->
       <nav class="hidden md:flex items-center gap-7 ml-auto mr-2 text-body-md">
         <router-link
-          :to="{ name: RouteNames.TANGRAM_LIST }"
+          v-for="game in GAMES"
+          :key="game.id"
+          :to="{ name: game.route }"
           class="text-ink-3 hover:text-ink-2 transition-colors [&.router-link-active]:text-ink [&.router-link-active]:font-bold"
         >
-          {{ t('header.nav.puzzles') }}
-        </router-link>
-        <router-link
-          :to="{ name: RouteNames.PENTOMINO_LIST }"
-          class="text-ink-3 hover:text-ink-2 transition-colors [&.router-link-active]:text-ink [&.router-link-active]:font-bold"
-        >
-          {{ t('header.nav.pentomino') }}
-        </router-link>
-        <router-link
-          :to="{ name: RouteNames.MEMORY }"
-          class="text-ink-3 hover:text-ink-2 transition-colors [&.router-link-active]:text-ink [&.router-link-active]:font-bold"
-        >
-          {{ t('header.nav.memory') }}
-        </router-link>
-        <router-link
-          :to="{ name: RouteNames.SEQUENCE }"
-          class="text-ink-3 hover:text-ink-2 transition-colors [&.router-link-active]:text-ink [&.router-link-active]:font-bold"
-        >
-          {{ t('header.nav.sequence') }}
-        </router-link>
-        <router-link
-          :to="{ name: RouteNames.SLIDING }"
-          class="text-ink-3 hover:text-ink-2 transition-colors [&.router-link-active]:text-ink [&.router-link-active]:font-bold"
-        >
-          {{ t('header.nav.sliding') }}
-        </router-link>
-        <router-link
-          :to="{ name: RouteNames.SUDOKU }"
-          class="text-ink-3 hover:text-ink-2 transition-colors [&.router-link-active]:text-ink [&.router-link-active]:font-bold"
-        >
-          {{ t('header.nav.sudoku') }}
+          {{ t(`header.nav.${game.id}`) }}
         </router-link>
       </nav>
 

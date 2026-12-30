@@ -34,8 +34,11 @@ const BASE = `http://localhost:${PORT}`
 /** 페이스북·X·카카오가 공통으로 받아 주는 비율(1.91:1)에 가장 가까운 권장 크기 */
 const CARD = { width: 1200, height: 630 }
 
-/** 홈 화면의 카드 순서 — DOM 순서와 같아야 한다 (pages/home/ui/HomeView.vue) */
-const GAMES = ['tangram', 'pentomino', 'sliding', 'memory', 'sequence', 'sudoku']
+/** 홈 화면의 카드 순서 — 홈처럼 카테고리로 묶는다 (pages/home/ui/HomeView.vue) */
+const REGISTRY = JSON.parse(readFileSync(join(ROOT, 'src/shared/config/games.json'), 'utf8'))
+const GAMES = REGISTRY.categories.flatMap((category) =>
+  Object.keys(REGISTRY.games).filter((id) => REGISTRY.games[id].category === category),
+)
 
 // ─────────────────────────────── 메시지 ───────────────────────────────
 

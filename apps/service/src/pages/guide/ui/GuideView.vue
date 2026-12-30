@@ -1,26 +1,15 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { RouteNames } from '@/app/router/router-name'
+import { GAMES, type GameId } from '@/shared/config/games'
 import { Button } from '@/shared/ui'
-import type { GuideGame } from '../index'
 
 interface Props {
-  game: GuideGame
+  game: GameId
 }
 const props = defineProps<Props>()
 
 const { t } = useI18n()
-
-/** '게임하러 가기' 가 가는 곳 — 도안이 있는 게임은 목록으로 보낸다 */
-const PLAY_ROUTE: Record<GuideGame, RouteNames> = {
-  tangram: RouteNames.TANGRAM_LIST,
-  pentomino: RouteNames.PENTOMINO_LIST,
-  memory: RouteNames.MEMORY,
-  sequence: RouteNames.SEQUENCE,
-  sliding: RouteNames.SLIDING,
-  sudoku: RouteNames.SUDOKU,
-}
 
 /**
  * 꼭지마다 문단이 몇 개인지. 늘리려면 여기 숫자와 locales 의 키를 함께 올린다.
@@ -31,7 +20,7 @@ const COUNTS = { intro: 2, steps: 5, history: 3, tips: 4 } as const
  * 질문 수만 게임마다 다르다 — 자주 묻는 질문 페이지에 흩어져 있던 게임별 질문을
  * 이쪽으로 옮기면서 칠교놀이·카드 뒤집기가 두 개씩 늘었다.
  */
-const FAQ_COUNT: Record<GuideGame, number> = {
+const FAQ_COUNT: Record<GameId, number> = {
   tangram: 6,
   pentomino: 4,
   memory: 6,
@@ -42,7 +31,8 @@ const FAQ_COUNT: Record<GuideGame, number> = {
 const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1)
 
 const base = computed(() => `guide.${props.game}`)
-const playTo = computed(() => ({ name: PLAY_ROUTE[props.game] }))
+/** '게임하러 가기' 가 가는 곳 — 도안이 있는 게임은 목록으로 보낸다 */
+const playTo = computed(() => ({ name: GAMES.find((g) => g.id === props.game)?.route }))
 </script>
 
 <template>

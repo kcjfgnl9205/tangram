@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import registry from '../src/shared/config/games.json' with { type: 'json' }
 
 /**
  * 스모크 — "열리긴 하는가" 만 본다.
@@ -8,12 +9,12 @@ import { test, expect, type Page } from '@playwright/test'
  */
 
 /** 헤더에 걸린 게임 메뉴 = 사용자가 실제로 들어가는 입구 전부 */
-const GAME_PATHS = ['tangram', 'pentomino', 'memory', 'sequence', 'sliding', 'sudoku'] as const
+const GAME_PATHS = Object.keys(registry.games)
 
 /** 게임 밖 화면 — 폼·안내처럼 게임과 다른 코드를 타는 쪽 */
 const OTHER_PATHS = ['login', 'signup', 'faq', 'contact', 'guide'] as const
 
-const ALL_PATHS = ['', ...GAME_PATHS, ...OTHER_PATHS] as const
+const ALL_PATHS = ['', ...GAME_PATHS, ...OTHER_PATHS]
 
 /**
  * 페이지가 떴다고 볼 조건.

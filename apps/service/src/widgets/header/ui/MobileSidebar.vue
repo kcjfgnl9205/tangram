@@ -3,6 +3,7 @@ import { computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { RouteNames } from '@/app/router/router-name'
+import { GAMES } from '@/shared/config/games'
 import { ButtonIcon, SelectBox } from '@/shared/ui'
 import type { Locale } from '@/shared/types'
 
@@ -59,40 +60,12 @@ const close = () => (open.value = false)
         <!-- 데스크톱 헤더와 같은 구성 (문의하기는 nav 의 가장 하단으로 밀어냄) -->
         <nav class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
           <router-link
-            :to="{ name: RouteNames.TANGRAM_LIST }"
+            v-for="game in GAMES"
+            :key="game.id"
+            :to="{ name: game.route }"
             class="w-full text-body-md px-3 py-3 rounded-control cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
           >
-            {{ t('header.nav.puzzles') }}
-          </router-link>
-          <router-link
-            :to="{ name: RouteNames.PENTOMINO_LIST }"
-            class="w-full text-body-md px-3 py-3 rounded-control cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
-          >
-            {{ t('header.nav.pentomino') }}
-          </router-link>
-          <router-link
-            :to="{ name: RouteNames.MEMORY }"
-            class="w-full text-body-md px-3 py-3 rounded-control cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
-          >
-            {{ t('header.nav.memory') }}
-          </router-link>
-          <router-link
-            :to="{ name: RouteNames.SEQUENCE }"
-            class="w-full text-body-md px-3 py-3 rounded-control cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
-          >
-            {{ t('header.nav.sequence') }}
-          </router-link>
-          <router-link
-            :to="{ name: RouteNames.SLIDING }"
-            class="w-full text-body-md px-3 py-3 rounded-control cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
-          >
-            {{ t('header.nav.sliding') }}
-          </router-link>
-          <router-link
-            :to="{ name: RouteNames.SUDOKU }"
-            class="w-full text-body-md px-3 py-3 rounded-control cursor-pointer hover:bg-surface-muted transition-colors text-ink-3 [&.router-link-active]:text-ink [&.router-link-active]:font-bold [&.router-link-active]:bg-surface-muted"
-          >
-            {{ t('header.nav.sudoku') }}
+            {{ t(`header.nav.${game.id}`) }}
           </router-link>
 
           <router-link

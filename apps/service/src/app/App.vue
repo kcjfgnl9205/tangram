@@ -3,6 +3,7 @@ import { useRoute } from 'vue-router'
 import { Header } from '@/widgets/header'
 import { Footer } from '@/widgets/footer'
 import { RouteNames } from '@/app/router/router-name'
+import { GUIDE_ROUTE_NAME } from '@/pages/guide'
 import { Toast, Modal } from '@/shared/ui'
 
 const route = useRoute()
@@ -13,12 +14,7 @@ const FOOTER_ROUTES = new Set<unknown>([
   RouteNames.FAQ,
   RouteNames.CONTACT,
   RouteNames.GUIDE,
-  RouteNames.GUIDE_TANGRAM,
-  RouteNames.GUIDE_PENTOMINO,
-  RouteNames.GUIDE_MEMORY,
-  RouteNames.GUIDE_SEQUENCE,
-  RouteNames.GUIDE_SLIDING,
-  RouteNames.GUIDE_SUDOKU,
+  ...Object.values(GUIDE_ROUTE_NAME),
 ])
 </script>
 

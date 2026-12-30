@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import {
   createCardImage,
   deleteCardImage,
@@ -12,6 +12,8 @@ import { memoryImageSrc } from '@/entities/memory/lib'
 import { uploadToR2, validateImageFile } from '@/shared/lib/r2'
 import type { MemoryCardImage } from '@/shared/types/types'
 import { useConfirm } from '@/shared/modal'
+
+const emit = defineEmits<{ 'update:activeCount': [count: number] }>()
 
 const confirm = useConfirm()
 
@@ -30,11 +32,13 @@ async function load() {
   isLoading.value = true
   const [list, back] = await Promise.all([fetchCardImages(), fetchBackImage()])
   error.value = list.error ?? back.error ?? null
-  images.value = list.images
+  if (!list.error) images.value = list.images
   backUrl.value = back.url
   isLoading.value = false
+  if (!list.error) emit('update:activeCount', activeCount.value)
 }
 onMounted(load)
+watch(activeCount, (count) => emit('update:activeCount', count))
 
 /** 선택한 파일을 R2 에 올린 뒤 handler 로 넘긴다. 실패한 파일은 모아서 알린다 */
 async function uploadFiles(

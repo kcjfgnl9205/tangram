@@ -1,54 +1,21 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import MemoryImagesTab from './MemoryImagesTab.vue'
-import MemoryLevelsTab from './MemoryLevelsTab.vue'
-import MemoryRankingsTab from './MemoryRankingsTab.vue'
+import MemoryImagesSection from './MemoryImagesSection.vue'
+import MemoryLevelsSection from './MemoryLevelsSection.vue'
 
-const TABS = [
-  { key: 'images', label: '카드 이미지' },
-  { key: 'levels', label: '판 크기' },
-  { key: 'rankings', label: '랭킹' },
-] as const
-type TabKey = (typeof TABS)[number]['key']
-
-const active = ref<TabKey>('images')
+/** 노출 중인 카드 수 — 아래에서 이미지를 바꾸면 위 판 목록의 '부족' 표시도 바로 따라온다 */
+const imageCount = ref<number | null>(null)
 </script>
 
 <template>
   <div class="p-6">
     <h1 class="text-heading-lg text-ink">카드게임 관리</h1>
-    <p class="mt-1 text-sm text-ink-3">카드 뒤집기 게임의 이미지 · 판 크기 · 랭킹을 관리합니다.</p>
+    <p class="mt-1 text-sm text-ink-3">카드 뒤집기 게임의 판 크기 · 랭킹 · 이미지를 관리합니다.</p>
 
-    <div class="mt-6 flex gap-1 border-b border-line" role="tablist">
-      <button
-        v-for="tab in TABS"
-        :id="`memory-tab-${tab.key}`"
-        :key="tab.key"
-        type="button"
-        role="tab"
-        :aria-selected="active === tab.key"
-        :aria-controls="`memory-panel-${tab.key}`"
-        class="px-4 py-2 -mb-px text-sm font-medium border-b-2 transition-colors"
-        :class="
-          active === tab.key
-            ? 'border-primary text-primary'
-            : 'border-transparent text-ink-3 hover:text-ink-2'
-        "
-        @click="active = tab.key"
-      >
-        {{ tab.label }}
-      </button>
-    </div>
-
-    <div
-      :id="`memory-panel-${active}`"
-      role="tabpanel"
-      :aria-labelledby="`memory-tab-${active}`"
-      class="pt-6"
-    >
-      <MemoryImagesTab v-if="active === 'images'" />
-      <MemoryLevelsTab v-else-if="active === 'levels'" />
-      <MemoryRankingsTab v-else />
-    </div>
+    <MemoryLevelsSection class="mt-6" :image-count="imageCount" />
+    <MemoryImagesSection
+      class="mt-10 border-t border-line pt-8"
+      @update:active-count="imageCount = $event"
+    />
   </div>
 </template>

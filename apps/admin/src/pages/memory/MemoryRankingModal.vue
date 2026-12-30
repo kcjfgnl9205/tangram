@@ -1,40 +1,32 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
-import {
-  clearRankings,
-  deleteRanking,
-  fetchLevels,
-  fetchRankings,
-} from '@/entities/memory/api/memory.api'
+import { onMounted, ref } from 'vue'
+import { clearRankings, deleteRanking, fetchRankings } from '@/entities/memory/api/memory.api'
 import { formatElapsed } from '@/entities/memory/lib'
 import type { MemoryLevel, MemoryRanking } from '@/shared/types/types'
 import { useConfirm } from '@/shared/modal'
 
+/** 판 하나의 랭킹 — 판 목록을 떠나지 않고 그 자리에서 연다 */
+interface Props {
+  level: MemoryLevel
+}
+const props = defineProps<Props>()
+const emit = defineEmits<{ close: [] }>()
+
 const confirm = useConfirm()
 
-const levels = ref<MemoryLevel[]>([])
-const levelId = ref<number | null>(null)
 const rankings = ref<MemoryRanking[]>([])
-const isLoading = ref(false)
+const isLoading = ref(true)
 const error = ref<string | null>(null)
 
 async function loadRankings() {
-  if (levelId.value === null) return
   isLoading.value = true
-  const result = await fetchRankings(levelId.value)
+  const result = await fetchRankings(props.level.id)
   error.value = result.error ?? null
   rankings.value = result.rankings
   isLoading.value = false
 }
 
-onMounted(async () => {
-  const result = await fetchLevels()
-  if (result.error) error.value = result.error
-  levels.value = result.levels
-  levelId.value = result.levels[0]?.id ?? null
-})
-
-watch(levelId, loadRankings)
+onMounted(loadRankings)
 
 async function remove(row: MemoryRanking) {
   const ok = await confirm({
@@ -53,15 +45,14 @@ async function remove(row: MemoryRanking) {
 }
 
 async function clearAll() {
-  if (levelId.value === null) return
   const ok = await confirm({
-    title: '랭킹을 모두 삭제할까요?',
+    title: `${props.level.row_count}×${props.level.col_count} 랭킹을 모두 삭제할까요?`,
     description: '이 판 크기의 기록이 전부 지워집니다. 되돌릴 수 없습니다.',
     confirmText: '모두 삭제',
     variant: 'danger',
   })
   if (!ok) return
-  const result = await clearRankings(levelId.value)
+  const result = await clearRankings(props.level.id)
   if (result.error) {
     error.value = result.error
     return
@@ -71,47 +62,38 @@ async function clearAll() {
 </script>
 
 <template>
-  <div class="space-y-4">
-    <p class="text-sm text-ink-3">
-      판 크기별 상위 10위까지만 보관됩니다. 11위 이하는 새 기록이 등록될 때 자동으로 삭제됩니다.
-    </p>
-
-    <div
-      v-if="error"
-      class="p-3 bg-red-50 border border-red-200 rounded-control text-red-700 text-sm"
-      role="alert"
-    >
-      {{ error }}
+  <div
+    class="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-panel bg-white shadow-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="memory-ranking-title"
+  >
+    <div class="flex items-center gap-3 border-b border-line px-5 py-4">
+      <h3 id="memory-ranking-title" class="flex-1 text-base font-semibold text-ink tabular-nums">
+        {{ level.row_count }} × {{ level.col_count }} 랭킹
+      </h3>
+      <button
+        type="button"
+        class="btn-danger btn-small disabled:cursor-not-allowed disabled:opacity-40"
+        :disabled="rankings.length === 0"
+        @click="clearAll"
+      >
+        전체 삭제
+      </button>
+      <button type="button" class="text-sm text-ink-3" @click="emit('close')">닫기</button>
     </div>
 
-    <p v-if="levels.length === 0" class="py-16 text-center text-ink-3">
-      먼저 '판 크기' 탭에서 판 크기를 등록하세요.
-    </p>
-
-    <template v-else>
-      <div class="flex items-end justify-between gap-2 flex-wrap">
-        <div>
-          <label for="memory-rank-level" class="block text-sm font-medium text-ink-2 mb-1">
-            판 크기
-          </label>
-          <select id="memory-rank-level" v-model.number="levelId" class="input-base">
-            <option v-for="l in levels" :key="l.id" :value="l.id">
-              {{ l.row_count }} × {{ l.col_count }}
-            </option>
-          </select>
-        </div>
-        <button
-          type="button"
-          class="btn-danger text-sm"
-          :disabled="rankings.length === 0"
-          @click="clearAll"
-        >
-          이 판 크기 랭킹 전체 삭제
-        </button>
+    <div class="min-h-0 flex-1 overflow-y-auto px-5 py-4">
+      <div
+        v-if="error"
+        class="mb-3 rounded-control border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+        role="alert"
+      >
+        {{ error }}
       </div>
 
-      <p v-if="isLoading" class="py-16 text-center text-ink-3">불러오는 중…</p>
-      <p v-else-if="rankings.length === 0" class="py-16 text-center text-ink-3">
+      <p v-if="isLoading" class="py-12 text-center text-ink-3">불러오는 중…</p>
+      <p v-else-if="rankings.length === 0" class="py-12 text-center text-ink-3">
         등록된 기록이 없습니다.
       </p>
 
@@ -136,11 +118,15 @@ async function clearAll() {
               {{ new Date(row.created_at).toLocaleDateString('ko-KR') }}
             </td>
             <td class="table-cell text-center">
-              <button class="btn-danger text-xs py-2" @click="remove(row)">삭제</button>
+              <button type="button" class="btn-danger btn-small" @click="remove(row)">삭제</button>
             </td>
           </tr>
         </tbody>
       </table>
-    </template>
+    </div>
+
+    <p class="border-t border-line px-5 py-3 text-xs text-ink-3">
+      상위 10위까지만 보관됩니다. 11위 이하는 새 기록이 등록될 때 자동으로 삭제됩니다.
+    </p>
   </div>
 </template>

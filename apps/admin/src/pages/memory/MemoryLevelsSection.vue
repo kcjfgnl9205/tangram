@@ -3,15 +3,23 @@ import { computed, onMounted, ref } from 'vue'
 import {
   createLevel,
   deleteLevel,
-  fetchCardImages,
   fetchLevels,
   toggleLevel,
 } from '@/entities/memory/api/memory.api'
 import { pairsOf } from '@/entities/memory/lib'
 import type { MemoryLevel } from '@/shared/types/types'
 import { useConfirm } from '@/shared/modal'
+import { useModalStore } from '@/shared/stores'
+import MemoryRankingModal from './MemoryRankingModal.vue'
+
+interface Props {
+  /** 노출 중인 카드 이미지 수. 아직 못 받았으면 null — 이때는 부족 여부를 말하지 않는다 */
+  imageCount: number | null
+}
+const props = defineProps<Props>()
 
 const confirm = useConfirm()
+const modalStore = useModalStore()
 
 // DB CHECK 와 같은 범위
 const MIN_SIDE = 2
@@ -19,7 +27,6 @@ const MAX_SIDE = 10
 const SIDES = Array.from({ length: MAX_SIDE - MIN_SIDE + 1 }, (_, i) => MIN_SIDE + i)
 
 const levels = ref<MemoryLevel[]>([])
-const imageCount = ref(0)
 const newRow = ref(4)
 const newCol = ref(4)
 const isLoading = ref(false)
@@ -40,13 +47,17 @@ const invalidReason = computed(() => {
 
 async function load() {
   isLoading.value = true
-  const [lv, imgs] = await Promise.all([fetchLevels(), fetchCardImages()])
-  error.value = lv.error ?? imgs.error ?? null
-  levels.value = lv.levels
-  imageCount.value = imgs.images.filter((i) => i.is_active).length
+  const result = await fetchLevels()
+  error.value = result.error ?? null
+  levels.value = result.levels
   isLoading.value = false
 }
 onMounted(load)
+
+const isShort = (level: MemoryLevel) =>
+  props.imageCount !== null && pairsOf(level.row_count, level.col_count) > props.imageCount
+
+const openRanking = (level: MemoryLevel) => modalStore.onOpen(MemoryRankingModal, { level })
 
 async function add() {
   if (invalidReason.value) return
@@ -88,7 +99,8 @@ async function remove(level: MemoryLevel) {
 </script>
 
 <template>
-  <div class="space-y-4">
+  <section class="space-y-4">
+    <h2 class="text-heading-md text-ink">판 크기 · 랭킹</h2>
     <p class="text-sm text-ink-3">
       사용자 화면에 보이는 판 목록입니다. 가로·세로를 각각 {{ MIN_SIDE }}~{{ MAX_SIDE }} 로
       등록하며, 가로와 세로가 달라도 됩니다(예: 3 × 4). 카드가 짝을 이뤄야 하므로 전체 칸 수는
@@ -142,6 +154,7 @@ async function remove(level: MemoryLevel) {
           <th scope="col" class="table-header text-left">판 크기 (세로 × 가로)</th>
           <th scope="col" class="table-header">필요한 이미지</th>
           <th scope="col" class="table-header w-24">노출</th>
+          <th scope="col" class="table-header w-28">랭킹</th>
           <th scope="col" class="table-header w-24">관리</th>
         </tr>
       </thead>
@@ -157,11 +170,7 @@ async function remove(level: MemoryLevel) {
           </td>
           <td class="table-cell text-center tabular-nums">
             {{ pairsOf(level.row_count, level.col_count) }}장
-            <span
-              v-if="pairsOf(level.row_count, level.col_count) > imageCount"
-              class="ml-1 text-xs text-amber-600"
-              role="status"
-            >
+            <span v-if="isShort(level)" class="ml-1 text-xs text-amber-600" role="status">
               (현재 {{ imageCount }}장 — 부족)
             </span>
           </td>
@@ -177,10 +186,20 @@ async function remove(level: MemoryLevel) {
             </button>
           </td>
           <td class="table-cell text-center">
+            <button
+              type="button"
+              class="text-sm font-medium text-primary"
+              :aria-label="`${level.row_count} × ${level.col_count} 랭킹`"
+              @click="openRanking(level)"
+            >
+              보기
+            </button>
+          </td>
+          <td class="table-cell text-center">
             <button class="btn-danger text-xs py-2" @click="remove(level)">삭제</button>
           </td>
         </tr>
       </tbody>
     </table>
-  </div>
+  </section>
 </template>

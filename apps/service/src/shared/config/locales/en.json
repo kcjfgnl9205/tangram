@@ -285,6 +285,10 @@
     "empty": "No game is available yet.",
     "loadFail": "Couldn't load the game. Please try again later.",
     "seconds": "{value}s",
+    "theme": {
+      "title": "Theme",
+      "all": "All"
+    },
     "level": {
       "title": "Board size"
     },

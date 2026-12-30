@@ -1,11 +1,47 @@
 import { supabase } from '@/shared/lib/supabase'
-import type { MemoryCardImage, MemoryLevel, MemoryRanking } from '@/shared/types/types'
+import type {
+  MemoryCardImage,
+  MemoryLevel,
+  MemoryRanking,
+  MemoryTheme,
+  MemoryThemeNames,
+} from '@/shared/types/types'
 
 type Result = { success: boolean; error?: string }
 
 const fail = (label: string, error: { message: string }): Result => {
   console.error(`${label} error:`, error)
   return { success: false, error: error.message }
+}
+
+// ───────────── 테마 ─────────────
+
+export async function fetchThemes(): Promise<{ themes: MemoryTheme[]; error?: string }> {
+  const { data, error } = await supabase
+    .from('memory_themes')
+    .select('*')
+    .order('id', { ascending: true })
+  if (error) return { themes: [], error: error.message }
+  return { themes: data ?? [] }
+}
+
+export async function createTheme(names: MemoryThemeNames): Promise<Result> {
+  const { error } = await supabase.from('memory_themes').insert(names)
+  return error ? fail('createTheme', error) : { success: true }
+}
+
+export async function updateTheme(
+  id: number,
+  values: Partial<MemoryThemeNames & Pick<MemoryTheme, 'back_image_url' | 'is_active'>>,
+): Promise<Result> {
+  const { error } = await supabase.from('memory_themes').update(values).eq('id', id)
+  return error ? fail('updateTheme', error) : { success: true }
+}
+
+/** 테마를 지워도 이미지는 남아 '테마 없음' 으로 돌아간다(FK set null) */
+export async function deleteTheme(id: number): Promise<Result> {
+  const { error } = await supabase.from('memory_themes').delete().eq('id', id)
+  return error ? fail('deleteTheme', error) : { success: true }
 }
 
 // ───────────── 카드 앞면 이미지 ─────────────
@@ -21,9 +57,19 @@ export async function fetchCardImages(): Promise<{ images: MemoryCardImage[]; er
   return { images: data ?? [] }
 }
 
-export async function createCardImage(imageUrl: string): Promise<Result> {
-  const { error } = await supabase.from('memory_card_images').insert({ image_url: imageUrl })
+export async function createCardImage(imageUrl: string, themeId: number | null): Promise<Result> {
+  const { error } = await supabase
+    .from('memory_card_images')
+    .insert({ image_url: imageUrl, theme_id: themeId })
   return error ? fail('createCardImage', error) : { success: true }
+}
+
+export async function moveCardImages(ids: number[], themeId: number | null): Promise<Result> {
+  const { error } = await supabase
+    .from('memory_card_images')
+    .update({ theme_id: themeId })
+    .in('id', ids)
+  return error ? fail('moveCardImages', error) : { success: true }
 }
 
 export async function toggleCardImage(id: number, isActive: boolean): Promise<Result> {

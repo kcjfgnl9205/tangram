@@ -96,6 +96,8 @@ export type PentominoUpdate = Omit<
 // 카드 뒤집기 게임 (Memory Game)
 // =====================================
 export type MemoryCardImage = Database['public']['Tables']['memory_card_images']['Row']
+export type MemoryTheme = Database['public']['Tables']['memory_themes']['Row']
+export type MemoryThemeNames = Pick<MemoryTheme, 'name_ko' | 'name_en' | 'name_ja'>
 export type MemoryLevel = Database['public']['Tables']['memory_levels']['Row']
 export type MemoryRanking = Database['public']['Tables']['memory_rankings']['Row']
 

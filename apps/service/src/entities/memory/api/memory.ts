@@ -1,5 +1,5 @@
 import { supabase } from '@/shared/lib/supabase/supabaseClient'
-import type { MemoryLevel, MemoryRanking } from '@/shared/types'
+import type { MemoryLevel, MemoryRanking, MemoryTheme } from '@/shared/types'
 
 /** 노출 중인 판 — 칸 수가 적은 것부터 */
 export const fetchMemoryLevels = async (): Promise<MemoryLevel[]> => {
@@ -14,17 +14,34 @@ export const fetchMemoryLevels = async (): Promise<MemoryLevel[]> => {
   return (data ?? []).sort((a, b) => a.row_count * a.col_count - b.row_count * b.col_count)
 }
 
-/** 노출 중인 카드 앞면 이미지 경로 — 분류 없이 한 풀로 쓴다 */
-export const fetchMemoryCardImages = async (): Promise<string[]> => {
+/** 노출 중인 테마 */
+export const fetchMemoryThemes = async (): Promise<MemoryTheme[]> => {
+  const { data, error } = await supabase
+    .from('memory_themes')
+    .select('*')
+    .eq('is_active', true)
+    .order('id', { ascending: true })
+  if (error) throw new Error(`테마 조회 실패: ${error.message}`)
+  return data ?? []
+}
+
+export interface MemoryCardImage {
+  image_url: string
+  /** null 이면 테마 없음 — '전체' 에서만 나온다 */
+  theme_id: number | null
+}
+
+/** 노출 중인 카드 앞면 이미지 */
+export const fetchMemoryCardImages = async (): Promise<MemoryCardImage[]> => {
   const { data, error } = await supabase
     .from('memory_card_images')
-    .select('image_url')
+    .select('image_url, theme_id')
     .is('deleted_at', null)
     .eq('is_active', true)
     .order('sort_order', { ascending: true })
     .order('id', { ascending: true })
   if (error) throw new Error(`카드 이미지 조회 실패: ${error.message}`)
-  return (data ?? []).map((row) => row.image_url)
+  return data ?? []
 }
 
 /** 뒷면 이미지 경로. 없으면 null → 기본 디자인 */

@@ -61,6 +61,7 @@ export type Pentomino = Omit<Database['public']['Tables']['pentominos']['Row'], 
 // 구매처
 
 // 카드 뒤집기 게임
+export type MemoryTheme = Database['public']['Tables']['memory_themes']['Row']
 export type MemoryLevel = Database['public']['Tables']['memory_levels']['Row']
 export type MemoryRanking = Database['public']['Tables']['memory_rankings']['Row']
 

@@ -5,34 +5,59 @@ import {
   fetchMemoryBackImage,
   fetchMemoryCardImages,
   fetchMemoryLevels,
+  fetchMemoryThemes,
   MemoryCardBack,
   MemoryRankingModal,
   pairsOf,
+  type MemoryCardImage,
 } from '@/entities/memory'
 import { MemoryBoard } from '@/features/memory-game'
 import { soundMuted, toggleSoundMuted } from '@/shared/lib'
 import { Button, GameLayout, Loading, PanelSection, Radio, Toggle } from '@/shared/ui'
 import { useModalStore } from '@/shared/stores/modal.store'
 import MemoryInfoModal from './MemoryInfoModal.vue'
-import type { MemoryLevel } from '@/shared/types'
+import type { Locale, MemoryLevel, MemoryTheme } from '@/shared/types'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const modalStore = useModalStore()
 
 const levels = ref<MemoryLevel[]>([])
-const pool = ref<string[]>([])
-const backImage = ref<string | null>(null)
+const themes = ref<MemoryTheme[]>([])
+const images = ref<MemoryCardImage[]>([])
+const defaultBack = ref<string | null>(null)
 const loading = ref(true)
 const failed = ref(false)
 
 const selectedId = ref<number | null>(null)
+/** 테마를 가리지 않고 모든 카드에서 뽑는다 */
+const ALL = 'all'
+const themeId = ref<number | typeof ALL>(ALL)
 const playing = ref(false)
 // 같은 판을 다시 시작할 때 보드를 새로 만들기 위한 키
 const round = ref(0)
 
+const poolOf = (id: number | typeof ALL) =>
+  images.value
+    // 숨긴 테마의 카드는 '전체' 에서도 뺀다
+    .filter((image) =>
+      id === ALL
+        ? image.theme_id === null || themes.value.some((theme) => theme.id === image.theme_id)
+        : image.theme_id === id,
+    )
+    .map((image) => image.image_url)
+const pool = computed(() => poolOf(themeId.value))
+const themeName = (theme: MemoryTheme) => theme[`name_${locale.value as Locale}`]
+const backImage = computed(
+  () =>
+    themes.value.find((theme) => theme.id === themeId.value)?.back_image_url ?? defaultBack.value,
+)
+
 // 이미지가 짝 수보다 적으면 그 판은 고를 수 없다
-const isPlayable = (level: MemoryLevel) =>
-  pairsOf(level.row_count, level.col_count) <= pool.value.length
+const isPlayable = (level: MemoryLevel, count = pool.value.length) =>
+  pairsOf(level.row_count, level.col_count) <= count
+/** 가장 작은 판도 못 채우는 테마는 고를 수 없다 */
+const isThemePlayable = (theme: MemoryTheme) =>
+  levels.value.some((level) => isPlayable(level, poolOf(theme.id).length))
 const selected = computed(() => levels.value.find((l) => l.id === selectedId.value) ?? null)
 const ready = computed(() => !loading.value && !failed.value && levels.value.length > 0)
 
@@ -44,12 +69,14 @@ const soundOn = computed({
 
 onMounted(async () => {
   try {
-    ;[levels.value, pool.value, backImage.value] = await Promise.all([
+    ;[levels.value, themes.value, images.value, defaultBack.value] = await Promise.all([
       fetchMemoryLevels(),
+      fetchMemoryThemes(),
       fetchMemoryCardImages(),
       fetchMemoryBackImage(),
     ])
-    selectedId.value = levels.value.find(isPlayable)?.id ?? levels.value[0]?.id ?? null
+    selectedId.value =
+      levels.value.find((level) => isPlayable(level))?.id ?? levels.value[0]?.id ?? null
   } catch (e) {
     console.error(e)
     failed.value = true
@@ -58,9 +85,15 @@ onMounted(async () => {
   }
 })
 
-// 판을 바꾸면 진행 중인 게임을 접고 시작 전 상태로 돌아간다.
+// 고른 판을 채울 만큼 카드가 없는 테마로 바꾸면, 할 수 있는 가장 작은 판으로 옮긴다
+watch(themeId, () => {
+  if (selected.value && isPlayable(selected.value)) return
+  selectedId.value = levels.value.find((level) => isPlayable(level))?.id ?? selectedId.value
+})
+
+// 판이나 테마를 바꾸면 진행 중인 게임을 접고 시작 전 상태로 돌아간다.
 // 바로 새 판을 깔면 하던 판이 말없이 날아가므로, 시작은 한 번 더 누르게 한다.
-watch(selectedId, () => {
+watch([selectedId, themeId], () => {
   playing.value = false
 })
 
@@ -163,6 +196,25 @@ const placeholderGrid = computed(() =>
     <template #panel>
       <!-- 판 목록을 못 받았으면 설정도 보여 줄 게 없다 -->
       <template v-if="ready">
+        <PanelSection v-if="themes.length" :label="t('memory.theme.title')">
+          <div class="grid grid-cols-2 gap-x-3 gap-y-2.5">
+            <Radio v-model="themeId" name="memory-theme" :value="ALL">
+              {{ t('memory.theme.all') }}
+            </Radio>
+            <Radio
+              v-for="theme in themes"
+              :key="theme.id"
+              v-model="themeId"
+              class="min-w-0"
+              name="memory-theme"
+              :value="theme.id"
+              :disabled="!isThemePlayable(theme)"
+            >
+              <span class="truncate">{{ themeName(theme) }}</span>
+            </Radio>
+          </div>
+        </PanelSection>
+
         <PanelSection :label="t('memory.level.title')">
           <div class="grid grid-cols-2 gap-x-3 gap-y-2.5">
             <Radio

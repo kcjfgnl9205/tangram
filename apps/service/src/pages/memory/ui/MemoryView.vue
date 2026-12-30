@@ -122,15 +122,26 @@ const placeholderGrid = computed(() =>
         @exit="playing = false"
       />
 
-      <div
-        v-else-if="selected"
-        class="mx-auto grid gap-3"
-        :style="[placeholderWidth, placeholderGrid]"
-        aria-hidden="true"
-      >
-        <span v-for="n in placeholderCells" :key="n" class="aspect-square">
-          <MemoryCardBack :back-image="backImage" />
-        </span>
+      <div v-else-if="selected" class="relative mx-auto" :style="placeholderWidth">
+        <div class="grid gap-3" :style="placeholderGrid" aria-hidden="true">
+          <span v-for="n in placeholderCells" :key="n" class="aspect-square">
+            <MemoryCardBack :back-image="backImage" />
+          </span>
+        </div>
+
+        <!-- 카드 뒷면도 파란색이라 흐리게 덮어야 버튼이 눈에 띈다 -->
+        <div
+          class="absolute inset-0 grid place-items-center rounded-xl bg-white/50 backdrop-blur-sm"
+        >
+          <Button
+            variant="btn-blue"
+            class="h-14 px-8 text-body-lg shadow-modal"
+            :disabled="!isPlayable(selected)"
+            @click="start"
+          >
+            {{ t('memory.start') }}
+          </Button>
+        </div>
       </div>
     </template>
 

@@ -54,9 +54,6 @@ interface Query<T> extends PromiseLike<{ data: T[] | null; error: PostgrestError
   select(columns: string): Query<T>
   is(column: string, value: null): Query<T>
   eq(column: string, value: string | number | boolean): Query<T>
-  gte(column: string, value: string | number): Query<T>
-  lte(column: string, value: string | number): Query<T>
-  upsert(values: Record<string, unknown>, options?: { onConflict: string }): Query<T>
   order(column: string, options: { ascending: boolean }): Query<T>
   limit(count: number): Query<T>
   insert(values: Record<string, unknown>): Query<T>
@@ -64,18 +61,10 @@ interface Query<T> extends PromiseLike<{ data: T[] | null; error: PostgrestError
   delete(): Query<T>
 }
 
-/** 날짜별 오늘의 이미지 */
-export interface SlidingDaily {
-  puzzle_date: string
-  image_id: number
-  created_at: string
-}
-
 interface SlidingTables {
   sliding_images: SlidingImage
   sliding_levels: SlidingLevel
   sliding_rankings: SlidingRanking
-  sliding_daily: SlidingDaily
 }
 
 export const slidingFrom = <K extends keyof SlidingTables>(table: K): Query<SlidingTables[K]> =>

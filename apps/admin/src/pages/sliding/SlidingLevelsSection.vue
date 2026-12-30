@@ -9,8 +9,11 @@ import {
 import { tilesOf } from '@/entities/sliding/lib'
 import type { SlidingLevel } from '@/shared/types/types'
 import { useConfirm } from '@/shared/modal'
+import { useModalStore } from '@/shared/stores'
+import SlidingRankingModal from './SlidingRankingModal.vue'
 
 const confirm = useConfirm()
+const modalStore = useModalStore()
 
 // DB CHECK 와 같은 범위
 const MIN_SIZE = 3
@@ -35,6 +38,8 @@ async function load() {
   isLoading.value = false
 }
 onMounted(load)
+
+const openRanking = (level: SlidingLevel) => modalStore.onOpen(SlidingRankingModal, { level })
 
 async function add() {
   if (invalidReason.value) return
@@ -75,13 +80,14 @@ async function remove(level: SlidingLevel) {
 </script>
 
 <template>
-  <div class="space-y-4">
+  <section class="space-y-4">
+    <h2 class="text-heading-md text-ink">판 크기 · 랭킹</h2>
     <p class="text-sm text-ink-3">
       사용자가 고를 수 있는 판 크기입니다. 그림이 정사각이라 판도 정사각({{ MIN_SIZE }}×{{
         MIN_SIZE
       }}
       ~ {{ MAX_SIZE }}×{{ MAX_SIZE }})으로만 둡니다. 칸이 커질수록 한 조각이 작아져 모바일에서는 6×6
-      이 한계에 가깝습니다.
+      이 한계에 가깝습니다. 랭킹은 판 크기마다 하나이고, 그림이 날마다 바뀌어도 이어집니다.
     </p>
 
     <div
@@ -124,6 +130,7 @@ async function remove(level: SlidingLevel) {
           <th scope="col" class="table-header text-left">판 크기</th>
           <th scope="col" class="table-header">조각 수</th>
           <th scope="col" class="table-header w-24">노출</th>
+          <th scope="col" class="table-header w-28">랭킹</th>
           <th scope="col" class="table-header w-24">관리</th>
         </tr>
       </thead>
@@ -148,10 +155,20 @@ async function remove(level: SlidingLevel) {
             </button>
           </td>
           <td class="table-cell text-center">
+            <button
+              type="button"
+              class="text-sm font-medium text-primary"
+              :aria-label="`${level.size} × ${level.size} 랭킹`"
+              @click="openRanking(level)"
+            >
+              보기
+            </button>
+          </td>
+          <td class="table-cell text-center">
             <button class="btn-danger text-xs py-2" @click="remove(level)">삭제</button>
           </td>
         </tr>
       </tbody>
     </table>
-  </div>
+  </section>
 </template>

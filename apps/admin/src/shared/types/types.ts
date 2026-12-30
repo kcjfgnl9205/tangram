@@ -60,7 +60,8 @@ export type ContactUpdate = Partial<Omit<Contact, 'id' | 'created_at' | 'updated
 // 칠교놀이 (Tangram)
 // =====================================
 export type Tangram = Database['public']['Tables']['tangrams']['Row']
-export type TangramInsert = Omit<Tangram, 'id' | 'created_at' | 'updated_at' | 'deleted_at'>
+// 기본값이 있는 열(view_count 등)을 빼고 넣을 수 있게 DB 의 Insert 를 그대로 쓴다
+export type TangramInsert = Database['public']['Tables']['tangrams']['Insert']
 export type TangramUpdate = Partial<
   Omit<Tangram, 'id' | 'created_at' | 'updated_at' | 'deleted_at' | 'user_id'>
 >

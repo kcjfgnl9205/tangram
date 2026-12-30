@@ -79,7 +79,7 @@ export async function fetchTangramById(
  * 칠교놀이 생성
  */
 export async function createTangram(
-  data: Omit<TangramInsert, 'id' | 'user_id' | 'created_at' | 'updated_at'>,
+  data: Omit<TangramInsert, 'user_id'>,
 ): Promise<{ tangram: Tangram | null; error?: string }> {
   try {
     // 현재 사용자 ID 가져오기

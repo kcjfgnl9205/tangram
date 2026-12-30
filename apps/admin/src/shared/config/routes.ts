@@ -5,6 +5,7 @@ export enum ROUTE_NAME {
   // Admin routes
   USERS = 'users',
   TANGRAMS = 'tangrams',
+  TANGRAM_CREATE = 'tangram-create',
   METADATA = 'metadata',
   CONTACTS = 'contacts',
   CONTACT_DETAIL = 'contacts-detail',

@@ -5,7 +5,7 @@ import { ROUTE_NAME } from '@/shared/config/routes'
 import { loginRoute } from '@/pages/login'
 import { homeRoute } from '@/pages/home'
 import { usersRoute } from '@/pages/user'
-import { tangramsRoute } from '@/pages/tangram'
+import { tangramRoutes } from '@/pages/tangram'
 import { metadataRoute } from '@/pages/metadata'
 import { contactRoutes } from '@/pages/contact'
 import { memoryRoute } from '@/pages/memory'
@@ -24,7 +24,7 @@ const routes: RouteRecordRaw[] = [
   loginRoute,
   homeRoute,
   usersRoute,
-  tangramsRoute,
+  ...tangramRoutes,
   metadataRoute,
   ...contactRoutes,
   memoryRoute,

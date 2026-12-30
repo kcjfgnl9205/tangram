@@ -6,6 +6,7 @@ import { fetchTangrams, deleteTangram } from '@/entities/tangram/api/tangram.api
 import type { Tangram } from '@/shared/types/types'
 import TangramEditModal from './TangramEditModal.vue'
 import { getResourceUrl } from '@/shared/lib/storage'
+import { ROUTE_NAME } from '@/shared/config/routes'
 import { useConfirm } from '@/shared/modal'
 import { useToastStore } from '@/shared/stores'
 
@@ -139,9 +140,14 @@ onMounted(loadTangrams)
 
 <template>
   <div>
-    <div class="mb-6">
-      <h1 class="text-heading-lg text-ink mb-2">칠교놀이 관리</h1>
-      <p class="text-body-md text-ink-2">칠교놀이 콘텐츠를 관리하고 편집합니다</p>
+    <div class="mb-6 flex items-start justify-between gap-4">
+      <div>
+        <h1 class="text-heading-lg text-ink mb-2">칠교놀이 관리</h1>
+        <p class="text-body-md text-ink-2">칠교놀이 콘텐츠를 관리하고 편집합니다</p>
+      </div>
+      <RouterLink :to="{ name: ROUTE_NAME.TANGRAM_CREATE }" class="btn-primary shrink-0 text-sm">
+        만들기
+      </RouterLink>
     </div>
 
     <!-- 검색 -->

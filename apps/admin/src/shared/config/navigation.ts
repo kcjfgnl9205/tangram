@@ -25,7 +25,11 @@ export const navigation: NavItem[] = [
 
   // 게임이 늘 때 여기 끝에 붙인다 — 위 '운영' 과 섞이면 메뉴가 다시 뒤죽박죽이 된다
   { divider: true, label: '게임' },
-  { name: ROUTE_NAME.TANGRAMS, label: '칠교놀이 관리' },
+  {
+    name: ROUTE_NAME.TANGRAMS,
+    label: '칠교놀이 관리',
+    activeNames: [ROUTE_NAME.TANGRAM_CREATE],
+  },
   {
     name: ROUTE_NAME.PENTOMINO,
     label: '펜토미노 관리',
